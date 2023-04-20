@@ -4,14 +4,13 @@
   * Examples: `repo`, `my-repo`, `my-more-complex-repo`
 * Repositories should have a README.md providing a description of the repo purpose, content and any useful links / references. The more detailed documentation that can be provided here the better.
 # Branches
-## Structure
-### Permanent branches
+## Permanent branches
 * `main` (or `master` for legacy repositories)
   * Fully tested code ready for release
 * `development`
   * For release-candidate code ready to be tested
 
-### Feature branches
+## Feature branches
 Feature branches should be as short-lived as possible and reference an issue directly.
 
 #### Naming
