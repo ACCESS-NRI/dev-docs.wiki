@@ -17,7 +17,7 @@ Examples:
 ## Adding features and creating feature branches
 To add a feature to an existing development repository, first create an [issue](https://docs.gitlab.com/ee/user/project/issues/) to both describe the new feature / the problem being solved and generate an issue number. Feature branches should be as short-lived as possible and reference an issue directly (if applicable).
 
-#### Naming
+### Naming
 
 All feature branches should reference an issue.
 
