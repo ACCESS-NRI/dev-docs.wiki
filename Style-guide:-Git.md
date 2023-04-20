@@ -1,6 +1,6 @@
 # Repository creation and naming
 In the first instance, all repositories should be created using the ACCESS-NRI [General Repository Template](https://github.com/ACCESS-NRI/template) which contains the correct COPYRIGHT and LICENSE information.
-Repositories should have a README.md providing a description of the repo purpose, content and any useful links / references. The more detailed documentation that can be provided here the better.
+Repositories should have a `README.md` providing a description of the repo purpose, content and any useful links / references. The more detailed documentation that can be provided here the better.
 #### Naming
 Repository names should have unique, all lower-case names with words separated by hyphen/dashes. Ideally repo names should be as semantic as possible. 
 Examples: 
