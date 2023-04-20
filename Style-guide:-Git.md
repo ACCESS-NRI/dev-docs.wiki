@@ -2,7 +2,10 @@
 In the first instance, all repositories should be created using the ACCESS-NRI [General Repository Template](https://github.com/ACCESS-NRI/template) which contains the correct COPYRIGHT and LICENSE information.
 #### Naming
 Repository names should have unique, all lower-case names with words separated by hyphen/dashes. Ideally repo names should be as semantic as possible. 
-  * Examples: `repo`, `my-repo`, `my-more-complex-repo`
+Examples: 
+* `repo`
+* `my-repo`
+* `my-more-complex-repo`
 * Repositories should have a README.md providing a description of the repo purpose, content and any useful links / references. The more detailed documentation that can be provided here the better.
 # Branches
 ## Permanent branches
