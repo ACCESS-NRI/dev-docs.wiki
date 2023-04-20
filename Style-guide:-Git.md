@@ -10,7 +10,7 @@
 * `development`
   * For release-candidate code ready to be tested
 
-## Feature branches
+## Adding features and creating feature branches
 Feature branches should be as short-lived as possible and reference an issue directly (if applicable).
 
 #### Naming
