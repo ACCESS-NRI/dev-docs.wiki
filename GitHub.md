@@ -1,3 +1,6 @@
+# Repository creation and naming
+* Repository names should have unique, all lower-case names with words separated by hyphen/dashes. Ideally repo names should be as semantic as possible.
+  * Examples: <i>repo, my-repo, my-longer-repo-name</i>
 # Email Address
 * Use the anu.edu.au email address for your commits.
 # Pull Requests
