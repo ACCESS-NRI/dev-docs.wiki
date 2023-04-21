@@ -4,7 +4,7 @@ All Python code should <i>where possible</i> follow the [PEP 8 - Style Guide for
 A quick reference is provided below for some of the most commonly used examples:
 
 ## Package names
-Python packages should have short, all-lowercase names. The use of underscores is discouraged as per [PEP 8](https://peps.python.org/pep-0008/#package-and-module-names), however they can be included if it improves readability.
+Python packages should have short, all-lowercase names. The use of underscores is discouraged as per [PEP 8](https://peps.python.org/pep-0008/#package-and-module-names), however they can be included only if required to improve readability.
 
 Examples: 
 * `mypackage`
