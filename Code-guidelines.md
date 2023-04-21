@@ -3,7 +3,9 @@ All Python code should <i>where possible</i> follow the [PEP 8 - Style Guide for
 
 A quick reference is provided below for some of the most commonly used examples:
 
-## Code style guide
+## Naming conventions
+### Overriding Principle
+Names that are visible to the user as public parts of the API should follow conventions that reflect usage rather than implementation.
 
 ### Package names
 Python packages should have short, all-lowercase names. The use of underscores is discouraged as per [PEP 8](https://peps.python.org/pep-0008/#package-and-module-names), however they can be included only if required to improve readability.
