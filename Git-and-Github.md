@@ -32,7 +32,7 @@ Examples:
 See [here](https://deepsource.io/blog/git-branch-naming-conventions/#1-use-issue-tracker-ids-in-branch-names).
 
 # Github
-All <i>direct</i> Github actions (e.g. repo creation, naming etc) follow the [Git style guide]() above.
+All <i>direct</i> Github actions (e.g. repo creation, naming etc) follow the [Git style guide](https://github.com/ACCESS-NRI/dev-docs/wiki/Git-and-Github#git) above.
 ## Email Address
 * Use the anu.edu.au email address for your commits.
 ## Pull Requests
