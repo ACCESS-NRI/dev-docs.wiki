@@ -64,7 +64,7 @@ See [PEP 8 - Comments](https://peps.python.org/pep-0008/#comments) for a full de
 ### Docstrings
 A docstring (or documentation string) is a string literal that occurs as the first statement in a module, function, class, or method definition. This docstring becomes the `__doc__` special attribute of that object. All modules should normally have docstrings, and all functions and classes exported by a module should also have docstrings. A full description of general docstring best practices can be found in the [PEP 257 - Docstring Conventions](https://peps.python.org/pep-0257/).
 
-However, of the docstrings are to be used to auto-generate API documentation using [Sphinx](https://www.sphinx-doc.org/en/master/index.html), specific formatting is required.
+However, if the docstrings are to be used to auto-generate API documentation using [Sphinx](https://www.sphinx-doc.org/en/master/index.html), specific formatting is required.
 
 Example Sphinx-compatible formatting for a multiline docstring describing a function containing multiple explicit arguments:
  
@@ -87,6 +87,8 @@ Example Sphinx-compatible formatting for a multiline docstring describing a func
             result = 'winner'
 
         return result
+
+A complete guide to writing [Sphinx](https://www.sphinx-doc.org/en/master/index.html)-compatible docstrings can be found [here](https://sphinx-rtd-tutorial.readthedocs.io/en/latest/docstrings.html)
         
         
 ## Testing
