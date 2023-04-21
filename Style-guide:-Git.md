@@ -9,7 +9,7 @@ Examples:
 * `my-more-complex-repo`
 # Branches
 ## Permanent branches
-Permanent branches should contain two permanent branches:
+Permanent branches should contain two default branches:
 * `main` (or `master` for legacy repositories)
   * Fully tested code ready for release
 * `development`
