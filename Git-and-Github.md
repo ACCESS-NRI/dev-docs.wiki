@@ -1,9 +1,9 @@
-#Github
-# Email Address
+# Github
+## Email Address
 * Use the anu.edu.au email address for your commits.
-# Pull Requests
-## Reviewers
+## Pull Requests
+### Reviewers
 * Check that the Pull Request is actually "green-lit" for review before reviewing.
 * The task of the reviewer is to review code, not to trigger the merge.
-## Assignees
+### Assignees
 * The Assignee is responsible for triggering the merge.
