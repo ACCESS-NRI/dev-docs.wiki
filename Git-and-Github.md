@@ -1,4 +1,4 @@
-# Git style guide
+# Git
 
 ## Repository creation and naming
 In the first instance, all repositories should be created using the ACCESS-NRI [General Repository Template](https://github.com/ACCESS-NRI/template) which contains the correct software COPYRIGHT and LICENSE information.
