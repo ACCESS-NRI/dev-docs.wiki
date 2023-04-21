@@ -15,11 +15,10 @@ Examples:
   * For release-candidate code ready to be tested
 
 ## Adding features and creating feature branches
-To add a feature to an existing development repository, first create an [issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues) to both describe the new feature / the problem being solved and generate an issue number. Feature branches should be as short-lived as possible and reference an issue directly (if applicable).
+To add a feature to an existing development repository, first create an [issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues) to both describe the new feature and/or problem being solved, and generate a unique issue number for tracking. Feature branches should be as short-lived as possible and reference an issue directly (if applicable).
 
 ### Naming
-
-All feature branches should reference an issue.
+All feature branches should be named using the naming convention described above and include an issue number.
 
 `[issue number]-[short name separated by hyphens]`
 
