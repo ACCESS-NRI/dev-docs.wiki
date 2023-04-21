@@ -1,0 +1,1 @@
+See [ACCESS-NRI Asset schema](https://github.com/ACCESS-NRI/schema)
