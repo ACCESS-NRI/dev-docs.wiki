@@ -66,7 +66,7 @@ A docstring (or documentation string) is a string literal that occurs as the fir
 
 Example formatting for a multiline docstring describing a function containing multiple explicit arguments:
  
-    def my_function(arg1, arg2, arg3=True):
+def my_function(arg1, arg2, arg3=True):
 
     """
     Clear and concise function description.
@@ -77,12 +77,11 @@ Example formatting for a multiline docstring describing a function containing mu
     arg3 -- argument description (type: boolean, default: True)
     """
 
-        if type(arg1) == str and type(arg2) == float and type(arg3) == bool:
+    if type(arg1) == str and type(arg2) == float and type(arg3) == bool:
 
-            result = 'winner'
+        result = 'winner'
 
     return result
-    ...
         
         
 ## Testing
