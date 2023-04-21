@@ -62,19 +62,24 @@ An inline comment is a comment on the same line as a statement. Inline comments 
 See [PEP 8 - Comments](https://peps.python.org/pep-0008/#comments) for a full description of good commenting practices. 
 
 ### Docstrings
-A docstring (or documentation string) is a string literal that occurs as the first statement in a module, function, class, or method definition. This docstring becomes the `__doc__` special attribute of that object. All modules should normally have docstrings, and all functions and classes exported by a module should also have docstrings. A full description of docstring best practices can be found in the [PEP 257 - Docstring Conventions](https://peps.python.org/pep-0257/).
+A docstring (or documentation string) is a string literal that occurs as the first statement in a module, function, class, or method definition. This docstring becomes the `__doc__` special attribute of that object. All modules should normally have docstrings, and all functions and classes exported by a module should also have docstrings. A full description of general docstring best practices can be found in the [PEP 257 - Docstring Conventions](https://peps.python.org/pep-0257/).
 
-Example formatting for a multiline docstring describing a function containing multiple explicit arguments:
+However, of the docstrings are to be used to auto-generate API documentation using [Sphinx](https://www.sphinx-doc.org/en/master/index.html), specific formatting is required.
+
+Example Sphinx-compatible formatting for a multiline docstring describing a function containing multiple explicit arguments:
  
     def my_function(arg1, arg2, arg3=True):
 
-        """
-        Clear and concise function description.
+        """Clear and concise function description.
 
-        Keyword arguments:
-        arg1 -- argument description (type: string)
-        arg2 -- argument description (type: float)
-        arg3 -- argument description (type: boolean, default: True)
+        :param arg1: argument description
+        :type arg1: string
+        :param arg2: argument description
+        :type arg2: float
+        :param arg3: argument description, defaults to True
+        :type arg3: bool, optional
+        :return: Description of returned object
+        :rtype: string
         """
 
         if type(arg1) == str and type(arg2) == float and type(arg3) == bool:
