@@ -48,7 +48,7 @@ A docstring is a string literal that occurs as the first statement in a module, 
 
 Example formatting for a multiline docstring describing a function containing multiple explicit arguments:
  
-    `def my_function(arg1, arg2, arg3=True):
+    def my_function(arg1, arg2, arg3=True):
 
     """
     Clear and concise function description.
@@ -64,7 +64,7 @@ Example formatting for a multiline docstring describing a function containing mu
             result = 'winner'
 
     return result
-    ...`
+    ...
         
         
 ## Testing
