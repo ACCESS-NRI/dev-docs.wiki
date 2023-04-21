@@ -36,6 +36,7 @@ Variable names should be lowercase and ideally semantic in nature, with words se
 
 Example:
 * `my_variable`
+* `my_more_complex_variable`
 
 Note: Never use the characters ‘l’ (lowercase letter el), ‘O’ (uppercase letter oh), or ‘I’ (uppercase letter eye) as single character variable names. In some fonts, these characters are indistinguishable from the numerals one and zero. When tempted to use ‘l’, use ‘L’ instead.
 
