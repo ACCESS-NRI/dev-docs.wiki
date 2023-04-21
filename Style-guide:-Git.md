@@ -20,7 +20,7 @@ To add a feature to an existing development repository, first create an [issue](
 ### Naming
 All feature branches should be named using the naming convention described above prefixed with a unique issue number.
 
-`[issue number]-[short name separated by hyphens]`
+`[issue number]-[short-name-separated-by-hyphens]`
 
 Examples:
 * `9-some-issue`
