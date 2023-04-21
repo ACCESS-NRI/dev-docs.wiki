@@ -44,7 +44,7 @@ Note: Never use the characters ‘l’ (lowercase letter el), ‘O’ (uppercase
 
 ## Documentation
 ### Docstrings
-A docstring is a string literal that occurs as the first statement in a module, function, class, or method definition. Such a docstring becomes the \__doc__ special attribute of that object. All modules should normally have docstrings, and all functions and classes exported by a module should also have docstrings. A full description of docstring best practices can be found in the [PEP 257 - Docstring Conventions](https://peps.python.org/pep-0257/).
+A docstring is a string literal that occurs as the first statement in a module, function, class, or method definition. Such a docstring becomes the `__doc__` special attribute of that object. All modules should normally have docstrings, and all functions and classes exported by a module should also have docstrings. A full description of docstring best practices can be found in the [PEP 257 - Docstring Conventions](https://peps.python.org/pep-0257/).
 
 Example formatting for a multiline docstring describing a function containing multiple explicit arguments:
  
