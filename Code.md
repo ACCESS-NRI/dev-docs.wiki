@@ -4,9 +4,10 @@ All Python code should <i>where possible</i> follow the [PEP 8 - Style Guide for
 A quick reference is provided below for some of the most commonly used examples:
 
 ## Package names
-Python packages should have short, all-lowercase names. The use of underscores or hyphens is discouraged as per [PEP 8](https://peps.python.org/pep-0008/#package-and-module-names).
+Python packages should have short, all-lowercase names. The use of underscores is discouraged as per [PEP 8](https://peps.python.org/pep-0008/#package-and-module-names), however they can be included if it improves readability.
 Example: 
 * `mypackage`
+* `my_complex_package_name`
 
 ## Module names
 Module names should be short, all-lowercase, and ideally semantic in nature. Underscores can be used in the module name if it improves readability as per [PEP 8](https://peps.python.org/pep-0008/#package-and-module-names).
