@@ -16,7 +16,7 @@ Permanent branches should contain two default branches:
   * For release-candidate code ready to be tested
 
 ## Adding features and creating feature branches
-To add a new feature to an existing `development` repository, first create an [issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues) to both describe the new feature and/or problem being solved, and generate a unique issue number for tracking. Feature branches should be as short-lived as possible and reference an issue directly (where possible). Issues should be closed when feature branches are merged.
+To add a new feature to an existing `development` repository, first create an [issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues) to both describe the new feature and/or problem being solved, and generate a unique issue number for tracking. Feature branches should be as short-lived as possible and reference an issue directly (where possible). Issues should be closed when feature branches are merged or terminated.
 
 ### Naming
 All feature branches should be named using the naming convention described above prefixed with a unique issue number.
