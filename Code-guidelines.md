@@ -97,8 +97,10 @@ Example Sphinx-compatible [numpydoc](https://numpydoc.readthedocs.io/en/latest/f
         return result
 
     
-        
 ## Testing
+Robust and transparent software testing is a very important phase of the complete development cycle. To do this efficiently, [unit testing](https://realpython.com/pytest-python-testing/) is considered an industry-standard approach to evaluate Python code stability and performance.
+
+For testing Python code at ACESS-NRI, it is recommended that unit testing be completed using the [pytest framework](https://docs.pytest.org/en/7.3.x/). A library of pytest examples can be found [here](https://docs.pytest.org/en/7.3.x/example/index.html). 
 
 # Fortran
 
