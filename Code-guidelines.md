@@ -92,7 +92,11 @@ Example Sphinx-compatible [numpydoc](https://numpydoc.readthedocs.io/en/latest/f
 
         if type(arg1) == str and type(arg2) == float and type(arg3) == bool:
 
-            result = 'winner'
+            result = 'winning'
+      
+        else:
+
+            result = 'not winning'
 
         return result
 
