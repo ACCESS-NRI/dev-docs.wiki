@@ -66,22 +66,28 @@ A docstring (or documentation string) is a string literal that occurs as the fir
 
 Beyond providing code-level information to the user via the `__doc__` special attribute, docstrings can (and should) also be used to auto-generate package/API reference documentation. For this task, it is recommended to use [Sphinx](https://www.sphinx-doc.org/en/master/index.html).
 
-To auto-generate documentation using Sphinx, specific docstring formatting is required (i.e. you cannot use [PEP 257 - Docstring Conventions](https://peps.python.org/pep-0257/) formatting). Sphinx documentation should use the `sphinx-rtd-theme` found [here](https://pypi.org/project/sphinx-rtd-theme/).
+To auto-generate documentation using Sphinx, specific docstring formatting is required (i.e. you cannot use [PEP 257 - Docstring Conventions](https://peps.python.org/pep-0257/) formatting). For this, please use the [numpydoc](https://numpydoc.readthedocs.io/en/latest/format.html) syntax. Documentation should use the `sphinx-rtd-theme` found [here](https://pypi.org/project/sphinx-rtd-theme/).
 
-Example Sphinx-compatible formatting for a multiline docstring describing a function containing multiple explicit arguments:
+Example Sphinx-compatible [numpydoc](https://numpydoc.readthedocs.io/en/latest/format.html) formatting for a multiline docstring describing a function containing multiple explicit arguments:
  
     def my_function(arg1, arg2, arg3=True):
 
-        """Clear and concise function description.
+        """
+        Clear and concise function description.
 
-        :param arg1: argument description
-        :type arg1: string
-        :param arg2: argument description
-        :type arg2: float
-        :param arg3: argument description, defaults to True
-        :type arg3: bool, optional
-        :return: Description of returned object
-        :rtype: string
+        Parameters
+        ----------
+        arg1 : string
+               Argument 1 description
+        arg2 : float
+               Argument 2 description
+        arg3 : bool, default True
+               Argument 3 description
+
+        Returns
+        ----------
+        string
+            Description of returned object
         """
 
         if type(arg1) == str and type(arg2) == float and type(arg3) == bool:
@@ -90,8 +96,7 @@ Example Sphinx-compatible formatting for a multiline docstring describing a func
 
         return result
 
-A complete guide to writing [Sphinx](https://www.sphinx-doc.org/en/master/index.html)-compatible docstrings can be found [here](https://sphinx-rtd-tutorial.readthedocs.io/en/latest/docstrings.html)
-        
+    
         
 ## Testing
 
