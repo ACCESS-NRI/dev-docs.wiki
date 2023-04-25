@@ -103,12 +103,12 @@ Example Sphinx-compatible [numpydoc](https://numpydoc.readthedocs.io/en/latest/f
     
 ## Testing
 ### Overriding Principle
-Robust and transparent software testing is a very important phase of the complete development cycle. Routinely testing classes, functions and scripts not only ensures that code is working correctly, it also informs code optimisation.
+Robust and consistent software formatting and testing is a very important phase of the complete development cycle. Routinely evaluating and linting classes, functions and scripts not only ensures that code is working correctly, it also informs code optimisation.
 
 ### Linting
 
 ### Unit testing
-To do this efficiently, [unit testing](https://realpython.com/pytest-python-testing/) is considered an industry-standard approach to evaluate Python code stability and performance.
+To evaluate code stability, functionality and performance, [unit testing](https://realpython.com/pytest-python-testing/) is considered an industry-standard approach.
 
 For testing Python code at ACESS-NRI, it is recommended that unit testing be completed using the [pytest framework](https://docs.pytest.org/en/7.3.x/). A library of pytest examples can be found [here](https://docs.pytest.org/en/7.3.x/example/index.html). 
 
