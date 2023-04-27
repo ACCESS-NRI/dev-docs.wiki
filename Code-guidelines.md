@@ -3,6 +3,13 @@ All Python code should <i>where possible</i> follow the [PEP 8 - Style Guide for
 
 A quick reference is provided below for some of the most commonly used examples:
 
+## Imports
+### Jupyter notebooks
+All package imports should be grouped together and contained within a single cell, which is ideally the cell immediately following any cells containing titles, descriptions and licenses. Ideally all lines beginning with `import` should come first, with lines beginning with `from` second.
+
+### Python files (*.py)
+All package imports should be grouped together and immediately follow any comments containing titles, descriptions and licenses. Ideally all lines beginning with `import` should come first, with lines beginning with `from` second.
+
 ## Naming conventions
 ### Overriding Principle
 Names that are visible to the user as public parts of the API should follow conventions that reflect usage rather than implementation.
