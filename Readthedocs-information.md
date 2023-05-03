@@ -21,9 +21,9 @@ You need to set up a webhook through an integration so that RTD can build the do
 
 From the account of the owner (access-bot or other), setup the integration:
 
-    * go to the project admin page
-    * go to `integrations`
-    * click `Add integration`
-    * choose GitHub incoming webhook
+* go to the project admin page
+* go to `integrations`
+* click `Add integration`
+* choose GitHub incoming webhook
 
 To get previews to build in pull requests, under `Advanced Settings`, select "Build pull requests for this project".
