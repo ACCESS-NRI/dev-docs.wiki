@@ -51,6 +51,15 @@ Example:
 
 Note: Never use the characters ‘l’ (lowercase letter el), ‘O’ (uppercase letter oh), or ‘I’ (uppercase letter eye) as single character variable names. In some fonts, these characters are indistinguishable from the numerals one and zero. When tempted to use ‘l’, use ‘L’ instead.
 
+## Private functions/methods
+To define a private attribute or function/method within a given class, prefix the name with a single underscore(`_`).
+
+Example:
+* `my_function` becomes `_my_function`
+* `my_variable` becomes `_my_variable`
+
+Note: Python does not have _true_ private functions/methods, so restrictions to attributes or functions/methods prepended with an underscore (`_`) are not strictly enforced. The single underscore(`_`) is just a convention to denote an attribute or function/method is intended to be private.
+
 ## Documentation
 ### Overriding Principle
 Documenting software is very important! Documentation helps both users and developers to understand everything about a given piece of software or code. From more high-level aspects such as what is the purpose of the code, how it is put together and how it is deployed, to more low-level information including installation, troubleshooting and how the code can be implemented and/or extended.  
