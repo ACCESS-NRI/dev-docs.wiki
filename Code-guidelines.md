@@ -51,6 +51,9 @@ Example:
 
 Note: Never use the characters ‘l’ (lowercase letter el), ‘O’ (uppercase letter oh), or ‘I’ (uppercase letter eye) as single character variable names. In some fonts, these characters are indistinguishable from the numerals one and zero. When tempted to use ‘l’, use ‘L’ instead.
 
+### ACCESS-NRI organisation references
+All references to ACCESS-NRI within 'code situations' outside of already defined naming conventions (e.g. databases, arrays, dictionaries, lists etc) should use `access_nri`. For all 'non-code' examples (e.g. plot titles, script names, docstring descriptions etc), use `ACCESS-NRI`.
+
 ## Private functions/methods
 To define a private attribute or function/method within a given class, prefix the name with a single underscore(`_`).
 
@@ -59,9 +62,6 @@ Example:
 * `my_variable` becomes `_my_variable`
 
 Note: Python does not have _true_ private functions/methods, so restrictions to attributes or functions/methods prepended with an underscore (`_`) are not strictly enforced. The single underscore(`_`) is just a convention to denote an attribute or function/method is intended to be private.
-
-## ACCESS-NRI organisation references
-All references to ACCESS-NRI within 'code situations' outside of already defined naming conventions (e.g. databases, arrays, dictionaries, lists etc) should use `access_nri`. For all 'non-code' examples (e.g. plot titles, script names, docstring descriptions etc), use `ACCESS-NRI`.
 
 ## Documentation
 ### Overriding Principle
