@@ -1,10 +1,11 @@
-# Anaconda Python environment on gadi
+# Conda
+## Anaconda Python environment on gadi
 * Follow the instructions on: http://climate-cms.wikis.unsw.edu.au/Conda
 
-## Creating a personal environment for debugging
+### Creating a personal environment for debugging
 * http://climate-cms.wikis.unsw.edu.au/Conda#Creating_personal_environments
 
-### Steps for debugging Payu
+#### Steps for debugging Payu
 * Populate the `~/.condarc` by following the instructions above.
 * `$ conda deactivate`
 * If that returns the following error, simply follow the instructions, then log out and log back in: 
