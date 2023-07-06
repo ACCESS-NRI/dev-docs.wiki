@@ -63,4 +63,4 @@ By following these guidelines, you can help ensure that your GitHub issue is cle
 
 I don't want to issue-shame anyone, but empty issues are an anti-pattern. If you have time to create the issue, you can spend a minute putting in some descriptive text in the body of the issue. Not only is it good practice, an empty issue sends a message, and it isn't a good one.
 
-It is my opinion that pull requests should always be associated with an issue. The issue is where you outline the problem, discuss approaches and background. The pull request is where the codebase is updated to fix the related issue, including detailed code review. I am happy to include this as a guideline, just not sure where to put it: might be more appropriate in the pull requests section.
+Pull requests should always be associated with an issue. The issue is for outlining the problem, discuss approaches and background. The pull request is where the codebase is updated to fix the related issue, including detailed code review.
