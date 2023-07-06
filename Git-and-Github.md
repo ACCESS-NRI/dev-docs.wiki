@@ -59,8 +59,8 @@ All <i>direct</i> Github actions (e.g. repo creation, naming etc) follow the [Gi
 
 By following these guidelines, you can help ensure that your GitHub issue is clear, concise, and easy for others to understand and work on.
 
-### Anti-patterns
+### Guidelines
 
-I don't want to issue-shame anyone, but empty issues are an anti-pattern. If you have time to create the issue, you can spend a minute putting in some descriptive text in the body of the issue. Not only is it good practice, an empty issue sends a message, and it isn't a good one.
+Empty issues are an anti-pattern. There should be some descriptive text in the body of the issue. Not only is it good practice, an empty issue sends a message, and it isn't a good one.
 
 Pull requests should always be associated with an issue. The issue is for outlining the problem, discuss approaches and background. The pull request is where the codebase is updated to fix the related issue, including detailed code review.
