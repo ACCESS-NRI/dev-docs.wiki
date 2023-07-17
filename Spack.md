@@ -5,6 +5,7 @@ A Spack mirror contains the source code for Spack packages. On Gadi, a compute n
 ## How to create a Spack mirror
 
 $ spack spec <package-name> > ./mirror.list
+
 $ spack mirror create --file ./mirror.list
 
 ## How to add a Spack mirror to a Spack repository
