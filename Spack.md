@@ -12,3 +12,9 @@ spack mirror create --file ./mirror.list
 ```
 spack mirror add local_filesystem file://\<FULLPATH_TO_MIRROR_DIRECTORY\>
 ```
+
+# Reverse Dependencies
+```
+$ spack dependents -t oasis3-mct
+access-om2  cice5  libaccessom2  mom5
+```
