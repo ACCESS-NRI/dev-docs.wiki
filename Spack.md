@@ -4,13 +4,13 @@ A Spack mirror contains the source code for Spack packages. On Gadi, a compute n
 
 ### How to create a Spack mirror:
 ```
-spack spec \<PACKAGE_NAME\> > ./mirror.list
+spack spec PACKAGE_NAME > ./mirror.list
 spack mirror create --file ./mirror.list
 ```
 
 ### How to add a Spack mirror to a Spack repository
 ```
-spack mirror add local_filesystem file://\<FULLPATH_TO_MIRROR_DIRECTORY\>
+spack mirror add local_filesystem file://FULLPATH_TO_MIRROR_DIRECTORY
 ```
 
 ## Reverse Dependencies
