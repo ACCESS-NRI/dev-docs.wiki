@@ -1,3 +1,7 @@
+## Architecture Specifiers
+
+https://spack.readthedocs.io/en/latest/basic_usage.html#architecture-specifiers
+
 ## Mirror
 
 A Spack mirror contains the source code for Spack packages. On Gadi, a compute node does not allow Spack to download the source code from the Internet. A Spack mirror allows building Spack packages on a Gadi compute node. More details are available at https://spack.readthedocs.io/en/latest/mirrors.html . Below are instructions on how to create a Spack mirror containing all the source code required to build a particular package.
