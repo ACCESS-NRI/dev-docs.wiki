@@ -127,6 +127,10 @@ Robust and consistent software formatting and testing is a very important phase 
 ### Linting and formatting
 Linting is a 'quality-control' process to check code syntax and highlight issues or inconsistencies (e.g. spelling errors in function or variable names, incorrect indentation etc). This process is often automated in dedicated Python IDE's (e.g. Jupyter, PyCharm etc), so is typically most useful for evaluating *.py files. We recommend using the [Flake8](https://flake8.pycqa.org/en/latest/) package. In addition to linting, we recommend using the [black](https://pypi.org/project/black/) package as a code formatter.
 
+### Copyright license
+
+https://github.com/ACCESS-NRI/template
+
 ### Unit testing
 To evaluate code stability, functionality and performance, [unit testing](https://realpython.com/pytest-python-testing/) is considered an industry-standard approach.
 
