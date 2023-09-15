@@ -2,6 +2,13 @@
 
 https://spack.readthedocs.io/en/latest/basic_usage.html#architecture-specifiers
 
+## Docker Container for Spack Development
+
+Download the Spack development [Dockerfile](https://github.com/ACCESS-NRI/build-ci/blob/main/containers/Dockerfile.base-spack) and then build the dev image by running:
+```
+docker build -f Dockerfile.base-spack -t spack-dev:20230915 --target=dev  .
+```
+
 ## Mirror
 
 A Spack mirror contains the source code for Spack packages. On Gadi, a compute node does not allow Spack to download the source code from the Internet. A Spack mirror allows building Spack packages on a Gadi compute node. More details are available at https://spack.readthedocs.io/en/latest/mirrors.html . Below are instructions on how to create a Spack mirror containing all the source code required to build a particular package.
