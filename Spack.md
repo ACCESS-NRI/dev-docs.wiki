@@ -8,6 +8,7 @@ Download the Spack development [Dockerfile](https://github.com/ACCESS-NRI/build-
 ```
 docker build -f Dockerfile.base-spack -t spack-dev:20230915 --target=dev  .
 ```
+It contains the relevant Intel Compilers used to build `ACCESS-OM2`.
 
 ## Mirror
 
