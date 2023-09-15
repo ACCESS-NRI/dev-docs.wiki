@@ -2,7 +2,7 @@
 
 https://spack.readthedocs.io/en/latest/basic_usage.html#architecture-specifiers
 
-## Docker Container for Spack Development
+## ACCESS-OM2 Docker Container
 
 Download the Spack development [Dockerfile](https://github.com/ACCESS-NRI/build-ci/blob/main/containers/Dockerfile.base-spack) and then build the dev image by running:
 ```
