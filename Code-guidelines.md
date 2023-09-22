@@ -3,6 +3,13 @@ All Python code should <i>where possible</i> follow the [PEP 8 - Style Guide for
 
 A quick reference is provided below for some of the most commonly used examples:
 
+## Supported versions of Python
+
+Packages should support stable Python versions (security and bugfix).
+Refer to the [Python Developer Guide for the current status of Python versions](https://devguide.python.org/versions/).
+Package updates should announce the deprecation of Python versions that have reached their end-of-life.
+
+
 ## Imports
 ### Jupyter notebooks
 All package imports should be grouped together and contained within a single cell, which is ideally the cell immediately following any cells containing titles, descriptions and licenses. Ideally all lines beginning with `import` should come first, with lines beginning with `from` second.
