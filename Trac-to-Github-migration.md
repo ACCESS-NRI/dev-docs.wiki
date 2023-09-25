@@ -2,7 +2,7 @@ This page and its daughter pages document the process for migration of Trac to G
 
 The full process is only partially documented at https://github.com/ietf-ribose/tractive with some necessary details missing. In summary, the full process is:
 1. [Obtain all necessary permissions](Trac-to-Github-migration-1-Permissions).
-1. Set up communications between the migration host, the Trac server host, and Github.
+1. [Set up communications between the migration host, the Trac server host, and Github](Trac-to-Github-migration-2-Communications).
 1. For a repository in a Github organization:
    1. Determine the Trac username, real name, email address, and Github username of each Trac user.
    1. Create the Github repository
