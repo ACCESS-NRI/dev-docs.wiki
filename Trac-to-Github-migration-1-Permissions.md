@@ -1,7 +1,7 @@
 For the migration of CABLE Trac from https://trac.nci.org.au/trac/cable to https://github.com/CABLE-LSM/CABLE-Trac-archive the following permissions are needed, at the minimum:
 1. Permission to migrate from CABLE Subversion and CABLE Trac.
 
-   An NCI userid with 
+   Ensure that you can use an NCI userid with 
    1. SSH login permission to trac.nci.org.au
    1. File system permissions on trac.nci.org.au to Apache, Subversion and Trac directories such as
       ```
@@ -23,4 +23,4 @@ For the migration of CABLE Trac from https://trac.nci.org.au/trac/cable to https
       ```
 1. Permission to create and populate CABLE-LSM repositories such as https://github.com/CABLE-LSM/CABLE-Trac-archive.
  
-   A Github userid that is a member of both of the https://github.com/orgs/CABLE-LSM teams [Admins](https://github.com/orgs/CABLE-LSM/teams/Admins) and [devs](https://github.com/orgs/CABLE-LSM/teams/devs). 
+   Ensure that you can use a Github userid that is a member of both of the https://github.com/orgs/CABLE-LSM teams [Admins](https://github.com/orgs/CABLE-LSM/teams/Admins) and [devs](https://github.com/orgs/CABLE-LSM/teams/devs). 
