@@ -21,6 +21,6 @@ For the migration of CABLE Trac from https://trac.nci.org.au/trac/cable to https
       /usr/lib/python2.7/site-packages/trac
       /usr/share/trac
       ```
-1. Permission to create and populate repositories CABLE-LSM such as https://github.com/CABLE-LSM/CABLE-Trac-archive.
+1. Permission to create and populate CABLE-LSM repositories such as https://github.com/CABLE-LSM/CABLE-Trac-archive.
  
    A Github userid that is a member of both of the https://github.com/orgs/CABLE-LSM teams [Admins](https://github.com/orgs/CABLE-LSM/teams/Admins) and [devs](https://github.com/orgs/CABLE-LSM/teams/devs). 
