@@ -1,3 +1,5 @@
+The main software components used in the migration are [Reposurgeon](http://www.catb.org/~esr/reposurgeon/) and [IETF-Ribose Tractive](https://github.com/ietf-ribose/tractive). [PyGithub](https://pygithub.readthedocs.io/en/stable/introduction.html) is also used, mainly to look up Github usernames.
+
 The easiest way to track and maintain the software needed for the migration of Trac to Github is to create a Conda environment.
 This is despite the fact that Reposurgeon is written in Go, and IETF-Ribose Tractive is written in Ruby.
 
