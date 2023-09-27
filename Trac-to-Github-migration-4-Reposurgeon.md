@@ -6,7 +6,11 @@ The brief summary given on the [IETF-Ribose Tractive page](https://github.com/ie
 ```
 $ repotool initialize cable svn git
 ```
-2. In Step 2. the `--branchify` option [was retired after Reposurgeon 4.30](http://www.catb.org/esr/reposurgeon/repository-editing.html), so `READ_OPTIONS` should remain blank.
+2. In Step 2. the `--branchify` option [was retired after Reposurgeon 4.30](http://www.catb.org/esr/reposurgeon/repository-editing.html), so `READ_OPTIONS` should remain blank. 
+   In the case of migration of CABLE Trac to Github, `REMOTE_URL` is set to:
+   ```
+   REMOTE_URL = https://trac.nci.org.au/svn/cable
+   ```
 3. Step 3. is OK.
 4. Step 4. (downloading the Subversion repository in mirror mode) is quite complicated and needs a more detailed description.
    In the case of migration of CABLE Trac to Github, the URL `svn://trac.nci.org.au/svn/cable/` does not work from Gadi login. It fails with (e.g.):
