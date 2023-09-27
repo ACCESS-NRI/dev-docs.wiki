@@ -51,8 +51,7 @@ $ repotool initialize cable svn git
    Note that the load log indicates that some of the Subversion commits for CABLE include `.git` directories:
    ```
    $ grep '\/\.git\/' cable-mirror.load.log |sed 's/\/\.git\/.*/\/.git\//'|sort -u|more
-     * editing path : branches/Users/jxs599/CABLE/dev/2014/ACCESS-offline/PostProcessBin2NCDF-mapped/ACCESS_
-forcing_pkg/.git/
+     * editing path : branches/Users/jxs599/CABLE/dev/2014/ACCESS-offline/PostProcessBin2NCDF-mapped/ACCESS_forcing_pkg/.git/
      * editing path : branches/Users/jxs599/CABLE/dev/2014/model_analysis1_NetbeansGit/.git/
      * editing path : branches/Users/jxs599/CABLE/dev/2014/T-DependenceVcmax_svn/python/.git/
      * editing path : branches/Users/jxs599/CABLE/dev/branches/2014/Research/model_analysis1/.git/
