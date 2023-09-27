@@ -66,3 +66,10 @@ $ repotool initialize cable svn git
    remote: fatal: fsck error in packed object
    ```
    See https://github.com/newren/git-filter-repo/ for a possible fix.
+5. Step 5. involves running `make stubmap`.
+   In the case of migration of CABLE Trac to Github, the command used is
+   ```
+   make stubmap 2>&1 | tee make-stubmap.1.log
+   ```
+   so that a log file is also created. The resulting `cable.map` file then undergoes postprocessing.
+
