@@ -1,6 +1,6 @@
 This page describes the use of [Reposurgeon](http://www.catb.org/~esr/reposurgeon/repository-editing.html) to migrate a Subversion repository to Git. In the case of migration of CABLE Trac to Github, the Subversion repository is https://trac.nci.org.au/svn/cable/
 
-The brief summary given on the [IETF-Ribose Tractive page](https://github.com/ietf-ribose/tractive#migrate-svn) is incomplete and incorrect in parts. 
+The brief summary of the migration steps given on the [IETF-Ribose Tractive page](https://github.com/ietf-ribose/tractive#migrate-svn) is incomplete and incorrect in parts. 
 1. Step 1. should say `repotool initialize {name-of-repo} {source-vcs-type} {destination-vcs-type}`. 
    In the case of migration of CABLE Trac to Github, in the working directory `/g/data/tm70/pcl851/tractive/cable-trac-github`:
 ```
