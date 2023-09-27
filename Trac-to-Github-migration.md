@@ -4,7 +4,6 @@ The full process is only partially documented at https://github.com/ietf-ribose/
 1. [Obtain all necessary permissions](Trac-to-Github-migration-1-Permissions).
 1. [Set up communications between the migration host, the Trac server host, and Github](Trac-to-Github-migration-2-Communications).
 1. [Set up a Conda environment and install all the required software](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-Github-migration-3-Software).
-1. Create a Subversion to Git user map.
 1. Use [Reposurgeon](http://www.catb.org/~esr/reposurgeon/repository-editing.html) to migrate the Subversion repository to Git.
 1. Build the SVN Revision to Git Commit RevMap.
 1. Create the Github repository and grant permissions to relevant users.
