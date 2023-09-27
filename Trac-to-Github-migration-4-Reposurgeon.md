@@ -2,7 +2,7 @@ This page describes the use of [Reposurgeon](http://www.catb.org/~esr/reposurgeo
 
 The brief summary given on the [IETF-Ribose Tractive page](https://github.com/ietf-ribose/tractive#migrate-svn) is incomplete and incorrect in parts. 
 1. Step 1. should say `repotool initialize {name-of-repo} {source-vcs-type} {destination-vcs-type}`. 
-   In the case of migration of CABLE Trac to Github:
+   In the case of migration of CABLE Trac to Github, in the working directory `/g/data/tm70/pcl851/tractive/cable-trac-github`:
 ```
 $ repotool initialize cable svn git
 ```
@@ -72,4 +72,12 @@ $ repotool initialize cable svn git
    make stubmap 2>&1 | tee make-stubmap.1.log
    ```
    so that a log file is also created. The resulting `cable.map` file then undergoes postprocessing.
-
+   1. Jhan Srbinovsky supplied an RTF file, `current_cable_users.rtf`.
+   2. Using MacOS TextEdit [convert this file to plain text](https://support.lesley.edu/support/solutions/articles/4000111343-how-to-convert-a-document-into-plain-text-in-textedit-on-a-mac) `current_cable_users.txt`.
+   3. Upload this file to the working directory.
+   4. In the working directory, on Gadi login, run
+      ```
+      $ sed '/./{H;$!d} ; x ; s/\ncn:[:]*/ =/' current_cable_users.txt|sort -u > current_cable_users.sorted.txt
+      ```
+      This produces a file that is almost clean enough for further processing.
+   5. Next, use `gvim` to manually clean up `current_cable_users.sorted.txt`: remove the initial blank line, capitalize and repair names, to produce `current_cable_users.clean.txt'
