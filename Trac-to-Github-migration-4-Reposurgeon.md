@@ -80,4 +80,13 @@ $ repotool initialize cable svn git
       $ sed '/./{H;$!d} ; x ; s/\ncn:[:]*/ =/' current_cable_users.txt|sort -u > current_cable_users.sorted.txt
       ```
       This produces a file that is almost clean enough for further processing.
-   5. Next, use `gvim` to manually clean up `current_cable_users.sorted.txt`: remove the initial blank line, capitalize and repair names, to produce `current_cable_users.clean.txt`.
+   5. Use `gvim` to manually clean up `current_cable_users.sorted.txt`: remove the initial blank line, capitalize and repair names, to produce `current_cable_users.clean.txt`.
+   6. Sort `cable.map` as follows:
+      ```
+      sort -u cable.map > cable.sorted.map
+      ```
+   7. Use the Python script `format_author_map.py` to produce the sorted, postprocessed `cable.map` as follows;
+      ```
+      ./format_author_map.py <cable.sorted.map >cable.map
+      ```
+
