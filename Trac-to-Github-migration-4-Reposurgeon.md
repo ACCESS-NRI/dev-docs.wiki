@@ -6,7 +6,7 @@ The brief summary given on the [IETF-Ribose Tractive page](https://github.com/ie
 ```
 $ repotool initialize cable svn git
 ```
-2. In Step 2. the `--branchify` option [was retired after Reposurgeon 4.30](http://www.catb.org/esr/reposurgeon/repository-editing.html), so `READ_OPTIONS` should remain blank. 
+2. In Step 2. the `--branchify` option [was retired after Reposurgeon 4.30](http://www.catb.org/esr/reposurgeon/repository-editing.html), so `READ_OPTIONS` in `Makefile` should remain blank. 
    In the case of migration of CABLE Trac to Github, `REMOTE_URL` is set to:
    ```
    REMOTE_URL = https://trac.nci.org.au/svn/cable
