@@ -104,10 +104,11 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
    5. Use `gvim` to manually clean up `current_cable_users.sorted.txt`: remove the initial blank line, capitalize and repair names, to produce `current_cable_users.clean.txt`.
    6. Sort `cable.map` as follows:
       ```
-      sort -u cable.map > cable.sorted.map
+      $ cp -a cable.map cable.map.orig
+      $ sort -u cable.map > cable.sorted.map
       ```
    7. Use the Python script `format_author_map.py` to produce the sorted, postprocessed `cable.map` as follows;
       ```
-      ./format_author_map.py <cable.sorted.map >cable.map
+      $ ./format_author_map.py <cable.sorted.map >cable.map
       ```
 
