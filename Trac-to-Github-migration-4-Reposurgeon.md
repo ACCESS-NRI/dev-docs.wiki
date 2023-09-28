@@ -122,3 +122,11 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
    ```
    ln -s /g/data/tm70/pcl851/envs/tractive/bin/ruby /g/data/tm70/pcl851/envs/tractive/share/rubygems/bin/ruby
    ```
+   Unfortunately, this form of the command still fails as follows.
+   ```
+   $ tractive generate revmap --svn-local-path $(pwd)/cable-mirror --git-local-repo-path $(pwd)/cable-git --rev-timestamp-file cable.fo --revmap-output-file cable.revmap.txt
+   Progress: [====                                              ] 9.49% |
+   svn: E155007: '/g/data/tm70/pcl851/tractive/cable-trac-github/cable-mirror' is not a working copy
+   /g/data/tm70/pcl851/envs/tractive/share/rubygems/gems/tractive-1.0.22/lib/tractive/revmap_generator.rb:94:in `load': invalid format, document not terminated at line 3, column 3 [parse.c:561] (Ox::ParseError)
+   ...
+   ```
