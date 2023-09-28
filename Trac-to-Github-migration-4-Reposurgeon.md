@@ -24,11 +24,6 @@ $ repotool initialize cable svn git
     CVS_MODULE = cable
     #REMOTE_URL = cvs://$(CVS_HOST)/cable\#$(CVS_MODULE)
    ``` 
-   1. `READ_OPTIONS` remains empty.
-   2. `REMOTE_URL` is set to:
-      ```
-      REMOTE_URL = https://trac.nci.org.au/svn/cable
-      ```
 3. Step 3. is OK.
 4. Step 4. (downloading the Subversion repository in mirror mode) is quite complicated and needs a more detailed description.
    In the case of migration of CABLE Trac to Github, the URL `svn://trac.nci.org.au/svn/cable/` does not work from Gadi login. It fails with (e.g.):
