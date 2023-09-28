@@ -6,7 +6,24 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
 ```
 $ repotool initialize cable svn git
 ```
-2. In Step 2. the `--branchify` option [was retired after Reposurgeon 4.30](http://www.catb.org/esr/reposurgeon/repository-editing.html), so in the case of migration of CABLE Trac to Github, the following changes are made to `Makefile`: 
+2. In Step 2. the `--branchify` option [was retired after Reposurgeon 4.30](http://www.catb.org/esr/reposurgeon/repository-editing.html), so in the case of migration of CABLE Trac to Github, `READ_OPTIONS` remains empty, and the following changes are made to `Makefile`:
+   ```
+   $ diff -ub Makefile ../cable-trac-github/Makefile 
+   --- Makefile    2023-09-28 09:59:03.000000000 +1000
+   +++ ../cable-trac-github/Makefile       2023-09-28 10:12:35.000000000 +1000
+   @@ -34,9 +34,9 @@
+    #
+   
+    EXTRAS = 
+   -REMOTE_URL = svn://svn.debian.org/cable
+   +REMOTE_URL = https://trac.nci.org.au/svn/cable
+    #REMOTE_URL = https://cable.googlecode.com/svn/
+   -CVS_HOST = cable.cvs.sourceforge.net
+   +#CVS_HOST = cable.cvs.sourceforge.net
+    #CVS_HOST = cvs.savannah.gnu.org
+    CVS_MODULE = cable
+    #REMOTE_URL = cvs://$(CVS_HOST)/cable\#$(CVS_MODULE)
+   ``` 
    1. `READ_OPTIONS` remains empty.
    2. `REMOTE_URL` is set to:
       ```
