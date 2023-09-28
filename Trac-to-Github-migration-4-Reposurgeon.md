@@ -90,18 +90,18 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
 5. Step 5. involves running `make stubmap`.
    In the case of migration of CABLE Trac to Github, the command used is
    ```
-   make stubmap 2>&1 | tee make-stubmap.1.log
+   $ make stubmap 2>&1 | tee make-stubmap.log
    ```
-   so that a log file is also created. The resulting `cable.map` file then undergoes postprocessing.
-   1. Jhan Srbinovsky supplied an RTF file, `current_cable_users.rtf`.
-   2. Using MacOS TextEdit [convert this file to plain text](https://support.lesley.edu/support/solutions/articles/4000111343-how-to-convert-a-document-into-plain-text-in-textedit-on-a-mac) as `current_cable_users.txt`.
+   so that a log file is also created. The resulting `cable.map` file then undergoes postprocessing as follows.
+   1. Start with the the RTF file, `current_cable_users.rtf` provided by Jhan Srbinovsky.
+   2. On a Macbook, using MacOS TextEdit, [convert this file to plain text](https://support.lesley.edu/support/solutions/articles/4000111343-how-to-convert-a-document-into-plain-text-in-textedit-on-a-mac) as `current_cable_users.txt`.
    3. Upload this file to the working directory.
    4. In the working directory, on Gadi login, run
       ```
       $ sed '/./{H;$!d} ; x ; s/\ncn:[:]*/ =/' current_cable_users.txt|sort -u > current_cable_users.sorted.txt
       ```
       This produces a file that is almost clean enough for further processing.
-   5. Use `gvim` to manually clean up `current_cable_users.sorted.txt`: remove the initial blank line, capitalize and repair names, to produce `current_cable_users.clean.txt`.
+   5. Use `gvim` to manually clean up `current_cable_users.sorted.txt`: remove the initial blank line, then capitalize and repair names, to produce `current_cable_users.clean.txt`.
    6. Sort `cable.map` as follows:
       ```
       $ cp -a cable.map cable.map.orig
