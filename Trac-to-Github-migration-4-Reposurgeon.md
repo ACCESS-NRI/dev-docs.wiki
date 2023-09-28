@@ -112,3 +112,13 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
       $ ./format_author_map.py <cable.sorted.map >cable.map
       ```
 
+6. Step 6, involves generating the RevMap.
+   In the case of migration of CABLE Trac to Github, this initially fails as follows.
+   ```
+   $ tractive generate revmap --svn-local-path $(pwd)/cable-mirror --git-local-repo-path $(pwd)/cable-git --rev-timestamp-file cable.fo --revmap-output-file cable.revmap.txt
+   /g/data/tm70/pcl851/envs/tractive/share/rubygems/bin/tractive: line 6: /g/data/tm70/pcl851/envs/tractive/share/rubygems/bin/ruby: No such file or directory
+   ```
+   This is fixed by
+   ```
+   ln -s /g/data/tm70/pcl851/envs/tractive/bin/ruby /g/data/tm70/pcl851/envs/tractive/share/rubygems/bin/ruby
+   ```
