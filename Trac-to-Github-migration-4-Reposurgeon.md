@@ -90,7 +90,7 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
    ```
    so that a log file is also created. The resulting `cable.map` file then undergoes postprocessing.
    1. Jhan Srbinovsky supplied an RTF file, `current_cable_users.rtf`.
-   2. Using MacOS TextEdit [convert this file to plain text](https://support.lesley.edu/support/solutions/articles/4000111343-how-to-convert-a-document-into-plain-text-in-textedit-on-a-mac) `current_cable_users.txt`.
+   2. Using MacOS TextEdit [convert this file to plain text](https://support.lesley.edu/support/solutions/articles/4000111343-how-to-convert-a-document-into-plain-text-in-textedit-on-a-mac) as `current_cable_users.txt`.
    3. Upload this file to the working directory.
    4. In the working directory, on Gadi login, run
       ```
