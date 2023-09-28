@@ -83,7 +83,7 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
    ```
    $ repocutter expunge "/.git$"  "/.gitignore$"
    ```
-   but this does not actually work. The [Repocutter documentation](http://www.catb.org/~esr/reposurgeon/repocutter.html) explains that
+   but this actually produces an output dump file identical to the input. The [Repocutter documentation](http://www.catb.org/~esr/reposurgeon/repocutter.html) explains that
 
    > In the command descriptions, PATTERN arguments are regular expressions to match pathnames, constrained so that each match must be a path segment or a sequence of path segments; that is, the left end must be either at the start of path or immediately following a /, and the right end must precede a / or be at end of string.
  
