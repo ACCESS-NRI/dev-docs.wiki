@@ -59,9 +59,10 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
    $ svnrdump dump https://trac.nci.org.au/svn/cable >cable.dump
    $ svnadmin create cable-mirror
    $ cp -a cable-mirror/hooks/pre-revprop-change.tmpl cable-mirror/hooks/pre-revprop-change
-   $ svnadmin load cable-mirror < cable.dump 2>&1 | tee cable-mirror.load.log
+   $ repocutter expunge '.git'  '.gitignore' < cable.dump > cable.filtered.dump
+   $ svnadmin load cable-mirror < cable.filtered.dump 2>&1 | tee cable-mirror.load.log
    ```
-   Note that the load log indicates that some of the Subversion commits for CABLE include `.git` directories:
+   Note that if the `repocutter` command is omitted, the load log indicates that some of the Subversion commits for CABLE include `.git` directories:
    ```
    $ grep '\/\.git\/' cable-mirror.load.log |sed 's/\/\.git\/.*/\/.git\//'|sort -u|more
      * editing path : branches/Users/jxs599/CABLE/dev/2014/ACCESS-offline/PostProcessBin2NCDF-mapped/ACCESS_forcing_pkg/.git/
@@ -78,11 +79,14 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
    remote: error: object ...: hasDotgit: contains '.git'
    remote: fatal: fsck error in packed object
    ```
-   See https://github.com/newren/git-filter-repo/ for a possible fix.
-   A better fix could be to use `repocutter` as follows:
+   The [Reposurgeon documentation](http://www.catb.org/esr/reposurgeon/repository-editing.html#_avoid_git_svn_lossage_with_repocutter_filtering) says to use `repocutter` as follows:
    ```
-   $ repocutter expunge "/.git$"  "/.gitignore$" < cable.dump > cable.filtered.dump
+   $ repocutter expunge "/.git$"  "/.gitignore$"
    ```
+   but this does not actually work. The [Repocutter documentation](http://www.catb.org/~esr/reposurgeon/repocutter.html) explains that
+
+   > In the command descriptions, PATTERN arguments are regular expressions to match pathnames, constrained so that each match must be a path segment or a sequence of path segments; that is, the left end must be either at the start of path or immediately following a /, and the right end must precede a / or be at end of string.
+ 
 5. Step 5. involves running `make stubmap`.
    In the case of migration of CABLE Trac to Github, the command used is
    ```
