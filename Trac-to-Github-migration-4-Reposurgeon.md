@@ -3,9 +3,9 @@ This page describes the use of [Reposurgeon](http://www.catb.org/~esr/reposurgeo
 The brief summary of the migration steps given on the [IETF-Ribose Tractive page](https://github.com/ietf-ribose/tractive#migrate-svn) is incomplete and incorrect in parts. 
 1. Step 1. should say `repotool initialize {name-of-repo} {source-vcs-type} {destination-vcs-type}`. 
    In the case of migration of CABLE Trac to Github, in the working directory `/g/data/tm70/pcl851/tractive/cable-trac-github`:
-```
-$ repotool initialize cable svn git
-```
+   ```
+   $ repotool initialize cable svn git
+   ```
 2. In Step 2. the `--branchify` option [was retired after Reposurgeon 4.30](http://www.catb.org/esr/reposurgeon/repository-editing.html), so in the case of migration of CABLE Trac to Github, `READ_OPTIONS` remains empty, and the following changes are made to `Makefile`:
    ```
    $ diff -ub Makefile ../cable-trac-github/Makefile 
