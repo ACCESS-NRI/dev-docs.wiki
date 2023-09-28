@@ -79,6 +79,10 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
    remote: fatal: fsck error in packed object
    ```
    See https://github.com/newren/git-filter-repo/ for a possible fix.
+   A better fix could be to use `repocutter` as follows:
+   ```
+   $ repocutter expunge "/.git$"  "/.gitignore$" < cable.dump > cable.filtered.dump
+   ```
 5. Step 5. involves running `make stubmap`.
    In the case of migration of CABLE Trac to Github, the command used is
    ```
