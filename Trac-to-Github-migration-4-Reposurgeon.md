@@ -130,3 +130,12 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
    /g/data/tm70/pcl851/envs/tractive/share/rubygems/gems/tractive-1.0.22/lib/tractive/revmap_generator.rb:94:in `load': invalid format, document not terminated at line 3, column 3 [parse.c:561] (Ox::ParseError)
    ...
    ```
+   The following command succeeds:
+   ```
+   $ tractive generate revmap --svn-url https://trac.nci.org.au/svn/cable --git-local-repo-path $(pwd)/cable-git --rev-timestamp-file cable.fo --revmap-output-file cable.revmap.txt
+   ...
+   Progress: [==================================================] 100.00% |[2023-09-29 02:04:51] INFO  | 
+   
+   Following revisions are skipped because they don't have a corresponding git commit. []
+   $
+   ```
