@@ -1,12 +1,12 @@
 This page describes the use of [Reposurgeon](http://www.catb.org/~esr/reposurgeon/repository-editing.html) to migrate a Subversion repository to Git. In the case of migration of CABLE Trac to Github, the Subversion repository is https://trac.nci.org.au/svn/cable/
 
 The brief summary of the migration steps given on the [IETF-Ribose Tractive page](https://github.com/ietf-ribose/tractive#migrate-svn) is incomplete and incorrect in parts. 
-1. Step 1. should say `repotool initialize {name-of-repo} {source-vcs-type} {destination-vcs-type}`. 
+1. Step 1 should say `repotool initialize {name-of-repo} {source-vcs-type} {destination-vcs-type}`. 
    In the case of migration of CABLE Trac to Github, in the working directory `/g/data/tm70/pcl851/tractive/cable-trac-github`:
    ```
    $ repotool initialize cable svn git
    ```
-2. In Step 2. the `--branchify` option [was retired after Reposurgeon 4.30](http://www.catb.org/esr/reposurgeon/repository-editing.html), so in the case of migration of CABLE Trac to Github, `READ_OPTIONS` remains empty, and the following changes are made to `Makefile`:
+2. In Step 2, the `--branchify` option [was retired after Reposurgeon 4.30](http://www.catb.org/esr/reposurgeon/repository-editing.html), so in the case of migration of CABLE Trac to Github, `READ_OPTIONS` remains empty, and the following changes are made to `Makefile`:
    ```
    $ diff -ub Makefile ../cable-trac-github/Makefile 
    --- Makefile    2023-09-28 09:59:03.000000000 +1000
@@ -24,8 +24,8 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
     CVS_MODULE = cable
     #REMOTE_URL = cvs://$(CVS_HOST)/cable\#$(CVS_MODULE)
    ``` 
-3. Step 3. is OK.
-4. Step 4. (downloading the Subversion repository in mirror mode) is quite complicated and needs a more detailed description.
+3. Step 3 is OK.
+4. Step 4 (downloading the Subversion repository in mirror mode) is quite complicated and needs a more detailed description.
    In the case of migration of CABLE Trac to Github, the URL `svn://trac.nci.org.au/svn/cable/` does not work from Gadi login. It fails with (e.g.):
 
    ```
@@ -87,7 +87,7 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
 
    > In the command descriptions, PATTERN arguments are regular expressions to match pathnames, constrained so that each match must be a path segment or a sequence of path segments; that is, the left end must be either at the start of path or immediately following a /, and the right end must precede a / or be at end of string.
  
-5. Step 5. involves running `make stubmap`.
+5. Step 5 involves running `make stubmap`.
    In the case of migration of CABLE Trac to Github, the command used is
    ```
    $ make stubmap 2>&1 | tee make-stubmap.log
