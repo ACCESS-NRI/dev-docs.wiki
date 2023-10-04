@@ -112,30 +112,5 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
       $ ./format_author_map.py <cable.sorted.map >cable.map
       ```
 
-6. Step 6, involves generating the RevMap.
-   In the case of migration of CABLE Trac to Github, this initially fails as follows.
-   ```
-   $ tractive generate revmap --svn-local-path $(pwd)/cable-mirror --git-local-repo-path $(pwd)/cable-git --rev-timestamp-file cable.fo --revmap-output-file cable.revmap.txt
-   /g/data/tm70/pcl851/envs/tractive/share/rubygems/bin/tractive: line 6: /g/data/tm70/pcl851/envs/tractive/share/rubygems/bin/ruby: No such file or directory
-   ```
-   This is fixed by
-   ```
-   ln -s /g/data/tm70/pcl851/envs/tractive/bin/ruby /g/data/tm70/pcl851/envs/tractive/share/rubygems/bin/ruby
-   ```
-   Unfortunately, this form of the command still fails as follows.
-   ```
-   $ tractive generate revmap --svn-local-path $(pwd)/cable-mirror --git-local-repo-path $(pwd)/cable-git --rev-timestamp-file cable.fo --revmap-output-file cable.revmap.txt
-   Progress: [====                                              ] 9.49% |
-   svn: E155007: '/g/data/tm70/pcl851/tractive/cable-trac-github/cable-mirror' is not a working copy
-   /g/data/tm70/pcl851/envs/tractive/share/rubygems/gems/tractive-1.0.22/lib/tractive/revmap_generator.rb:94:in `load': invalid format, document not terminated at line 3, column 3 [parse.c:561] (Ox::ParseError)
-   ...
-   ```
-   The following command succeeds:
-   ```
-   $ tractive generate revmap --svn-url https://trac.nci.org.au/svn/cable --git-local-repo-path $(pwd)/cable-git --rev-timestamp-file cable.fo --revmap-output-file cable.revmap.txt
-   ...
-   Progress: [==================================================] 100.00% |[2023-09-29 02:04:51] INFO  | 
-   
-   Following revisions are skipped because they don't have a corresponding git commit. []
-   $
-   ```
+6. Step 6 involves running `make`.
+   The `make` succeeds, but due to Step 4, it renumbers the commits.
