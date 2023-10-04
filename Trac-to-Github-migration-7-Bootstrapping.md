@@ -32,7 +32,6 @@ revmap_path: ./example-revmap.txt
 ```
 with
 ```
-# Trac-specific information
 trac:
   # Trac database location
   database: sqlite://trac/cable/db/trac.db
@@ -46,7 +45,7 @@ github:
   repo: 'CABLE-LSM/CABLE-Trac-archive'
 
   # GitHub user Personal Access Token
-  token: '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'
+  token: [redacted]
 
   local_repo_path: ./cable-git
 # RevMap file to use for migration
