@@ -25,7 +25,7 @@ github:
   repo: 'example-org/target-repository'
 
   # GitHub user Personal Access Token
-  token: 'ghp_fpsc4de1f0c46e01576810740c9242097cba4619486'
+  token: [redacted]
 
 # RevMap file to use for migration
 revmap_path: ./example-revmap.txt
