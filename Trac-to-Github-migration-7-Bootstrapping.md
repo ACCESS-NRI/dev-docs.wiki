@@ -34,7 +34,7 @@ with
 ```
 trac:
   # Trac database location
-  database: sqlite://trac/cable/db/trac.db
+  database: sqlite://data/trac/cable/db/trac.db
 
   # URL of the Trac "tickets" interface
   ticketbaseurl: https://trac.nci.org.au/trac/cable
@@ -51,9 +51,15 @@ github:
 # RevMap file to use for migration
 revmap_path: ./cable.revmap.txt
 ```
-At this point, bootstrapping results in an error:
+The bootstrapping then proceeds as follows:
 ```
-(base) [pcl851@gadi-login-07 cable-trac-github]$ tractive -i
-[2023-10-04 17:37:30] ERROR | SQLite3::CantOpenException: unable to open database file
+$ mkdir -p data/trac/cable/db
+$ rsync -a trac:/data/trac/cable/db data/trac/cable/*.db data/trac/cable/db
+$ tractive -i > tractive.config.bootstrap.yaml
 ```
-
+Note that here we have copied the Sqlite `*.db` file from the `trac` server since Gadi login has SSH access to `trac`, but SQLite3
+cannot see the database remotely. Without this copy, the `tractive -i` bootstrapping results in the following error.
+```
+$ tractive -i
+[2023-10-04 19:15:11] ERROR | SQLite3::CantOpenException: unable to open database file
+```
