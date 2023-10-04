@@ -51,4 +51,9 @@ github:
 # RevMap file to use for migration
 revmap_path: ./cable.revmap.txt
 ```
+At this point, bootstrapping results in an error:
+```
+(base) [pcl851@gadi-login-07 cable-trac-github]$ tractive -i
+[2023-10-04 17:37:30] ERROR | SQLite3::CantOpenException: unable to open database file
+```
 
