@@ -8,10 +8,9 @@ A script to create a Conda and Ruby environment for the migration is included as
 A typical Conda environment for Reposurgeon and IETF-Ribose Tractive would be similar to the following list, including `pygithub`, `reposurgeon` and `ruby`:
 ```
 $ conda list
-# packages in environment at /g/data/tm70/pcl851/envs/trac:
+# packages in environment at /g/data/tm70/pcl851/envs/tractive:
 #
 # Name                    Version                   Build  Channel
-_go_select                2.3.0                       cgo  
 _libgcc_mutex             0.1                        main  
 _openmp_mutex             5.1                       1_gnu  
 _sysroot_linux-64_curr_repodata_hack 3                   haa98f57_10  
@@ -20,20 +19,19 @@ binutils_linux-64         2.38.0               hc2dff05_0
 boltons                   23.0.0          py311h06a4308_0  
 brotlipy                  0.7.0           py311h5eee18b_1002  
 bzip2                     1.0.8                h7b6447c_0  
-ca-certificates           2023.7.22            hbcca054_0    conda-forge
-certifi                   2023.7.22          pyhd8ed1ab_0    conda-forge
+ca-certificates           2023.08.22           h06a4308_0  
+certifi                   2023.7.22       py311h06a4308_0  
 cffi                      1.15.1          py311h5eee18b_3  
 charset-normalizer        2.0.4              pyhd3eb1b0_0  
-conda                     23.7.4          py311h38be061_0    conda-forge
+conda                     23.9.0          py311h06a4308_0  
 conda-package-handling    2.2.0           py311h06a4308_0  
 conda-package-streaming   0.9.0           py311h06a4308_0  
-cryptography              41.0.2          py311h22a60cf_0  
+cryptography              41.0.3          py311hdda0065_0  
 deprecated                1.2.14             pyh1a96a4e_0    conda-forge
 gcc_impl_linux-64         11.2.0               h1234567_1  
 gcc_linux-64              11.2.0               h5c386dc_0  
 gdbm                      1.18                 hd4cb3f1_4  
 gmp                       6.2.1                h295c915_3  
-go                        1.19.3               hcefc947_0  
 gxx_impl_linux-64         11.2.0               h1234567_1  
 gxx_linux-64              11.2.0               hc2dff05_0  
 idna                      3.4             py311h06a4308_0  
@@ -44,16 +42,14 @@ ld_impl_linux-64          2.38                 h1181459_1
 libffi                    3.4.4                h6a678d5_0  
 libgcc-devel_linux-64     11.2.0               h1234567_1  
 libgcc-ng                 11.2.0               h1234567_1  
-libgfortran-ng            11.2.0               h00389a5_1  
-libgfortran5              11.2.0               h1234567_1  
 libgomp                   11.2.0               h1234567_1  
 libsodium                 1.0.18               h36c2ea0_1    conda-forge
 libstdcxx-devel_linux-64  11.2.0               h1234567_1  
 libstdcxx-ng              11.2.0               h1234567_1  
 libuuid                   1.41.5               h5eee18b_0  
 ncurses                   6.4                  h6a678d5_0  
-openssl                   3.0.10               h7f8727e_2  
-packaging                 23.0            py311h06a4308_0  
+openssl                   3.0.11               h7f8727e_2  
+packaging                 23.1            py311h06a4308_0  
 pip                       23.2.1          py311h06a4308_0  
 pluggy                    1.0.0           py311h06a4308_1  
 pycosat                   0.6.4           py311h5eee18b_0  
@@ -63,8 +59,9 @@ pyjwt                     2.8.0              pyhd8ed1ab_0    conda-forge
 pynacl                    1.5.0           py311h5eee18b_0  
 pyopenssl                 23.2.0          py311h06a4308_0  
 pysocks                   1.7.1           py311h06a4308_0  
-python                    3.11.4               h955ad1f_0  
+python                    3.11.5               h955ad1f_0  
 python_abi                3.11                    2_cp311    conda-forge
+pyyaml                    6.0             py311h5eee18b_1  
 readline                  8.2                  h5eee18b_0  
 reposurgeon               4.35                          0    dnachun
 requests                  2.31.0          py311h06a4308_0  
@@ -75,11 +72,11 @@ six                       1.16.0             pyh6c4a22f_0    conda-forge
 sqlite                    3.41.2               h5eee18b_0  
 sysroot_linux-64          2.17                h57e8cba_10  
 tk                        8.6.12               h1ccaba5_0  
-toolz                     0.12.0          py311h06a4308_0  
 tqdm                      4.65.0          py311h92b7b1e_0  
+truststore                0.8.0           py311h06a4308_0  
 tzdata                    2023c                h04d1e81_0  
 urllib3                   1.26.16         py311h06a4308_0  
-wheel                     0.38.4          py311h06a4308_0  
+wheel                     0.41.2          py311h06a4308_0  
 wrapt                     1.14.1          py311h5eee18b_0  
 xz                        5.4.2                h5eee18b_0  
 yaml                      0.2.5                h7b6447c_0  
@@ -88,8 +85,8 @@ zstandard                 0.19.0          py311h5eee18b_0
 ```
 Rather than using the `~/.bashrc` edits added by `conda init`, the following convenience function is added to `~/.bashrc` and used instead:
 ```
-conda_env_trac() {
-    my_conda_env=${1:-/g/data/tm70/pcl851/envs/trac}
+conda_env_tractive() {
+    my_conda_env=${1:-/g/data/tm70/pcl851/envs/tractive}
     my_conda_setup="$("${my_conda_env}/bin/conda" 'shell.bash' 'hook' 2> /dev/null)"
     if [ $? -eq 0 ]; then
         eval "$my_conda_setup"
@@ -109,7 +106,7 @@ $ gem list
 *** LOCAL GEMS ***
 
 abbrev (default: 0.1.0)
-activesupport (7.0.7)
+activesupport (7.0.8)
 base64 (default: 0.1.1)
 benchmark (default: 0.2.0)
 bigdecimal (default: 3.1.1)
@@ -146,8 +143,8 @@ irb (default: 1.4.1)
 json (default: 2.6.1)
 logger (default: 1.5.0)
 mime-types (3.5.1)
-mime-types-data (3.2023.0808)
-minitest (5.19.0)
+mime-types-data (3.2023.1003)
+minitest (5.20.0)
 mutex_m (default: 0.1.1)
 mysql2 (0.5.5)
 net-http (default: 0.3.0)
@@ -178,11 +175,11 @@ rinda (default: 0.1.1)
 ruby (0.1.0)
 ruby2_keywords (default: 0.0.5)
 securerandom (default: 0.2.0)
-sequel (5.71.0)
+sequel (5.73.0)
 set (default: 1.0.2)
 shellwords (default: 0.1.0)
 singleton (default: 0.1.1)
-sqlite3 (1.6.3 x86_64-linux)
+sqlite3 (1.6.6 x86_64-linux)
 stringio (default: 3.0.1)
 strscan (default: 3.0.1)
 syslog (default: 0.1.0)
