@@ -7,7 +7,7 @@ The full process is only partially documented at https://github.com/ietf-ribose/
 1. [Use Reposurgeon to migrate the Subversion repository to Git](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-Github-migration-4-Reposurgeon).
 1. [Build the SVN Revision to Git Commit RevMap](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-Github-migration-5-RevMap).
 1. Create the Github repository and grant permissions to relevant users.
-1. Bootstrap the Tractive config file.
+1. [Bootstrap the Tractive config file](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-Github-migration-7-Bootstrapping).
 1. Create a Trac to Github user map.
 1. Configure the mapping in the Tractive config file.
 1. Run Tractive.
