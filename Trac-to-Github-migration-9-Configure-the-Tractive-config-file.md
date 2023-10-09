@@ -39,7 +39,7 @@ In the case of migration of CABLE Trac to Github, Stage 2 includes the following
              github_owner = @users[owner]["username"]
                                          ^^^^^^^^^^^^
    ```
-   Each time this occurs, add the owner as a new user in `tractive.config.yaml` and run Tractive again as above.
+   Each time this occurs, add the owner as a new user in `tractive.config.yaml` and run Tractive again as above, replacing `personal.1.` with `personal.n.` for each step `n`.
 1. In this case, the users added after two runs are:
    ```
    ned@nedhaughton.com:
