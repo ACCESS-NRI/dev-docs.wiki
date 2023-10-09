@@ -73,5 +73,5 @@ and every instance of `username:` to `penguian` (the owner of the personal repos
    $ grep owner logs/tractive.personal.*.log | cut -d':' -f5 logs/tractive.owners.log | sort -u > owners.txt
    ```
 
-Stage 3 involves reconciling the owners obtained in Stage 2 with the members of the GitHub organization to be used for the oganizational repository. In the case of migration of CABLE Trac to Github, this organization is CABLE-LSM.
+Stage 3 involves reconciling the owners obtained in Stage 2 with the members of the GitHub organization to be used for the organizational repository. In the case of migration of CABLE Trac to Github, this organization is CABLE-LSM.
 
