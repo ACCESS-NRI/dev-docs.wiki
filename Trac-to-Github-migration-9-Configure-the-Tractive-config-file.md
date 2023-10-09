@@ -29,5 +29,31 @@ In the case of migration of CABLE Trac to Github, Stage 2 includes the following
 1. Edit `tractive.config.yaml` to change `github:` `repo:` to `penguian/cable-trac` and `token:` to the new personal access token. Save a copy as `tractive.config.personal.1.yaml`.
 1. Run Tractive as follows:
    ```
-   tractive 2>&1 | tee logs/tractive.personal.1.log
+   tractive --verbose 2>&1 | tee logs/tractive.personal.1.log
    ``` 
+   This may result in an error such as:
+   ```
+   [2023-10-09 13:50:19] DEBUG | ..owner in trac: srb001@csiro.au
+   /g/data/tm70/pcl851/envs/tractive/share/rubygems/gems/tractive-1.0.22/lib/tractive/migrator/converter/trac_to_github.rb:184:in `compose': 
+   undefined method `[]' for nil:NilClass (NoMethodError)
+             github_owner = @users[owner]["username"]
+                                         ^^^^^^^^^^^^
+   ```
+   Each time this occurs, add the owner as a new user in `tractive.config.yaml` and run Tractive again as above.
+1. In this case, the users added after two runs are:
+   ```
+   ned@nedhaughton.com:
+     email: ned@nedhaughton.com
+     name: Ned Haughton
+     username: penguian
+   [...]
+   srb001@csiro.au:
+     email: srb001@csiro.au
+     name: Jhan Srbinovsky
+     username: penguian
+   ```
+1. In this case, the `tractive` command succeeds on the third run.
+1. Run the following command to otain a list of owners
+   ```
+   $ grep owner logs/tractive.personal.*.log | cut -d':' -f5 logs/tractive.owners.log | sort -u > owners.txt
+   ```
