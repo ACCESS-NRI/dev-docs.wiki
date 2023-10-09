@@ -74,4 +74,20 @@ and every instance of `username:` to `penguian` (the owner of the personal repos
    ```
 
 Stage 3 involves reconciling the owners obtained in Stage 2 with the members of the GitHub organization to be used for the organizational repository. In the case of migration of CABLE Trac to Github, this organization is CABLE-LSM.
+The problem in this case is that the names provided in `current_cable_users.txt` don't always correspond to the names of users known to GitHub. Luckily, only the 24 members of the CABLE-LSM organization need to be examined. This examination results in the following differences.
+```
+$ diff -yw --suppress-common-lines current_cable_users.clean.txt current_cable_users.github.txt 
+ab7412 = Alison Bennett					      |	ab7412 = Alison C Bennett
+amu561 = Anna Ukkola					      |	amu561 = aukkola
+aph502 = Aidan P Heerdegen				      |	aph502 = Aidan Heerdegen
+mm3972 = Mengyuan Mu					      |	mm3972 = Mu Mengyuan
+rk4417 = Ramzi Kutteh					      |	rk4417 = rkutteh
+rml599 = Rachel Law					      |	rml599 = rml599gh
+yxw599 = Yingping Wang					      |	yxw599 = yingping Wang
+zh1263 = Zhongmin Hu					      |	zh1263 = zhongmin2023
+```
+
+ 
+
+
 
