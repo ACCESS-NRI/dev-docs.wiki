@@ -40,8 +40,21 @@ and every instance of `username:` to `penguian` (the owner of the personal repos
              github_owner = @users[owner]["username"]
                                          ^^^^^^^^^^^^
    ```
-   Note: [Newer versions of Tractive have better error messages](https://github.com/ietf-ribose/tractive/pull/109).
    Each time this error occurs, add the owner as a new user in `tractive.config.yaml` and run Tractive again as above, replacing `personal.1.` with `personal.n.` for each step `n`.
+
+   Note: 
+   1. The `DEBUG` message is printed because the Tractive Ruby code in the function `compose` in
+`/g/data/tm70/pcl851/envs/tractive/share/rubygems/gems/tractive-1.0.22/lib/tractive/migrator/converter/trac_to_github.rb` has been changed from
+      ```
+          github_owner = @users[owner]["username"]
+          $logger.debug("..owner in trac: #{owner}")
+      ```
+      to
+      ```
+          $logger.debug("..owner in trac: #{owner}")
+          github_owner = @users[owner]["username"]
+      ```
+   2. [Newer versions of Tractive have better error messages](https://github.com/ietf-ribose/tractive/pull/109).
 1. In this case, the users added after two runs are:
    ```
    ned@nedhaughton.com:
@@ -59,3 +72,6 @@ and every instance of `username:` to `penguian` (the owner of the personal repos
    ```
    $ grep owner logs/tractive.personal.*.log | cut -d':' -f5 logs/tractive.owners.log | sort -u > owners.txt
    ```
+
+Stage 3 involves reconciling the owners obtained in Stage 2 with the members of the GitHub organization to be used for the oganizational repository. In the case of migration of CABLE Trac to Github, this organization is CABLE-LSM.
+
