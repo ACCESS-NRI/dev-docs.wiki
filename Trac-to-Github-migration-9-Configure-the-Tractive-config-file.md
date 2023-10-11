@@ -103,20 +103,21 @@ The problem in this case is that the names provided in `current_cable_users.txt`
    ```
 1. Edit the `current_cable_users.clean.txt` file produced in [4 Reposurgeon](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-Github-migration-4-Reposurgeon) Step 5 to produce the file `current_cable_users.github.txt`, by changing the names of members of the `CABLE-LSM` `dev` team to their GitHub names. The differences are as follows.
    ```
-   $ diff -yw --suppress-common-lines current_cable_users.clean.txt current_cable_users.github.txt 
-   ab7412 = Alison Bennett                                    | ab7412 = Alison C Bennett
-   amu561 = Anna Ukkola                                       | amu561 = aukkola
-   aph502 = Aidan P Heerdegen                                 | aph502 = Aidan Heerdegen
-   mm3972 = Mengyuan Mu                                       | mm3972 = Mu Mengyuan
-   rk4417 = Ramzi Kutteh                                      | rk4417 = rkutteh
-   rml599 = Rachel Law                                        | rml599 = rml599gh
-   yxw599 = Yingping Wang                                     | yxw599 = yingping Wang
-   zh1263 = Zhongmin Hu                                       | zh1263 = zhongmin2023
+   $ diff -y --suppress-common-lines current_cable_users.clean.txt current_cable_users.github.txt
+   ab7412 = Alison Bennett                                       | ab7412 = Alison C Bennett
+   amu561 = Anna Ukkola                                          | amu561 = aukkola
+   aph502 = Aidan P Heerdegen                                    | aph502 = Aidan Heerdegen
+   jxs599 = Jhan Srbinovsky                                      | jxs599 = JhanSrbinovsky
+   mm3972 = Mengyuan Mu                                          | mm3972 = Mu Mengyuan
+   rk4417 = Ramzi Kutteh                                         | rk4417 = rkutteh
+   rml599 = Rachel Law                                           | rml599 = rml599gh
+   yxw599 = Yingping Wang                                        | yxw599 = yingping Wang
+   zh1263 = Zhongmin Hu                                          | zh1263 = zhongmin2023
    ```
 1. Edit `current_cable_users.github.txt` to produce `current_cable_users.github.extra.txt`, by adding owners from `extra_cable_users.txt`
 that correspond to members of the `CABLE-LSM` `dev` team, and also checking against `cable.owners.txt`. The differences are as follows.
    ```
-   $ diff -yw --suppress-common-lines current_cable_users.github.txt current_cable_users.github.extra.txt
+   $ diff -y --suppress-common-lines current_cable_users.github.txt current_cable_users.github.extra.txt
                                                                  > B Pak = Bernard Pak
                                                                  > EAK/JS/BP = JhanSrbinovsky
                                                                  > jhan = JhanSrbinovsky
@@ -127,17 +128,39 @@ that correspond to members of the `CABLE-LSM` `dev` team, and also checking agai
                                                                  > ying-ping wang = yingping Wang
                                                                  > yp wang = yingping Wang
    ```
-2. Edit `cable.map` to produce `cable.github.map`, to use the GitHub names corresponding to members of the `CABLE-LSM` `dev` team. The differences are as follows. 
+1. Sort `current_cable_users.github.extra.txt` as follows, to produce `current_cable_users.github.extra.sorted.txt`.
+   ```
+   $ sort -k 3 current_cable_users.github.extra.txt > current_cable_users.github.extra.sorted.txt
+1. Edit `cable.map` to produce `cable.github.map`, by changing the names of the `CABLE-LSM` `dev` team to their GitHub names, and adding missing members. The differences are as follows. 
    ```
    $ diff -yw --suppress-common-lines cable.map cable.github.map 
    ab7412 = Alison Bennett <ab7412@nci.org.au>                   | ab7412 = Alison C Bennett <ab7412@nci.org.au>
    amu561 = Anna Ukkola <amu561@nci.org.au>                      | amu561 = aukkola <amu561@nci.org.au>
                                                                  > aph502 = Aidan Heerdegen <aph502@nci.org.au>
+   jxs599 = Jhan Srbinovsky <jxs599@nci.org.au>                  | jxs599 = JhanSrbinovsky <jxs599@nci.org.au>
    mm3972 = Mengyuan Mu <mm3972@nci.org.au>                      | mm3972 = Mu Mengyuan <mm3972@nci.org.au>
    rk4417 = Ramzi Kutteh <rk4417@nci.org.au>                     | rk4417 = rkutteh <rk4417@nci.org.au>
    rml599 = Rachel Law <rml599@nci.org.au>                       | rml599 = rml599gh <rml599@nci.org.au>
    yxw599 = Yingping Wang <yxw599@nci.org.au>                    | yxw599 = yingping Wang <yxw599@nci.org.au>
                                                                  > zh1263 = zhongmin2023 <zh1263@nci.org.au>
+   ```
+1. Run the following commands to set up the Python environment for Tractive and various Python scripts.
+   ```
+   $ conda_env_tractive
+   $ export PYTHONPATH=$PWD/../bin:$PYTHONPATH
+   ```
+1. Run the following command to use `cable.github.map` and `current_cable_users.github.extra.sorted.txt` to produce `cable.map`, a Trac to GitHub user map with complete and correct details.
+   ```
+   $ ../bin/format_github_map.py cable.github.map current_cable_users.github.extra.sorted.txt | sort -u > cable.map
+   ```
+1. Run the following command to create a complete list of CABLE users, including their mapping to `CABLE-LSM` `dev` team members, as the file `tractive.config.users.as-devs.yaml`.
+   ```
+   $ ../bin/create_tractive_users_as_devs.py cable.map >tractive.config.users.as-devs.yaml
+   ```
+1. Split the previously created `tractive.config.yaml` file and combine it with `tractive.config.users.as-devs.yaml` as follows.
+   ```
+   $ csplit -f tractive.config. tractive.config.yaml '/^users:/' '/^milestones:/';chmod go-rwx tractive.config.00
+   $ cat tractive.config.00 tractive.config.users.as-devs.yaml tractive.config.02 >tractive.config.yaml;chmod go-rwx tractive.config.yaml
    ```
 
 
