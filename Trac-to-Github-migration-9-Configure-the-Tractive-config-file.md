@@ -86,6 +86,20 @@ rml599 = Rachel Law					      |	rml599 = rml599gh
 yxw599 = Yingping Wang					      |	yxw599 = yingping Wang
 zh1263 = Zhongmin Hu					      |	zh1263 = zhongmin2023
 ```
+Edit `current_cable_users.github.txt` to produce `current_cable_users.github.extra.txt`, adding owners from `extra_cable_users.txt`
+that correspond to members of the `CABLE-LSM` `dev` team. The differences are as follows.
+```
+$ diff -yw --suppress-common-lines current_cable_users.github.txt current_cable_users.github.extra.txt
+                                                              > B Pak = Bernard Pak
+                                                              > EAK/JS/BP = JhanSrbinovsky
+                                                              > jhan = JhanSrbinovsky
+                                                              > Jhan = JhanSrbinovsky
+                                                              > lxs599 jxs599 = Lauren Stevens
+                                                              > ned@nedhaughton.com = Ned Haughton
+                                                              > srb001@csiro.au = JhanSrbinovsky 
+                                                              > ying-ping wang = yingping Wang
+                                                              > yp wang = yingping Wang
+```
 Culled backup of Bash history:
 ```
  1000  cd /g/data/tm70/pcl851/tractive/cable-trac-github/
