@@ -100,31 +100,6 @@ $ diff -yw --suppress-common-lines current_cable_users.github.txt current_cable_
                                                               > ying-ping wang = yingping Wang
                                                               > yp wang = yingping Wang
 ```
-Culled backup of Bash history:
-```
- 1000  cd /g/data/tm70/pcl851/tractive/cable-trac-github/
- 1018  conda_env_tractive
- 1037  export PYTHONPATH=$PWD/../bin:$PYTHONPATH
- 1045  python ../bin/update_tractive_users_as_devs.py > tractive.config.devs.raw.yaml
- 1047  cp -a tractive.config.devs.raw.yaml tractive.config.devs.yaml 
- 1048  gvim tractive.config.devs.yaml
- 1052  gvim tractive.config.owners.yaml
- 1054  cat tractive.config.users.yaml tractive.config.owners.yaml >tractive.config.users.owners.yaml
- 1058  grep '^  [^ ]' tractive.config.users.owners.yaml|sort >extra_cable_users.txt
- 1059  cp -a current_cable_users.github.txt current_cable_users.github.extra.txt
- 1060  gvim extra_cable_users.txt current_cable_users.github.extra.txt 
- 1066  cp -a cable.map cable.extra.map
- 1075  sort -k 3 current_cable_users.github.extra.txt > current_cable_users.github.extra.sorted.txt
- 1078  mv cable.extra.map cable.github.map
- 1091  gvim cable.github.map
- 1093  ../bin/format_github_map.py | sort -u > cable.github.extra.sorted.map
- 1102  ../bin/create_tractive_users_as_devs.py >tractive.config.users.as-devs.yaml
- 1106  cp -a tractive.config.yaml tractive.config.2023-10-09.yaml
- 1108  cp -a cable.map cable.2023-09-28.map
- 1112  csplit -f tractive.config. tractive.config.yaml '/^users:/' '/^milestones:/';chmod go-rwx tractive.config.00
- 1118  cat tractive.config.00 tractive.config.users.as-devs.yaml tractive.config.02 >tractive.config.yaml;chmod go-rwx tractive.config.yaml
- 1121  mv cable.github.extra.sorted.map cable.github.map
-```
 
 Manually edit `cable.map` to produce `cable.github.map`, to use the GitHub names corresponding to members of the `CABLE-LSM` dev team. Differences are as follows. 
 ```
