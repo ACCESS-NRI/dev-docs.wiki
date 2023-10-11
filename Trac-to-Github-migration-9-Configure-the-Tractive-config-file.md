@@ -74,7 +74,7 @@ and every instance of `username:` to `penguian` (the owner of the personal repos
    ```
 
 Stage 3 involves reconciling the owners obtained in Stage 2 with the members of the GitHub organization to be used for the organizational repository. In the case of migration of CABLE Trac to Github, this organization is CABLE-LSM.
-The problem in this case is that the names provided in `current_cable_users.txt` don't always correspond to the names of users known to GitHub. Luckily, only the 24 members of the CABLE-LSM organization need to be examined. This examination results in the following differences.
+The problem in this case is that the names provided in `current_cable_users.txt` don't always correspond to the names of users known to GitHub. Luckily, only the 24 members of the CABLE-LSM organization need to be examined. This examination results in the following differences between the file `current_cable_users.clean.txt` produced in [4 Reposurgeon](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-Github-migration-4-Reposurgeon) Step 5 and `current_cable_users.github.txt`.
 ```
 $ diff -yw --suppress-common-lines current_cable_users.clean.txt current_cable_users.github.txt 
 ab7412 = Alison Bennett					      |	ab7412 = Alison C Bennett
