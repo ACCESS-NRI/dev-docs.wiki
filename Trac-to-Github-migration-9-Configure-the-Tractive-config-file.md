@@ -72,25 +72,10 @@ and every instance of `username:` to `penguian` (the owner of the personal repos
    ```
    $ grep owner logs/tractive.personal.*.log | cut -d':' -f5 | sort -u > cable.owners.txt
    ```
-   The resulting file `cable.owners.txt` contains only 16 lines.
+   The resulting file `cable.owners.txt` contains 34 lines.
    ```
-   $ cat cable.owners.txt 
-   
-    bep599
-    bep599, jxs599
-    B Pak
-    EAK/JS/BP
-    ewk599
-    jtk561
-    kxl561
-    lxs599
-    lxs599 jxs599
-    ned@nedhaughton.com
-    rml599
-    somebody
-    srb001@csiro.au
-    vxh599
-    yxw599
+   $ wc -l cable.owners.txt
+   34 cable.owners.txt
    ```
 Stage 3 involves reconciling the owners obtained in Stage 2 with the members of the GitHub organization to be used for the organizational repository. In the case of migration of CABLE Trac to Github, this organization is CABLE-LSM.
 The problem in this case is that the names provided in `current_cable_users.txt` don't always correspond to the names of users known to GitHub. Luckily, only the 24 members of the `dev` team in CABLE-LSM organization need to be examined.
