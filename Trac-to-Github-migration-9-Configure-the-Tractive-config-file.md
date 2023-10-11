@@ -111,7 +111,19 @@ Culled backup of Bash history:
  1118  cat tractive.config.00 tractive.config.users.as-devs.yaml tractive.config.02 >tractive.config.yaml;chmod go-rwx tractive.config.yaml
  1121  mv cable.github.extra.sorted.map cable.github.map
 ```
- 
+
+Manually edit `cable.map` to produce `cable.github.map`, to use the GitHub names corresponding to members of the `CABLE-LSM` dev team. Differences are as follows. 
+```
+$ diff -yw --suppress-common-lines cable.map cable.github.map 
+ab7412 = Alison Bennett <ab7412@nci.org.au>                   | ab7412 = Alison C Bennett <ab7412@nci.org.au>
+amu561 = Anna Ukkola <amu561@nci.org.au>                      | amu561 = aukkola <amu561@nci.org.au>
+                                                              > aph502 = Aidan Heerdegen <aph502@nci.org.au>
+mm3972 = Mengyuan Mu <mm3972@nci.org.au>                      | mm3972 = Mu Mengyuan <mm3972@nci.org.au>
+rk4417 = Ramzi Kutteh <rk4417@nci.org.au>                     | rk4417 = rkutteh <rk4417@nci.org.au>
+rml599 = Rachel Law <rml599@nci.org.au>                       | rml599 = rml599gh <rml599@nci.org.au>
+yxw599 = Yingping Wang <yxw599@nci.org.au>                    | yxw599 = yingping Wang <yxw599@nci.org.au>
+                                                              > zh1263 = zhongmin2023 <zh1263@nci.org.au>
+```
 
 
 
