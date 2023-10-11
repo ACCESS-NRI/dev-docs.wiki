@@ -102,7 +102,7 @@ Culled backup of Bash history:
  1066  cp -a cable.map cable.extra.map
  1075  sort -k 3 current_cable_users.github.extra.txt > current_cable_users.github.extra.sorted.txt
  1078  mv cable.extra.map cable.github.map
- 1086  sort -k 3 -u cable.github.map > cable.github.sorted.map
+ 1091  gvim cable.github.map
  1093  ../bin/format_github_map.py | sort -u > cable.github.extra.sorted.map
  1102  ../bin/create_tractive_users_as_devs.py >tractive.config.users.as-devs.yaml
  1106  cp -a tractive.config.yaml tractive.config.2023-10-09.yaml
