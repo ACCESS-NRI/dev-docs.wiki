@@ -7,7 +7,9 @@ $ conda_env_tractive
 $ export PYTHONPATH=$PWD/../bin:$PYTHONPATH
 $ ../bin/bootstrap_tractive_users.py > tractive.config.users.raw.yaml
 ```
-where `bootstrap_tractive_users.py` uses the two files `cable.map` and `tractive.config.bootstrap.yaml` to create a YAML file with GitHub usernames corresponding to most of the NCI usernames found in these two files. The output file `tractive.config.users.raw.yaml` is then postprocessed:
+where `bootstrap_tractive_users.py` uses the two files `cable.map` and `tractive.config.bootstrap.yaml` to create a YAML file with GitHub usernames corresponding to most of the NCI usernames found in these two files. 
+
+The output file `tractive.config.users.raw.yaml` is then postprocessed:
 ```
 $ sed "s/? ''/'':/;s/: email:/  email:/" tractive.config.users.raw.yaml >tractive.config.users.yaml
 ```
