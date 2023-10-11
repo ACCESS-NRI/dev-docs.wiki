@@ -79,7 +79,18 @@ and every instance of `username:` to `penguian` (the owner of the personal repos
    ```
 Stage 3 involves reconciling the owners obtained in Stage 2 with the members of the GitHub organization to be used for the organizational repository. In the case of migration of CABLE Trac to Github, this organization is CABLE-LSM.
 The problem in this case is that the names provided in `current_cable_users.txt` don't always correspond to the names of users known to GitHub. Luckily, only the 24 members of the `dev` team in CABLE-LSM organization need to be examined.
-
+1. Create `tractive.config.owners.yaml`, containing the users that needed to be added to `tractive.config.yaml` in Stage 2.
+   ```
+   $ cat tractive.config.owners.yaml
+     ned@nedhaughton.com:
+       email: ned@nedhaughton.com
+       name: Ned Haughton
+       username: penguian
+     srb001@csiro.au:
+       email: srb001@csiro.au
+       name: Jhan Srbinovsky
+       username: penguian
+   ```
 1. Edit the `current_cable_users.clean.txt` produced in [4 Reposurgeon](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-Github-migration-4-Reposurgeon) Step 5 to produce `current_cable_users.clean.txt` to change the names of members of the `CABLE-LSM` `dev` team to their GitHub names. The differences are as follows.
    ```
    $ diff -yw --suppress-common-lines current_cable_users.clean.txt current_cable_users.github.txt 
@@ -92,7 +103,7 @@ The problem in this case is that the names provided in `current_cable_users.txt`
    yxw599 = Yingping Wang                                     | yxw599 = yingping Wang
    zh1263 = Zhongmin Hu                                       | zh1263 = zhongmin2023
    ```
-2. Edit `current_cable_users.github.txt` to produce `current_cable_users.github.extra.txt`, adding owners from `extra_cable_users.txt`
+1. Edit `current_cable_users.github.txt` to produce `current_cable_users.github.extra.txt`, adding owners from `extra_cable_users.txt`
 that correspond to members of the `CABLE-LSM` `dev` team, by checking against `cable.owners.txt`. The differences are as follows.
    ```
    $ diff -yw --suppress-common-lines current_cable_users.github.txt current_cable_users.github.extra.txt
@@ -106,7 +117,7 @@ that correspond to members of the `CABLE-LSM` `dev` team, by checking against `c
                                                                  > ying-ping wang = yingping Wang
                                                                  > yp wang = yingping Wang
    ```
-3. Edit `cable.map` to produce `cable.github.map`, to use the GitHub names corresponding to members of the `CABLE-LSM` `dev` team. The differences are as follows. 
+2. Edit `cable.map` to produce `cable.github.map`, to use the GitHub names corresponding to members of the `CABLE-LSM` `dev` team. The differences are as follows. 
    ```
    $ diff -yw --suppress-common-lines cable.map cable.github.map 
    ab7412 = Alison Bennett <ab7412@nci.org.au>                   | ab7412 = Alison C Bennett <ab7412@nci.org.au>
