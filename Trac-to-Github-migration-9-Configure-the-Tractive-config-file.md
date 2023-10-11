@@ -91,7 +91,12 @@ The problem in this case is that the names provided in `current_cable_users.txt`
        name: Jhan Srbinovsky
        username: penguian
    ```
-1. Edit the `current_cable_users.clean.txt` produced in [4 Reposurgeon](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-Github-migration-4-Reposurgeon) Step 5 to produce `current_cable_users.clean.txt` to change the names of members of the `CABLE-LSM` `dev` team to their GitHub names. The differences are as follows.
+1. Run the following commands to obtain a sorted list of CABLE users from the previously created `tractive.config.users.yaml` and `tractive.config.owners.yaml` as the file `extra_cable_users.txt`.
+   ```
+   $ cat tractive.config.users.yaml tractive.config.owners.yaml >tractive.config.users.owners.yaml
+   $ grep '^  [^ ]' tractive.config.users.owners.yaml|sort >extra_cable_users.txt
+   ```
+1. Edit the `current_cable_users.clean.txt` file produced in [4 Reposurgeon](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-Github-migration-4-Reposurgeon) Step 5 to produce the file `current_cable_users.clean.txt`, changing the names of members of the `CABLE-LSM` `dev` team to their GitHub names. The differences are as follows.
    ```
    $ diff -yw --suppress-common-lines current_cable_users.clean.txt current_cable_users.github.txt 
    ab7412 = Alison Bennett                                    | ab7412 = Alison C Bennett
