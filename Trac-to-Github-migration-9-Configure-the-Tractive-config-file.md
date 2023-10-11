@@ -74,7 +74,7 @@ and every instance of `username:` to `penguian` (the owner of the personal repos
    ```
    The resulting file `cable.owners.txt` contains only 16 lines.
    ```
-$ cat cable.owners.txt 
+   $ cat cable.owners.txt 
    
     bep599
     bep599, jxs599
