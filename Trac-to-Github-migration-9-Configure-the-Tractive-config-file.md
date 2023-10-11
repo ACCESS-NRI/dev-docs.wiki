@@ -109,7 +109,7 @@ The problem in this case is that the names provided in `current_cable_users.txt`
    zh1263 = Zhongmin Hu                                       | zh1263 = zhongmin2023
    ```
 1. Edit `current_cable_users.github.txt` to produce `current_cable_users.github.extra.txt`, adding owners from `extra_cable_users.txt`
-that correspond to members of the `CABLE-LSM` `dev` team, also checking against `cable.owners.txt`. The differences are as follows.
+that correspond to members of the `CABLE-LSM` `dev` team, and also checking against `cable.owners.txt`. The differences are as follows.
    ```
    $ diff -yw --suppress-common-lines current_cable_users.github.txt current_cable_users.github.extra.txt
                                                                  > B Pak = Bernard Pak
