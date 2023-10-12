@@ -6,7 +6,7 @@ The full process is only partially documented at https://github.com/ietf-ribose/
 1. [Set up a Conda environment and install all the required software](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-Github-migration-3-Software).
 1. [Use Reposurgeon to migrate the Subversion repository to Git](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-Github-migration-4-Reposurgeon).
 1. [Build the SVN Revision to Git Commit RevMap](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-Github-migration-5-RevMap).
-1. Create the Github repository and grant permissions to relevant users.
+1. [Create the Github repository and grant permissions to relevant users](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-Github-migration-6-Repository).
 1. [Bootstrap the Tractive config file](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-Github-migration-7-Bootstrapping).
 1. [Create a Trac to Github user map](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-Github-migration-8-User-Map).
 1. [Configure the Tractive config file](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-Github-migration-9-Configure-the-Tractive-config-file).
