@@ -10,4 +10,4 @@ The full process is only partially documented at https://github.com/ietf-ribose/
 1. [Bootstrap the Tractive config file](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-Github-migration-7-Bootstrapping).
 1. [Create a Trac to Github user map](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-Github-migration-8-User-Map).
 1. [Configure the Tractive config file](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-Github-migration-9-Configure-the-Tractive-config-file).
-1. Run Tractive.
+1. [Run Tractive](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-Github-migration-10-Run-Tractive).
