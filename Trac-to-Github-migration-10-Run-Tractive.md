@@ -8,8 +8,9 @@ $ tractive --verbose 2>&1 | tee logs/tractive.organization.0.log
 ```
 If the `tractive` command fails, the log should help to diagnose the problem.
 Examples:
+
 1.
-```
-ERROR | 404 Not Found
-```
-This sometimes occurs when the Personal Access Token does not include some necessary scope.
+   ```
+   ERROR | 404 Not Found
+   ```
+   This sometimes occurs when the Personal Access Token does not include some necessary scope.
