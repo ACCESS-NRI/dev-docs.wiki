@@ -2,7 +2,7 @@ The next step in the Trac to GitHub migration process, [as documented by the Tra
 
 In the case of migration of CABLE Trac to Github, the following commands are used.
 ```
-$ conaa_env_tractive
+$ conda_env_tractive
 $ tractive generate revmap --svn-url https://trac.nci.org.au/svn/cable --git-local-repo-path $(pwd)/cable-git --rev-timestamp-file cable.fo --revmap-output-file cable.revmap.txt
 ...
 Progress: [==================================================] 100.00% |[2023-09-29 02:04:51] INFO  | 
