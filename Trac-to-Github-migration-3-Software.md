@@ -218,4 +218,9 @@ weakref (default: 0.1.1)
 yaml (default: 0.2.0)
 zlib (default: 2.1.1)
 ```
-Note in particular, that `ruby` is installed twice, first via `conda install` and then via `gem install`.
+Note that `ruby` is installed twice, first via `conda install` and then via `gem install`.
+
+The `ruby` installation also needs a symbolic link for `ruby` as follows (or similar):
+```
+ln -s /g/data/tm70/pcl851/envs/tractive/bin/ruby /g/data/tm70/pcl851/envs/tractive/share/rubygems/bin/ruby
+```
