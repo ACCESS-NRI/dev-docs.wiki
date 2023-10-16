@@ -4,6 +4,7 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
 1. Step 1 should say `repotool initialize {name-of-repo} {source-vcs-type} {destination-vcs-type}`. 
    In the case of migration of CABLE Trac to Github, in the working directory `/g/data/tm70/pcl851/tractive/cable-trac-github`:
    ```
+   $ conda_env_tractive
    $ repotool initialize cable svn git
    ```
 2. In Step 2, the `--branchify` option [was retired after Reposurgeon 4.30](http://www.catb.org/esr/reposurgeon/repository-editing.html), so in the case of migration of CABLE Trac to Github, `READ_OPTIONS` remains empty, and the following changes are made to `Makefile`:
@@ -59,6 +60,7 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
    $ svnrdump dump https://trac.nci.org.au/svn/cable >cable.dump
    $ svnadmin create cable-mirror
    $ cp -a cable-mirror/hooks/pre-revprop-change.tmpl cable-mirror/hooks/pre-revprop-change
+   $ conda_env_tractive
    $ repocutter expunge '.git'  '.gitignore' < cable.dump > cable.filtered.dump
    $ svnadmin load cable-mirror < cable.filtered.dump 2>&1 | tee cable-mirror.load.log
    ```
@@ -109,7 +111,8 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
       ```
    7. Use the Python script `format_author_map.py` to produce the sorted, postprocessed `cable.map` as follows;
       ```
-      $ ./format_author_map.py <cable.sorted.map >cable.map
+      $ conda_env_tractive
+      $ ../bin/format_author_map.py cable.sorted.map current_cable_users.clean.txt >cable.map
       ```
 
 6. Step 6 involves running `make`.
