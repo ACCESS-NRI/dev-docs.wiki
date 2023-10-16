@@ -2,6 +2,7 @@ The next step in the Trac to GitHub migration process, [as documented by the Tra
 
 In the case of migration of CABLE Trac to Github, this initially fails as follows.
 ```
+$ conda_env_tractive
 $ tractive generate revmap --svn-local-path $(pwd)/cable-mirror --git-local-repo-path $(pwd)/cable-git --rev-timestamp-file cable.fo --revmap-output-file cable.revmap.txt
 /g/data/tm70/pcl851/envs/tractive/share/rubygems/bin/tractive: line 6: /g/data/tm70/pcl851/envs/tractive/share/rubygems/bin/ruby: No such file or directory
 ```
