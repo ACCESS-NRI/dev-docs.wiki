@@ -12,6 +12,8 @@ The full process is only partially documented at https://github.com/ietf-ribose/
 1. [Configure the Tractive config file](Trac-to-Github-migration#9-Configuration).
 1. [Run Tractive](Trac-to-Github-migration#10-running-tractive).
 
+These steps are described in more detail below.
+
 ## 1. Permissions
 For the migration of CABLE Trac from https://trac.nci.org.au/trac/cable to https://github.com/CABLE-LSM/CABLE-Trac-archive the following permissions are needed, at the minimum:
 1. Permission to migrate from CABLE Subversion and CABLE Trac.
