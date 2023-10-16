@@ -454,7 +454,7 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
       $ cp -a cable.map cable.map.orig
       $ sort -u cable.map > cable.sorted.map
       ```
-   7. Use the Python script `format_author_map.py` to produce the sorted, postprocessed `cable.map` as follows;
+   7. Use the Python script [format_author_map.py](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-Github-migration/bin/format_author_map.py) to produce the sorted, postprocessed `cable.map` as follows;
       ```
       $ conda_env_tractive
       $ ../bin/format_author_map.py cable.sorted.map current_cable_users.clean.txt >cable.map
@@ -572,7 +572,7 @@ $ conda_env_tractive
 $ export PYTHONPATH=$PWD/../bin:$PYTHONPATH
 $ ../bin/bootstrap_tractive_users.py cable.test.map tractive.config.bootstrap.yaml >tractive.config.users.raw.yaml
 ```
-where `bootstrap_tractive_users.py` uses the two files `cable.map` and `tractive.config.bootstrap.yaml` to create a YAML file with GitHub usernames corresponding to most of the NCI usernames found in these two files. 
+where [bootstrap_tractive_users.py](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-Github-migration/bin/bootstrap_tractive_users.py) uses the two files `cable.map` and `tractive.config.bootstrap.yaml` to create a YAML file with GitHub usernames corresponding to most of the NCI usernames found in these two files. 
 
 The output file `tractive.config.users.raw.yaml` is then postprocessed:
 ```
@@ -731,11 +731,11 @@ that correspond to members of the `CABLE-LSM` `dev` team, and also checking agai
    $ conda_env_tractive
    $ export PYTHONPATH=$PWD/../bin:$PYTHONPATH
    ```
-1. Run the following command to use `cable.github.map` and `current_cable_users.github.extra.sorted.txt` to produce `cable.map`, a Trac to GitHub user map with complete and correct details.
+1. Run the following command to use the Python script [format_github_map.py](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-Github-migration/bin/format_github_map.py) to produce `cable.map`, a Trac to GitHub user map with complete and correct details.
    ```
    $ ../bin/format_github_map.py cable.github.map current_cable_users.github.extra.sorted.txt | sort -u > cable.map
    ```
-1. Run the following command to create a complete list of CABLE users, including their mapping to `CABLE-LSM` `dev` team members, as the file `tractive.config.users.as-devs.yaml`.
+1. Run the following command to use the Python script [create_tractive_users_as_devs.py](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-Github-migration/bin/create_tractive_users_as_devs.py) to create a complete list of CABLE users, including their mapping to `CABLE-LSM` `dev` team members, as the file `tractive.config.users.as-devs.yaml`.
    ```
    $ ../bin/create_tractive_users_as_devs.py cable.map >tractive.config.users.as-devs.yaml
    ```
