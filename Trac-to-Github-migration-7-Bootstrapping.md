@@ -55,6 +55,7 @@ The bootstrapping then proceeds as follows:
 ```
 $ mkdir -p data/trac/cable/db
 $ rsync -a trac:/data/trac/cable/db data/trac/cable/*.db data/trac/cable/db
+$ conda_env_tractive
 $ tractive -i > tractive.config.bootstrap.yaml
 ```
 Note that here we have copied the Sqlite `*.db` file from the `trac` server since Gadi login has SSH access to `trac`, but SQLite3
