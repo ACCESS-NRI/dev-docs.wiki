@@ -47,7 +47,7 @@ The `spack.yaml` file is an abstract list of packages, configurations of said pa
 
 It looks like this:
 
-```
+```yaml
 # This is a Spack Environment file.
 #
 # It describes a set of packages to be installed, along with
@@ -92,7 +92,7 @@ This file is not very human readable, but we can glean some information from it 
 
 Generating your own environment files isn't complicated. It's exactly as it is done outside of an environment, but with some extra command-line flags. 
 
-```
+```bash
 spack env create my-env  # create an empty environment
 spack env activate my-env  # activate this environment (can also use 'spacktivate my-env')
 # if you do 'spack env status' you will note that you are in the environment. This info is also present when doing 'spack find'
@@ -100,7 +100,7 @@ spack env activate my-env  # activate this environment (can also use 'spacktivat
 
 Now you can install compilers, packages and other things as normal, with said flags...
 
-```
+```bash
 spack install --add cool-compiler@v1.2.3  # this '--add's the install of the compiler to the spack.yaml file 
 spack compiler find --scope env:my-env  # this adds any newly installed compilers to the environment (and the spack.yaml file)
 spack install --add cool-package@master%cool-compiler@v1.2.3  # packages work similarly
@@ -112,7 +112,7 @@ If you `cat spack/var/spack/environments/my-env/spack.yaml` you can verify that 
 
 If you have an environment file, it's even simpler:
 
-```
+```bash
 spack env create my-cool-env ./some-cool.spack.yaml  # this could also be a path to a lock file if you didn't want to concretize at install time
 spack env activate my-cool-env  # verify with 'spack env status', if you want
 spack install  # what to install is taken from the environment file definition!
