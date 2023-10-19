@@ -1,4 +1,4 @@
-This page and its daughter pages document the process for migration of Trac to Github, focusing on the migration of CABLE Trac tickets to Github issues, using [IETF-Ribose Tractive](https://github.com/ietf-ribose/tractive).
+This page and documents the process for migration of Trac to Github, focusing on the migration of CABLE Trac tickets to Github issues, using [IETF-Ribose Tractive](https://github.com/ietf-ribose/tractive).
 
 The full process is only partially documented at https://github.com/ietf-ribose/tractive with some necessary details missing. In summary, the full process is:
 1. [Obtain all necessary permissions](Trac-to-Github-migration#1-permissions).
@@ -345,7 +345,7 @@ ln -s /g/data/tm70/pcl851/envs/tractive/bin/ruby /g/data/tm70/pcl851/envs/tracti
 ```
 
 ## 4. Reposurgeon
-This page describes the use of [Reposurgeon](http://www.catb.org/~esr/reposurgeon/repository-editing.html) to migrate a Subversion repository to Git. In the case of migration of CABLE Trac to Github, the Subversion repository is https://trac.nci.org.au/svn/cable/
+This section describes the use of [Reposurgeon](http://www.catb.org/~esr/reposurgeon/repository-editing.html) to migrate a Subversion repository to Git. In the case of migration of CABLE Trac to Github, the Subversion repository is https://trac.nci.org.au/svn/cable/
 
 The brief summary of the migration steps given on the [IETF-Ribose Tractive page](https://github.com/ietf-ribose/tractive#migrate-svn) is incomplete and incorrect in parts. 
 1. Step 1 should say `repotool initialize {name-of-repo} {source-vcs-type} {destination-vcs-type}`. 
