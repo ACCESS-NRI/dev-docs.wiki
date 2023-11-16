@@ -13,7 +13,9 @@ It contains the relevant Intel Compilers used to build `ACCESS-OM2`.
 ## Environment Variables
 
 Run the following command in the Spack source directory to find the environment variables read by Spack:
-`grep -r getenv lib/*`
+```
+grep -r getenv lib/*
+```
 
 ## Mirror
 
@@ -38,7 +40,7 @@ access-om2  cice5  libaccessom2  mom5
 
 ## Schemas
 
-The schemas for the configuration files are located at `$spack/lib/spack/spack/schema/`.
+The schemas for the configuration files are located at `lib/spack/spack/schema/` in the Spack source directory.
 
 ## Spack Environments
 
