@@ -10,6 +10,11 @@ docker build -f Dockerfile.base-spack -t spack-dev:20230915 --target=dev  .
 ```
 It contains the relevant Intel Compilers used to build `ACCESS-OM2`.
 
+## Environment Variables
+
+Run the following command in the Spack source directory to find the environment variables read by Spack:
+`grep -r getenv lib/*`
+
 ## Mirror
 
 A Spack mirror contains the source code for Spack packages. On Gadi, a compute node does not allow Spack to download the source code from the Internet. A Spack mirror allows building Spack packages on a Gadi compute node. More details are available at https://spack.readthedocs.io/en/latest/mirrors.html . Below are instructions on how to create a Spack mirror containing all the source code required to build a particular package.
@@ -30,6 +35,10 @@ spack mirror add local_filesystem file://FULLPATH_TO_MIRROR_DIRECTORY
 $ spack dependents -t oasis3-mct
 access-om2  cice5  libaccessom2  mom5
 ```
+
+## Schemas
+
+The schemas for the configuration files are located at `$spack/lib/spack/spack/schema/`.
 
 ## Spack Environments
 
