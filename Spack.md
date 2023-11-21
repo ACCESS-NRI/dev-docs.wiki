@@ -15,6 +15,7 @@ It contains the relevant Intel Compilers used to build `ACCESS-OM2`.
 Run the following command in the Spack source directory to find the environment variables read by Spack:
 ```
 grep -r getenv lib/*
+grep -r 'in os.environ' lib/*
 ```
 
 ## Mirror
