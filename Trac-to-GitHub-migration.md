@@ -8,7 +8,7 @@ The full process is only partially documented at https://github.com/ietf-ribose/
 1. [Build the SVN Revision to Git Commit RevMap](Trac-to-Github-migration#5-revmap).
 1. [Create the Github repository and grant permissions to relevant users](Trac-to-Github-migration#6-repository).
 1. [Bootstrap the Tractive config file](Trac-to-Github-migration#7-bootstrapping).
-1. [Create a Trac to Github user map](Trac-to-Github-migration#8-User-Map).
+1. [Create a Trac to GitHub user map](Trac-to-Github-migration#8-User-Map).
 1. [Configure the Tractive config file](Trac-to-Github-migration#9-Configuration).
 1. [Run Tractive](Trac-to-Github-migration#10-running-tractive).
 
@@ -119,7 +119,7 @@ gadi,203.0.19.85 ecdsa-sha2-nistp256 A...
 ## 3. Software
 The main software components used in the migration are [Reposurgeon](http://www.catb.org/~esr/reposurgeon/) and [IETF-Ribose Tractive](https://github.com/ietf-ribose/tractive). [PyGithub](https://pygithub.readthedocs.io/en/stable/introduction.html) is also used, mainly to look up Github usernames.
 
-The easiest way to track and maintain the software needed for the migration of Trac to Github is to create a Conda environment.
+The easiest way to track and maintain the software needed for the migration of Trac to GitHub is to create a Conda environment.
 This is despite the fact that Reposurgeon is written in Go, and IETF-Ribose Tractive is written in Ruby.
 
 A script to create a Conda and Ruby environment for the migration is included as [Trac-to-Github-migration/bin/install-tractive.sh](https://github.com/ACCESS-NRI/dev-docs/blob/16-add-trac-to-github-migration/Trac-to-Github-migration/bin/install-tractive.sh) in this repository.
@@ -345,16 +345,16 @@ ln -s /g/data/tm70/pcl851/envs/tractive/bin/ruby /g/data/tm70/pcl851/envs/tracti
 ```
 
 ## 4. Reposurgeon
-This section describes the use of [Reposurgeon](http://www.catb.org/~esr/reposurgeon/repository-editing.html) to migrate a Subversion repository to Git. In the case of migration of CABLE Trac to Github, the Subversion repository is https://trac.nci.org.au/svn/cable/
+This section describes the use of [Reposurgeon](http://www.catb.org/~esr/reposurgeon/repository-editing.html) to migrate a Subversion repository to Git. In the case of migration of CABLE Trac to GitHub, the Subversion repository is https://trac.nci.org.au/svn/cable/
 
 The brief summary of the migration steps given on the [IETF-Ribose Tractive page](https://github.com/ietf-ribose/tractive#migrate-svn) is incomplete and incorrect in parts. 
 1. Step 1 should say `repotool initialize {name-of-repo} {source-vcs-type} {destination-vcs-type}`. 
-   In the case of migration of CABLE Trac to Github, in the working directory `/g/data/tm70/pcl851/tractive/cable-trac-github`:
+   In the case of migration of CABLE Trac to GitHub, in the working directory `/g/data/tm70/pcl851/tractive/cable-trac-github`:
    ```
    $ conda_env_tractive
    $ repotool initialize cable svn git
    ```
-2. In Step 2, the `--branchify` option [was retired after Reposurgeon 4.30](http://www.catb.org/esr/reposurgeon/repository-editing.html), so in the case of migration of CABLE Trac to Github, `READ_OPTIONS` remains empty, and the following changes are made to `Makefile`:
+2. In Step 2, the `--branchify` option [was retired after Reposurgeon 4.30](http://www.catb.org/esr/reposurgeon/repository-editing.html), so in the case of migration of CABLE Trac to GitHub, `READ_OPTIONS` remains empty, and the following changes are made to `Makefile`:
    ```
    $ diff -ub Makefile ../cable-trac-github/Makefile 
    --- Makefile    2023-09-28 09:59:03.000000000 +1000
@@ -374,7 +374,7 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
    ``` 
 3. Step 3 is OK.
 4. Step 4 (downloading the Subversion repository in mirror mode) is quite complicated and needs a more detailed description.
-   In the case of migration of CABLE Trac to Github, the URL `svn://trac.nci.org.au/svn/cable/` does not work from Gadi login. It fails with (e.g.):
+   In the case of migration of CABLE Trac to GitHub, the URL `svn://trac.nci.org.au/svn/cable/` does not work from Gadi login. It fails with (e.g.):
 
    ```
    $ svn list svn://trac.nci.org.au/svn/cable
@@ -437,7 +437,7 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
    > In the command descriptions, PATTERN arguments are regular expressions to match pathnames, constrained so that each match must be a path segment or a sequence of path segments; that is, the left end must be either at the start of path or immediately following a /, and the right end must precede a / or be at end of string.
  
 5. Step 5 involves running `make stubmap`.
-   In the case of migration of CABLE Trac to Github, the command used is
+   In the case of migration of CABLE Trac to GitHub, the command used is
    ```
    $ make stubmap 2>&1 | tee make-stubmap.log
    ```
@@ -463,12 +463,12 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
       ```
 
 6. Step 6 involves running `make`.
-   The `make` succeeds, but due to Step 4, it renumbers the commits.
+   The `make` succeeds, but due to Step 4, it renumbers the commits. Note also that running `make` creates both the stream dump file `cable.svn` and the `cable-git` repository. At this point, the repository is local to Gadi and has not yet been uploaded to GitHub.
 
 ## 5. Revmap
 The next step in the Trac to GitHub migration process, [as documented by the Tractive page](https://github.com/ietf-ribose/tractive#building-the-trac-revision-to-git-commit-revmap) is generating the RevMap.
 
-In the case of migration of CABLE Trac to Github, the following commands are used.
+In the case of migration of CABLE Trac to GiHub, the following commands are used.
 ```
 $ conda_env_tractive
 $ tractive generate revmap --svn-url https://trac.nci.org.au/svn/cable --git-local-repo-path $(pwd)/cable-git --rev-timestamp-file cable.fo --revmap-output-file cable.revmap.txt
@@ -565,9 +565,9 @@ $ tractive -i
 ```
 
 ## 8. User Map
-[The IETF-Ribose Tractive documentation](https://github.com/ietf-ribose/tractive) [describes the Trac to Github user mapping within the Tractive configuration file](https://github.com/ietf-ribose/tractive#user-mapping) `tractive.config.yaml` but does not provide any method to automate this mapping beyond the [creation of the bootstrap configuration information](https://github.com/ietf-ribose/tractive#bootstrapping-the-configuration-file-with-information).
+[The IETF-Ribose Tractive documentation](https://github.com/ietf-ribose/tractive) [describes the Trac to GitHub user mapping within the Tractive configuration file](https://github.com/ietf-ribose/tractive#user-mapping) `tractive.config.yaml` but does not provide any method to automate this mapping beyond the [creation of the bootstrap configuration information](https://github.com/ietf-ribose/tractive#bootstrapping-the-configuration-file-with-information).
 
-In the case of migration of CABLE Trac to Github, in the working directory `/g/data/tm70/pcl851/tractive/cable-trac-github`, run the following commands:
+In the case of migration of CABLE Trac to GitHub, in the working directory `/g/data/tm70/pcl851/tractive/cable-trac-github`, run the following commands:
 ```
 $ sed -i '1d' tractive.config.bootstrap.yaml
 $ conda_env_tractive
@@ -595,7 +595,7 @@ $ cat tractive.config.orig.00 tractive.config.users.yaml tractive.config.bootstr
 Stage 2 exists because the user map in the config file is incomplete. It does not necessarily include all of the Trac ticket owners as users.
 To find all of these owners, create a personal GitHub repository and run `tractive` to migrate the Trac tickets to GitHub issues.
 
-In the case of migration of CABLE Trac to Github, Stage 2 includes the following steps.
+In the case of migration of CABLE Trac to GitHub, Stage 2 includes the following steps.
 1. Save a copy of `tractive.config.yaml` as `tractive.config.all.0.yaml`.
 1. Add the following lines to `tractive.config.yaml`:
    ```
@@ -661,7 +661,7 @@ and every instance of `username:` to `penguian` (the owner of the personal repos
    $ wc -l cable.owners.txt
    34 cable.owners.txt
    ```
-Stage 3 involves reconciling the owners obtained in Stage 2 with the members of the GitHub organization to be used for the organizational repository. In the case of migration of CABLE Trac to Github, this organization is CABLE-LSM.
+Stage 3 involves reconciling the owners obtained in Stage 2 with the members of the GitHub organization to be used for the organizational repository. In the case of migration of CABLE Trac to GitHub, this organization is CABLE-LSM.
 The problem in this case is that the names provided in `current_cable_users.txt` don't always correspond to the names of users known to GitHub. Luckily, only the 24 members of the `dev` team in CABLE-LSM organization need to be examined. This stage proceeds with the following steps.
 1. Create `tractive.config.owners.yaml`, containing the users that needed to be added to `tractive.config.yaml` in Stage 2.
    ```
@@ -750,7 +750,7 @@ that correspond to members of the `CABLE-LSM` `dev` team, and also checking agai
 ## 10. Running Tractive
 The final step in Trac to GitHub migration is to run Tractive. The [IETF-Ribose Tractive README file](https://github.com/ietf-ribose/tractive#running-tractive) gives a detailed description of how to run Tractive.
 
-In the case of the CABLE Trac to Github migration, assuming that all of the previous steps have succeeded, run the following commands in the
+In the case of the CABLE Trac to GitHub migration, assuming that all of the previous steps have succeeded, run the following commands in the
 `/g/data/tm70/pcl851/tractive/cable-trac-github` directory on Gadi login.
 ```
 $ conda_env_tractive
