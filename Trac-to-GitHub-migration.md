@@ -1,16 +1,16 @@
-This page and documents the process for migration of Trac to Github, focusing on the migration of CABLE Trac tickets to Github issues, using [IETF-Ribose Tractive](https://github.com/ietf-ribose/tractive).
+This page and documents the process for migration of Trac to GitHub, focusing on the migration of CABLE Trac tickets to GitHub issues, using [IETF-Ribose Tractive](https://github.com/ietf-ribose/tractive).
 
 The full process is only partially documented at https://github.com/ietf-ribose/tractive with some necessary details missing. In summary, the full process is:
-1. [Obtain all necessary permissions](Trac-to-Github-migration#1-permissions).
-1. [Set up communications between the migration host, the Trac server host, and Github](Trac-to-Github-migration#2-communications).
-1. [Set up a Conda environment and install all the required software](Trac-to-Github-migration#3-software). 
-1. [Use Reposurgeon to migrate the Subversion repository to Git](Trac-to-Github-migration#4-reposurgeon).
-1. [Build the SVN Revision to Git Commit RevMap](Trac-to-Github-migration#5-revmap).
-1. [Create the Github repository and grant permissions to relevant users](Trac-to-Github-migration#6-repository).
-1. [Bootstrap the Tractive config file](Trac-to-Github-migration#7-bootstrapping).
-1. [Create a Trac to GitHub user map](Trac-to-Github-migration#8-User-Map).
-1. [Configure the Tractive config file](Trac-to-Github-migration#9-Configuration).
-1. [Run Tractive](Trac-to-Github-migration#10-running-tractive).
+1. [Obtain all necessary permissions](Trac-to-GitHub-migration#1-permissions).
+1. [Set up communications between the migration host, the Trac server host, and GitHub](Trac-to-GitHub-migration#2-communications).
+1. [Set up a Conda environment and install all the required software](Trac-to-GitHub-migration#3-software). 
+1. [Use Reposurgeon to migrate the Subversion repository to Git](Trac-to-GitHub-migration#4-reposurgeon).
+1. [Build the SVN Revision to Git Commit RevMap](Trac-to-GitHub-migration#5-revmap).
+1. [Create the GitHub repository and grant permissions to relevant users](Trac-to-GitHub-migration#6-repository).
+1. [Bootstrap the Tractive config file](Trac-to-GitHub-migration#7-bootstrapping).
+1. [Create a Trac to GitHub user map](Trac-to-GitHub-migration#8-User-Map).
+1. [Configure the Tractive config file](Trac-to-GitHub-migration#9-Configuration).
+1. [Run Tractive](Trac-to-GitHub-migration#10-running-tractive).
 
 These steps are described in more detail below.
 
@@ -40,10 +40,10 @@ For the migration of CABLE Trac from https://trac.nci.org.au/trac/cable to https
       ```
 1. Permission to create and populate CABLE-LSM repositories such as https://github.com/CABLE-LSM/CABLE-Trac-archive.
  
-   Ensure that you can use a Github userid that is a member of both of the https://github.com/orgs/CABLE-LSM teams [Admins](https://github.com/orgs/CABLE-LSM/teams/Admins) and [devs](https://github.com/orgs/CABLE-LSM/teams/devs). 
+   Ensure that you can use a GitHub userid that is a member of both of the https://github.com/orgs/CABLE-LSM teams [Admins](https://github.com/orgs/CABLE-LSM/teams/Admins) and [devs](https://github.com/orgs/CABLE-LSM/teams/devs). 
 
 ## 2. Communications
-Setting up communications between the migration host, the Trac server host, and Github involves setting up SSH keys and configurations. In the case of migrating CABLE Trac from trac.nci.org.au to Github, the migration host is Gadi login and the Trac server host is trac.nci.org.au.
+Setting up communications between the migration host, the Trac server host, and GitHub involves setting up SSH keys and configurations. In the case of migrating CABLE Trac from trac.nci.org.au to GitHub, the migration host is Gadi login and the Trac server host is trac.nci.org.au.
 The reasons why `trac.nci.org.au` itself could not be used as the migration host are 
 1. The software on `trac.nci.org.au` is quite old, making it harder to set up current Conda and Ruby software.
 2. The `trac.nci.org.au` host itself is due to be retired, probably by the end of 2023.
@@ -51,7 +51,7 @@ The reasons why `trac.nci.org.au` itself could not be used as the migration host
 
 The complication involved in setting up communication between Gadi and `trac.nci.org.au` is that `trac.nci.org.au` is accessible only from `accessdev.nci.org.au`, making it necessary to configure an SSH `ProxyJump`.
 
-The documentation for setting up SSH communication to Github is at https://docs.github.com/en/authentication/connecting-to-github-with-ssh
+The documentation for setting up SSH communication to GitHub is at https://docs.github.com/en/authentication/connecting-to-github-with-ssh
 
 The user `pcl851` has the following files set up on each of Gadi, Accessdev, and trac.nci.org.au:
 
@@ -74,7 +74,7 @@ Host trac
     IdentitiesOnly yes
     ProxyJump accessdev
 ```
-`~/.ssh/id_ed25519*`: Private and public SSH keys for Github.
+`~/.ssh/id_ed25519*`: Private and public SSH keys for GitHub.
 
 `~/.ssh/id_rsa_trac*`: Private and public SSH keys for Trac.
 
@@ -117,12 +117,12 @@ accessdev,130.56.244.72 ssh-rsa A...
 gadi,203.0.19.85 ecdsa-sha2-nistp256 A...
 ```
 ## 3. Software
-The main software components used in the migration are [Reposurgeon](http://www.catb.org/~esr/reposurgeon/) and [IETF-Ribose Tractive](https://github.com/ietf-ribose/tractive). [PyGithub](https://pygithub.readthedocs.io/en/stable/introduction.html) is also used, mainly to look up Github usernames.
+The main software components used in the migration are [Reposurgeon](http://www.catb.org/~esr/reposurgeon/) and [IETF-Ribose Tractive](https://github.com/ietf-ribose/tractive). [PyGitHub](https://pygithub.readthedocs.io/en/stable/introduction.html) is also used, mainly to look up GitHub usernames.
 
 The easiest way to track and maintain the software needed for the migration of Trac to GitHub is to create a Conda environment.
 This is despite the fact that Reposurgeon is written in Go, and IETF-Ribose Tractive is written in Ruby.
 
-A script to create a Conda and Ruby environment for the migration is included as [Trac-to-Github-migration/bin/install-tractive.sh](https://github.com/ACCESS-NRI/dev-docs/blob/16-add-trac-to-github-migration/Trac-to-Github-migration/bin/install-tractive.sh) in this repository.
+A script to create a Conda and Ruby environment for the migration is included as [Trac-to-GitHub-migration/bin/install-tractive.sh](https://github.com/ACCESS-NRI/dev-docs/blob/16-add-trac-to-github-migration/Trac-to-GitHub-migration/bin/install-tractive.sh) in this repository.
 
 A typical Conda environment for Reposurgeon and IETF-Ribose Tractive would be similar to the following list, including `pygithub`, `reposurgeon` and `ruby`:
 ```
@@ -422,7 +422,7 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
      * editing path : branches/Users/jxs599/CABLE/tools/CABLE_benchmarking_template/.git/
      * editing path : branches/Users/mm3972/CABLE_documentation/.git/
    ```
-   [Github and Gitlab do not allow pushes](https://stackoverflow.com/questions/63096268/git-push-failed-with-error-object-hasdotgit-contains-git) if the directory tree being pushed contains a `.git` directory.
+   [GitHub and Gitlab do not allow pushes](https://stackoverflow.com/questions/63096268/git-push-failed-with-error-object-hasdotgit-contains-git) if the directory tree being pushed contains a `.git` directory.
    The error message is generated by `git fsck` and is similar to:
    ```
    remote: error: object ...: hasDotgit: contains '.git'
@@ -456,7 +456,7 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
       $ cp -a cable.map cable.map.orig
       $ sort -u cable.map > cable.sorted.map
       ```
-   7. Use the Python script [format_author_map.py](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-Github-migration/bin/format_author_map.py) to produce the sorted, postprocessed `cable.map` as follows;
+   7. Use the Python script [format_author_map.py](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-GitHub-migration/bin/format_author_map.py) to produce the sorted, postprocessed `cable.map` as follows;
       ```
       $ conda_env_tractive
       $ ../bin/format_author_map.py cable.sorted.map current_cable_users.clean.txt >cable.map
@@ -574,7 +574,7 @@ $ conda_env_tractive
 $ export PYTHONPATH=$PWD/../bin:$PYTHONPATH
 $ ../bin/bootstrap_tractive_users.py cable.test.map tractive.config.bootstrap.yaml >tractive.config.users.raw.yaml
 ```
-where [bootstrap_tractive_users.py](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-Github-migration/bin/bootstrap_tractive_users.py) uses the two files `cable.map` and `tractive.config.bootstrap.yaml` to create a YAML file with GitHub usernames corresponding to most of the NCI usernames found in these two files. 
+where [bootstrap_tractive_users.py](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-GitHub-migration/bin/bootstrap_tractive_users.py) uses the two files `cable.map` and `tractive.config.bootstrap.yaml` to create a YAML file with GitHub usernames corresponding to most of the NCI usernames found in these two files. 
 
 The output file `tractive.config.users.raw.yaml` is then postprocessed:
 ```
@@ -685,7 +685,7 @@ The problem in this case is that the names provided in `current_cable_users.txt`
    $ wc -l extra_cable_users.txt 
    127 extra_cable_users.txt
    ```
-1. Edit the `current_cable_users.clean.txt` file produced in [4 Reposurgeon](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-Github-migration-4-Reposurgeon) Step 5 to produce the file `current_cable_users.github.txt`, by changing the names of members of the `CABLE-LSM` `dev` team to their GitHub names. The differences are as follows.
+1. Edit the `current_cable_users.clean.txt` file produced in [4 Reposurgeon](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-GitHub-migration-4-Reposurgeon) Step 5 to produce the file `current_cable_users.github.txt`, by changing the names of members of the `CABLE-LSM` `dev` team to their GitHub names. The differences are as follows.
    ```
    $ diff -y --suppress-common-lines current_cable_users.clean.txt current_cable_users.github.txt
    ab7412 = Alison Bennett                                       | ab7412 = Alison C Bennett
@@ -733,11 +733,11 @@ that correspond to members of the `CABLE-LSM` `dev` team, and also checking agai
    $ conda_env_tractive
    $ export PYTHONPATH=$PWD/../bin:$PYTHONPATH
    ```
-1. Run the following command to use the Python script [format_github_map.py](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-Github-migration/bin/format_github_map.py) to produce `cable.map`, a Trac to GitHub user map with complete and correct details.
+1. Run the following command to use the Python script [format_github_map.py](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-GitHub-migration/bin/format_github_map.py) to produce `cable.map`, a Trac to GitHub user map with complete and correct details.
    ```
    $ ../bin/format_github_map.py cable.github.map current_cable_users.github.extra.sorted.txt | sort -u > cable.map
    ```
-1. Run the following command to use the Python script [create_tractive_users_as_devs.py](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-Github-migration/bin/create_tractive_users_as_devs.py) to create a complete list of CABLE users, including their mapping to `CABLE-LSM` `dev` team members, as the file `tractive.config.users.as-devs.yaml`.
+1. Run the following command to use the Python script [create_tractive_users_as_devs.py](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-GitHub-migration/bin/create_tractive_users_as_devs.py) to create a complete list of CABLE users, including their mapping to `CABLE-LSM` `dev` team members, as the file `tractive.config.users.as-devs.yaml`.
    ```
    $ ../bin/create_tractive_users_as_devs.py cable.map >tractive.config.users.as-devs.yaml
    ```
