@@ -17,7 +17,7 @@ The full process is only partially documented at https://github.com/ietf-ribose/
 These steps are described in more detail below.
 
 ## 1. Permissions
-For the migration of CABLE Trac from https://trac.nci.org.au/trac/cable to https://github.com/CABLE-LSM/CABLE-Trac-archive the following permissions are needed, at the minimum:
+For the migration of CABLE Trac from https://trac.nci.org.au/trac/cable to https://github.com/CABLE-LSM/CABLE-Trac the following permissions are needed, at the minimum:
 1. Permission to migrate from CABLE Subversion and CABLE Trac.
 
    Ensure that you can use an NCI userid with 
@@ -40,7 +40,7 @@ For the migration of CABLE Trac from https://trac.nci.org.au/trac/cable to https
       /usr/lib/python2.7/site-packages/trac
       /usr/share/trac
       ```
-1. Permission to create and populate CABLE-LSM repositories such as https://github.com/CABLE-LSM/CABLE-Trac-archive.
+1. Permission to create and populate CABLE-LSM repositories such as https://github.com/CABLE-LSM/CABLE-Trac.
  
    Ensure that you can use a GitHub userid that is a member of both of the https://github.com/orgs/CABLE-LSM teams [Admins](https://github.com/orgs/CABLE-LSM/teams/Admins) and [devs](https://github.com/orgs/CABLE-LSM/teams/devs). 
 
@@ -492,10 +492,10 @@ svn: E155007: '/g/data/tm70/pcl851/tractive/cable-trac-github/cable-mirror' is n
 ## 6. Repository
 In order to migrate Trac to GitHub, you need to create a GitHub repository to host the GitHub issues.
 
-In the case of migrating CABLE Trac to GitHub, the repository is https://github.com/CABLE-LSM/CABLE-Trac-archive, created from the https://github.com/orgs/CABLE-LSM/repositories page.
+In the case of migrating CABLE Trac to GitHub, the repository is https://github.com/CABLE-LSM/CABLE-Trac-, created from the https://github.com/orgs/CABLE-LSM/repositories page.
 
 1. On the https://github.com/orgs/CABLE-LSM/repositories page, create the repository.
-1. On the https://github.com/CABLE-LSM/CABLE-Trac-archive/settings/access page, click on the Add Teams button and add `CABLE-LSM/devs` with `Role: Write`.
+1. On the https://github.com/CABLE-LSM/CABLE-Trac/settings/access page, click on the Add Teams button and add `CABLE-LSM/devs` with `Role: Write`.
 1. You will also need to create a Personal Access Token for organizational repositories. At https://github.com/settings/tokens create a Personal Access Token with scopes: `admin:org, admin:public_key, admin:repo_hook, repo, user`. Some of these scopes are not strictly necessary.
 
 ## 7. Bootstrapping
@@ -543,7 +543,7 @@ trac:
 # GitHub-specific information
 github:
   # Target GitHub organization and repo name
-  repo: 'CABLE-LSM/CABLE-Trac-archive'
+  repo: 'CABLE-LSM/CABLE-Trac'
 
   # GitHub user Personal Access Token
   token: [redacted]
