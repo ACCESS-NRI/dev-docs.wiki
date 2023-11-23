@@ -786,7 +786,25 @@ Examples:
    ```
    $ qsub bin/cable-git-filter-repo.pbs
    ```
-   where `cable-git-filter-repo.pbs` is included as [Trac-to-GitHub-migration/bin/cable-git-filter-repo.pbs](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-GitHub-migration/bin/cable-git-filter-repo.pbs) in this repsoitory.
+   where `cable-git-filter-repo.pbs` is included as [Trac-to-GitHub-migration/bin/cable-git-filter-repo.pbs](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-GitHub-migration/bin/cable-git-filter-repo.pbs) in this repository.
+1. The log file `/g/data/tm70/pcl851/tractive/cable-trac-github/logs/cable-git-filter-repo.log` should now contain (e.g.)
+   ```
+   ...
+   aa3958/mrd561/CABLE_AUX-dev/offline/CABLE_GSWP3_HGSD_DRT_Surface_Color_Data.nc
+   Parsed 8980 commitsHEAD is now at 9303209ff first commit
+
+   New history written in 34.49 seconds; now repacking/cleaning...
+   Repacking your repo and cleaning out old unneeded objects
+   Completely finished after 46.58 seconds.
+   aa3958/mrd561/CABLE_AUX-dev/offline/CABLE_GSWP3_HGSD_DRT_Surface_Data_fix.nc
+   Parsed 8980 commitsHEAD is now at 9303209ff first commit
+
+   New history written in 20.95 seconds; now repacking/cleaning...
+   Repacking your repo and cleaning out old unneeded objects
+   Completely finished after 30.85 seconds.
+   ...
+   ```
+
 
 ## 12. Uploading the Git repository to GitHub
 
