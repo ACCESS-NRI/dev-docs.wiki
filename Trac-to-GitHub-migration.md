@@ -11,8 +11,8 @@ The full process is only partially documented at https://github.com/ietf-ribose/
 1. [Create a Trac to GitHub user map](Trac-to-GitHub-migration#8-User-Map).
 1. [Configure the Tractive config file](Trac-to-GitHub-migration#9-Configuration).
 1. [Run Tractive](Trac-to-GitHub-migration#10-running-tractive).
-1. Filter the local Git repository.
-1. Upload the local Git repository to GitHub.
+1. [Filter the local Git repository](Trac-to-GitHub-migration#11-git-repository-filtering).
+1. [Upload the local Git repository to GitHub](Trac-to-GitHub-migration/#12-uploading-the-git-repository-to-github).
 
 These steps are described in more detail below.
 
