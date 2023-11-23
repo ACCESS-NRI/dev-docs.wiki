@@ -769,6 +769,8 @@ Examples:
 
 ## 11. Git repository filtering
 
+If an attempt is made to upload to GitHub the `cable-git` repository that was created by running the Resposurgeon `make` as per [Section 4](Trac-to-GitHub-migration#4-reposurgeon) above, this is likely to fail because some blobs are too large for GitHub. The repository, including its entire hsitory, needs to be filtered to remove these large blobs.
+
 1. Run the following commands in the `/g/data/tm70/pcl851/tractive/cable-trac-github` directory on Gadi login.
    ```
    $ conda_env_tractive
@@ -807,4 +809,75 @@ Examples:
 
 
 ## 12. Uploading the Git repository to GitHub
+
+The filtered `cable-git` repository contains the following branches and remotes:
+```
+$ cd /g/data/tm70/pcl851/tractive/cable-trac-github/cable-git
+$ git branch -a
+  Registration
+  Share
+  Users
+* main
+$ git remote -v
+origin	git@github.com:CABLE-LSM/CABLE-Trac.git (fetch)
+origin	git@github.com:CABLE-LSM/CABLE-Trac.git (push)
+```
+Note: Uploading the repository could take some considerable time, so it is probably better to do so from an ARE terminal rather than Gadi login.
+
+Starting with the `main` branch, upload each `BRANCH` to GitHub as follows.
+```
+$ cd /g/data/tm70/pcl851/tractive/cable-trac-github/cable-git
+$ git checkout BRANCH
+$ git push -u origin BRANCH | tee ../logs/git-push-u-origin-BRANCH.0.log
+```
+The content of the log files is (e.g.) as follows:
+```
+$ for log in ../logs/git-push-u-origin-*.log;do echo $log; cat $log; echo ""; done
+../logs/git-push-u-origin-main.2.log
+remote: warning: See https://gh.io/lfs for more information.        
+remote: warning: File jk8585/Spatial_Vcmax/params/gm_LUT_351x3601x7_1pt8245_Bernacchi2002.nc is 67.53 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB        
+remote: warning: File lxs599/umplot/obs/ERA_INT_pr_8908.nc is 53.18 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB        
+remote: warning: File lxs599/umplot/obs/ERAi_monavg_t2m.nc is 56.72 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB        
+remote: warning: File vxh599/trunk_checks_extract_sli_optimise_JVratio/offline/param_files/climate_rst_CRU_glob.nc is 56.21 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB        
+remote: warning: File jk8585/Spatial_Vcmax/params/gm_LUT_351x3601x7_1pt8245_Walker2013.nc is 67.53 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB        
+remote: warning: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com.        
+To github.com:CABLE-LSM/CABLE-Trac.git
+ * [new branch]          main -> main
+branch 'main' set up to track 'origin/main'.
+
+../logs/git-push-u-origin-Registration.0.log
+remote: 
+remote: Create a pull request for 'Registration' on GitHub by visiting:        
+remote:      https://github.com/CABLE-LSM/CABLE-Trac/pull/new/Registration        
+remote: 
+To github.com:CABLE-LSM/CABLE-Trac.git
+ * [new branch]          Registration -> Registration
+branch 'Registration' set up to track 'origin/Registration'.
+
+../logs/git-push-u-origin-Share.0.log
+remote: warning: See https://gh.io/lfs for more information.        
+remote: warning: File CABLE-POP_TRENDY/params/gm_LUT_351x3601x7_1pt8245_Bernacchi2002.nc is 67.53 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB        
+remote: warning: File CABLE-POP_TRENDY/params/gm_LUT_351x3601x7_1pt8245_Walker2013.nc is 67.53 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB        
+remote: warning: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com.        
+remote: 
+remote: Create a pull request for 'Share' on GitHub by visiting:        
+remote:      https://github.com/CABLE-LSM/CABLE-Trac/pull/new/Share        
+remote: 
+To github.com:CABLE-LSM/CABLE-Trac.git
+ * [new branch]          Share -> Share
+branch 'Share' set up to track 'origin/Share'.
+
+../logs/git-push-u-origin-Users.0.log
+remote: warning: See https://gh.io/lfs for more information.        
+remote: warning: File 6b59c3d5298efbb81ddb5d901cb19d1e6027d017 is 67.53 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB        
+remote: warning: File 77552438e2eaab6e889eb86f476078b24326efb5 is 67.53 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB        
+remote: warning: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com.        
+remote: 
+remote: Create a pull request for 'Users' on GitHub by visiting:        
+remote:      https://github.com/CABLE-LSM/CABLE-Trac/pull/new/Users        
+remote: 
+To github.com:CABLE-LSM/CABLE-Trac.git
+ * [new branch]          Users -> Users
+branch 'Users' set up to track 'origin/Users'.
+```
 
