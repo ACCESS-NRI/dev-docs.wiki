@@ -492,7 +492,7 @@ svn: E155007: '/g/data/tm70/pcl851/tractive/cable-trac-github/cable-mirror' is n
 ## 6. Repository
 In order to migrate Trac to GitHub, you need to create a GitHub repository to host the GitHub issues.
 
-In the case of migrating CABLE Trac to GitHub, the repository is https://github.com/CABLE-LSM/CABLE-Trac-, created from the https://github.com/orgs/CABLE-LSM/repositories page.
+In the case of migrating CABLE Trac to GitHub, the repository is https://github.com/CABLE-LSM/CABLE-Trac, created from the https://github.com/orgs/CABLE-LSM/repositories page.
 
 1. On the https://github.com/orgs/CABLE-LSM/repositories page, create the repository.
 1. On the https://github.com/CABLE-LSM/CABLE-Trac/settings/access page, click on the Add Teams button and add `CABLE-LSM/devs` with `Role: Write`.
