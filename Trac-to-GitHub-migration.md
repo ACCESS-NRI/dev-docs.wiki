@@ -126,7 +126,7 @@ This is despite the fact that Reposurgeon is written in Go, and IETF-Ribose Trac
 
 A script to create a Conda and Ruby environment for the migration is included as [Trac-to-GitHub-migration/bin/install-tractive.sh](https://github.com/ACCESS-NRI/dev-docs/blob/16-add-trac-to-github-migration/Trac-to-GitHub-migration/bin/install-tractive.sh) in this repository.
 
-A typical Conda environment for Reposurgeon and IETF-Ribose Tractive would be similar to the following list, including `pygithub`, `reposurgeon` and `ruby`:
+A typical Conda environment for Reposurgeon and IETF-Ribose Tractive would be similar to the following list, including `git-filter-repo`, `pygithub`, `reposurgeon` and `ruby`:
 ```
 /data/tm70/pcl851/envs/tractive:
 #
