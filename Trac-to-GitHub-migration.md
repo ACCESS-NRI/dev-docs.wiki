@@ -769,5 +769,23 @@ Examples:
 
 ## 11. Git repository filtering
 
+1. Run the following commands in the `/g/data/tm70/pcl851/tractive/cable-trac-github` directory on Gadi login.
+   ```
+   $ conda_env_tractive
+   $ cd cable-git
+   $ git filter-repo --analyze
+   $ cd ..
+   $ sort -n -r cable-git/.git/filter-repo/analysis/path-all-sizes.txt > cable-git-large-files.txt
+   ```
+1. Copy `cable-git-large-files.txt` to `cable-git-large-files.largest.txt` and edit this file to remove all references to blobs of less than (e.g.) 75 MB in unpacked size.
+1. Run the following command in the `/g/data/tm70/pcl851/tractive/cable-trac-github` directory on Gadi login to produce a sorted list of paths.
+   ```
+   cut -c36- cable-git-large-files.largest.txt | sort > cable-git-large-files.largest.sorted.txt
+   ```
+1. Change directory to `/g/data/tm70/pcl851/tractive` and run the following `qsub` command to filter the `cable-git` repository.
+   ```
+   $ qsub bin/cable-git-filter-repo.pbs
+   ```
+
 ## 12. Uploading the Git repository to GitHub
 
