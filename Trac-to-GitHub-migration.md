@@ -124,7 +124,7 @@ The main software components used in the migration are [Reposurgeon](http://www.
 The easiest way to track and maintain the software needed for the migration of Trac to GitHub is to create a Conda environment.
 This is despite the fact that Reposurgeon is written in Go, and IETF-Ribose Tractive is written in Ruby.
 
-A script to create a Conda and Ruby environment for the migration is included as [Trac-to-GitHub-migration/bin/install-tractive.sh](https://github.com/ACCESS-NRI/dev-docs/blob/16-add-trac-to-github-migration/Trac-to-GitHub-migration/bin/install-tractive.sh) in this repository.
+A script to create a Conda and Ruby environment for the migration is included as [Trac-to-GitHub-migration/bin/install-tractive.sh](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-GitHub-migration/bin/install-tractive.sh) in this repository.
 
 A typical Conda environment for Reposurgeon and IETF-Ribose Tractive would be similar to the following list, including `git-filter-repo`, `pygithub`, `reposurgeon` and `ruby`:
 ```
@@ -687,7 +687,7 @@ The problem in this case is that the names provided in `current_cable_users.txt`
    $ wc -l extra_cable_users.txt 
    127 extra_cable_users.txt
    ```
-1. Edit the `current_cable_users.clean.txt` file produced in [4 Reposurgeon](https://github.com/ACCESS-NRI/dev-docs/wiki/Trac-to-GitHub-migration-4-Reposurgeon) Step 5 to produce the file `current_cable_users.github.txt`, by changing the names of members of the `CABLE-LSM` `dev` team to their GitHub names. The differences are as follows.
+1. Edit the `current_cable_users.clean.txt` file produced in [4 Reposurgeon](Trac-to-GitHub-migration#4-Reposurgeon) Step 5 to produce the file `current_cable_users.github.txt`, by changing the names of members of the `CABLE-LSM` `dev` team to their GitHub names. The differences are as follows.
    ```
    $ diff -y --suppress-common-lines current_cable_users.clean.txt current_cable_users.github.txt
    ab7412 = Alison Bennett                                       | ab7412 = Alison C Bennett
@@ -782,10 +782,11 @@ Examples:
    ```
    $ cut -c36- cable-git-large-files.largest.txt | sort > cable-git-large-files.largest.sorted.txt
    ```
-1. Change directory to `/g/data/tm70/pcl851/tractive` and run the following `qsub` command to filter the `cable-git` repository.
+1. Change directory to `/g/data/tm70/pcl851/tractive` and run the following `qsub` command to filter the `cable-git` repository,
    ```
    $ qsub bin/cable-git-filter-repo.pbs
    ```
+   where `cable-git-filter-repo.pbs` is included as [Trac-to-GitHub-migration/bin/cable-git-filter-repo.pbs](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-GitHub-migration/bin/cable-git-filter-repo.pbs) in this repsoitory.
 
 ## 12. Uploading the Git repository to GitHub
 
