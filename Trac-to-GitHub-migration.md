@@ -555,7 +555,7 @@ revmap_path: ./cable.revmap.txt
 The bootstrapping then proceeds as follows:
 ```
 $ mkdir -p data/trac/cable/db
-$ rsync -a trac:/data/trac/cable/db data/trac/cable/*.db data/trac/cable/db
+$ rsync -a trac:/data/trac/cable/db/*.db data/trac/cable/db
 $ conda_env_tractive
 $ tractive -i > tractive.config.bootstrap.yaml
 ```
