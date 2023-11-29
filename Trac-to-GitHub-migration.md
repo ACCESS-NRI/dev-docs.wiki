@@ -574,7 +574,7 @@ In the case of migration of CABLE Trac to GitHub, in the working directory `/g/d
 $ sed -i '1d' tractive.config.bootstrap.yaml
 $ conda_env_tractive
 $ export PYTHONPATH=$PWD/../bin:$PYTHONPATH
-$ ../bin/bootstrap_tractive_users.py cable.test.map tractive.config.bootstrap.yaml >tractive.config.users.raw.yaml
+$ ../bin/bootstrap_tractive_users.py cable.map tractive.config.bootstrap.yaml >tractive.config.users.raw.yaml
 ```
 where [bootstrap_tractive_users.py](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-GitHub-migration/bin/bootstrap_tractive_users.py) uses the two files `cable.map` and `tractive.config.bootstrap.yaml` to create a YAML file with GitHub usernames corresponding to most of the NCI usernames found in these two files. 
 
