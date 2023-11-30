@@ -411,7 +411,8 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
    $ cp -a cable-mirror/hooks/pre-revprop-change.tmpl cable-mirror/hooks/pre-revprop-change
    $ conda_env_tractive
    $ repocutter expunge '.git'  '.gitignore' < cable.dump > cable.filtered.dump
-   $ svnadmin load cable-mirror < cable.filtered.dump 2>&1 | tee cable-mirror.load.log
+   $ mkdir -p logs
+   $ svnadmin load cable-mirror < cable.filtered.dump 2>&1 | tee logs/cable-mirror.load.log
    ```
    Note that if the `repocutter` command is omitted, the load log indicates that some of the Subversion commits for CABLE include `.git` directories:
    ```
@@ -441,7 +442,8 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
 5. Step 5 involves running `make stubmap`.
    In the case of migration of CABLE Trac to GitHub, the command used is
    ```
-   $ make stubmap 2>&1 | tee make-stubmap.log
+   $ mkdir -p logs
+   $ make stubmap 2>&1 | tee logs/make-stubmap.log
    ```
    so that a log file is also created. The resulting `cable.map` file then undergoes postprocessing as follows.
    1. Start with the the RTF file, `current_cable_users.rtf` provided by Jhan Srbinovsky.
@@ -617,7 +619,7 @@ In the case of migration of CABLE Trac to GitHub, Stage 2 includes the following
 and every instance of `username:` to `penguian` (the owner of the personal repository). Save a copy as `tractive.config.personal.1.yaml`.
 1. Run Tractive as follows:
    ```
-   tractive --verbose 2>&1 | tee logs/tractive.personal.1.log
+   $ tractive --verbose 2>&1 | tee logs/tractive.personal.1.log
    ``` 
    This may result in an error such as:
    ```
