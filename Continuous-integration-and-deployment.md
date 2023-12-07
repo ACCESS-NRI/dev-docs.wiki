@@ -36,7 +36,7 @@ Projects should try to include continuous integration and deployment workflows f
 
 **Example usage**: https://github.com/ACCESS-NRI/intake-dataframe-catalog/blob/main/.github/workflows/cd.yml#L30
 
-**Note**: For the example usage above to work, an owner of the GitHub repo must add a token to the repo Secrets called "PYPI_PASSWORD". Generate the token by logging into PyPI and going to "Account Settings" -> "API tokens" -> "Add API Token". Called this something like "mypackagename publish". Then add this token to your GitHub repo under "Settings" -> "Secrets and variables" -> "Actions" -> "New repository secret". Call the new Secret "PYPI_PASSWORD". **Note that this approach has been superseded by [trusted publishing](https://blog.trailofbits.com/2023/05/23/trusted-publishing-a-new-benchmark-for-packaging-security/)**
+**Note**: The example above uses PyPI "Trusted Publishing". See [here](https://docs.pypi.org/trusted-publishers/) for documentation on how to add a trusted publisher to a PyPI project.
 
 # Publishing a Python package to conda
 
