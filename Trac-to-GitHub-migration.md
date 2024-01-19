@@ -124,226 +124,258 @@ The main software components used in the migration are [Reposurgeon](http://www.
 The easiest way to track and maintain the software needed for the migration of Trac to GitHub is to create a Conda environment.
 This is despite the fact that Reposurgeon is written in Go, and IETF-Ribose Tractive is written in Ruby.
 
-A script to create a Conda and Ruby environment for the migration is included as [Trac-to-GitHub-migration/bin/install-tractive.sh](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-Github-migration/bin/install-tractive.sh) in this repository.
+A script to create a Conda environment for the migration is included as [Trac-to-GitHub-migration/bin/install-tractive-conda.sh](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-Github-migration/bin/install-tractive-conda.sh) in this repository.
+The corresponding script to install the Ruby Gem for IETF-Ribose Tractive is [Trac-to-GitHub-migration/bin/install-tractive-gem.sh](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-Github-migration/bin/install-tractive-gem.sh).
 
 A typical Conda environment for Reposurgeon and IETF-Ribose Tractive would be similar to the following list, including `git-filter-repo`, `pygithub`, `reposurgeon` and `ruby`:
 ```
-/data/tm70/pcl851/envs/tractive:
+(base) conda list
+# packages in environment at /scratch/tm70/pcl851/conda/envs/tractive:
 #
 # Name                    Version                   Build  Channel
-_libgcc_mutex             0.1                        main  
-_openmp_mutex             5.1                       1_gnu  
-_sysroot_linux-64_curr_repodata_hack 3                   haa98f57_10  
-binutils_impl_linux-64    2.38                 h2a08ee3_1  
-binutils_linux-64         2.38.0               hc2dff05_0  
+_libgcc_mutex             0.1                 conda_forge    conda-forge
+_openmp_mutex             4.5                       2_gnu    conda-forge
+archspec                  0.2.1              pyhd3eb1b0_0  
+binutils                  2.40                 hdd6e379_0    conda-forge
+binutils_impl_linux-64    2.40                 hf600244_0    conda-forge
+binutils_linux-64         2.40                 hbdbef99_2    conda-forge
 boltons                   23.0.0          py311h06a4308_0  
-brotlipy                  0.7.0           py311h5eee18b_1002  
+brotli-python             1.0.9           py311h6a678d5_7  
 bzip2                     1.0.8                h7b6447c_0  
 c-ares                    1.19.1               h5eee18b_0  
-ca-certificates           2023.08.22           h06a4308_0  
-certifi                   2023.7.22       py311h06a4308_0  
-cffi                      1.15.1          py311h5eee18b_3  
+c-compiler                1.7.0                hd590300_0    conda-forge
+ca-certificates           2023.12.12           h06a4308_0  
+certifi                   2023.11.17      py311h06a4308_0  
+cffi                      1.16.0          py311h5eee18b_0  
 charset-normalizer        2.0.4              pyhd3eb1b0_0  
-conda                     23.9.0          py311h06a4308_0  
+conda                     23.11.0         py311h06a4308_0  
+conda-libmamba-solver     23.12.0            pyhd3eb1b0_1  
 conda-package-handling    2.2.0           py311h06a4308_0  
 conda-package-streaming   0.9.0           py311h06a4308_0  
-cryptography              41.0.3          py311hdda0065_0  
-curl                      8.4.0                hdbd6064_0  
+cryptography              41.0.7          py311hdda0065_0  
+curl                      8.5.0                hdbd6064_0  
+cxx-compiler              1.7.0                h00ab1b0_0    conda-forge
 deprecated                1.2.14             pyh1a96a4e_0    conda-forge
-expat                     2.5.0                h6a678d5_0  
-gcc_impl_linux-64         11.2.0               h1234567_1  
-gcc_linux-64              11.2.0               h5c386dc_0  
-gdbm                      1.18                 hd4cb3f1_4  
-gettext                   0.21.0               h39681ba_1  
-git                       2.40.1          pl5340h36fbf9e_1  
+distro                    1.8.0           py311h06a4308_0  
+fmt                       9.1.0                hdb19cb5_0  
+gcc                       12.3.0               h8d2909c_2    conda-forge
+gcc_impl_linux-64         12.3.0               he2b93b0_3    conda-forge
+gcc_linux-64              12.3.0               h76fc315_2    conda-forge
+gdbm                      1.18                 h0a1914f_2    conda-forge
+gettext                   0.21.1               h27087fc_0    conda-forge
+git                       2.43.0          pl5321h7bc287a_0    conda-forge
 git-filter-repo           2.38.0             pyhd8ed1ab_0    conda-forge
-gmp                       6.2.1                h295c915_3  
-gxx_impl_linux-64         11.2.0               h1234567_1  
-gxx_linux-64              11.2.0               hc2dff05_0  
-icu                       58.2              hf484d3e_1000    conda-forge
+gmp                       6.3.0                h59595ed_0    conda-forge
+gxx                       12.3.0               h8d2909c_2    conda-forge
+gxx_impl_linux-64         12.3.0               he2b93b0_3    conda-forge
+gxx_linux-64              12.3.0               h8a814eb_2    conda-forge
+icu                       73.1                 h6a678d5_0  
 idna                      3.4             py311h06a4308_0  
 jsonpatch                 1.32               pyhd3eb1b0_0  
 jsonpointer               2.1                pyhd3eb1b0_0  
-kernel-headers_linux-64   3.10.0              h57e8cba_10  
+kernel-headers_linux-64   2.6.32              he073ed8_16    conda-forge
 krb5                      1.20.1               h143b758_1  
-ld_impl_linux-64          2.38                 h1181459_1  
-libcurl                   8.4.0                h251f7ec_0  
-libedit                   3.1.20221030         h5eee18b_0  
-libev                     4.33                 h516909a_1    conda-forge
+ld_impl_linux-64          2.40                 h41732ed_0    conda-forge
+libarchive                3.6.2                h6ac8c49_2  
+libcurl                   8.5.0                h251f7ec_0  
+libedit                   3.1.20230828         h5eee18b_0  
+libev                     4.33                 h7f8727e_1  
+libexpat                  2.5.0                hcb278e6_1    conda-forge
 libffi                    3.4.4                h6a678d5_0  
-libgcc-devel_linux-64     11.2.0               h1234567_1  
-libgcc-ng                 11.2.0               h1234567_1  
-libgomp                   11.2.0               h1234567_1  
+libgcc-devel_linux-64     12.3.0             h8bca6fd_103    conda-forge
+libgcc-ng                 13.2.0               h807b86a_3    conda-forge
+libgomp                   13.2.0               h807b86a_3    conda-forge
+libiconv                  1.17                 hd590300_2    conda-forge
+libmamba                  1.5.6                haf1ee3a_0  
+libmambapy                1.5.6           py311h2dafd23_0  
 libnghttp2                1.57.0               h2d74bed_0  
+libsanitizer              12.3.0               h0f45ef3_3    conda-forge
 libsodium                 1.0.18               h36c2ea0_1    conda-forge
+libsolv                   0.7.24               he621ea3_0  
 libssh2                   1.10.0               hdbd6064_2  
-libstdcxx-devel_linux-64  11.2.0               h1234567_1  
-libstdcxx-ng              11.2.0               h1234567_1  
+libstdcxx-devel_linux-64  12.3.0             h8bca6fd_103    conda-forge
+libstdcxx-ng              13.2.0               h7e041cc_3    conda-forge
 libuuid                   1.41.5               h5eee18b_0  
-libxml2                   2.10.4               hcbfbd50_0  
+libxcrypt                 4.4.36               hd590300_1    conda-forge
+libxml2                   2.10.4               hf1b16e4_1  
+libzlib                   1.2.13               hd590300_5    conda-forge
+lz4-c                     1.9.4                h6a678d5_0  
+menuinst                  2.0.1           py311h06a4308_1  
 ncurses                   6.4                  h6a678d5_0  
-openssl                   3.0.11               h7f8727e_2  
+openssl                   3.2.0                hd590300_1    conda-forge
 packaging                 23.1            py311h06a4308_0  
 pcre2                     10.42                hebb0a14_0  
-perl                      5.32.1          1_h7f98852_perl5    conda-forge
-pip                       23.2.1          py311h06a4308_0  
+perl                      5.32.1          7_hd590300_perl5    conda-forge
+pip                       23.3.1          py311h06a4308_0  
+platformdirs              3.10.0          py311h06a4308_0  
 pluggy                    1.0.0           py311h06a4308_1  
+pybind11-abi              4                    hd3eb1b0_1  
 pycosat                   0.6.6           py311h5eee18b_0  
 pycparser                 2.21               pyhd3eb1b0_0  
 pygithub                  2.1.1              pyhd8ed1ab_0    conda-forge
 pyjwt                     2.8.0              pyhd8ed1ab_0    conda-forge
-pynacl                    1.5.0           py311h5eee18b_0  
+pynacl                    1.5.0           py311h459d7ec_3    conda-forge
 pyopenssl                 23.2.0          py311h06a4308_0  
 pysocks                   1.7.1           py311h06a4308_0  
-python                    3.11.5               h955ad1f_0  
+python                    3.11.7               h955ad1f_0  
 python-dateutil           2.8.2              pyhd8ed1ab_0    conda-forge
 python_abi                3.11                    2_cp311    conda-forge
-pyyaml                    6.0             py311h5eee18b_1  
+pyyaml                    6.0.1           py311h459d7ec_1    conda-forge
 readline                  8.2                  h5eee18b_0  
 reposurgeon               4.35                          0    dnachun
+reproc                    14.2.4               h295c915_1  
+reproc-cpp                14.2.4               h295c915_1  
 requests                  2.31.0          py311h06a4308_0  
 ruamel.yaml               0.17.21         py311h5eee18b_0  
-ruby                      3.1.4                h359c5ee_0  
-setuptools                68.0.0          py311h06a4308_0  
+ruby                      3.2.2                h983345b_1    conda-forge
+setuptools                68.2.2          py311h06a4308_0  
 six                       1.16.0             pyh6c4a22f_0    conda-forge
 sqlite                    3.41.2               h5eee18b_0  
-sysroot_linux-64          2.17                h57e8cba_10  
+sysroot_linux-64          2.12                he073ed8_16    conda-forge
 tk                        8.6.12               h1ccaba5_0  
 tqdm                      4.65.0          py311h92b7b1e_0  
 truststore                0.8.0           py311h06a4308_0  
-typing-extensions         4.8.0                hd8ed1ab_0    conda-forge
-typing_extensions         4.8.0              pyha770c72_0    conda-forge
-tzdata                    2023c                h04d1e81_0  
-urllib3                   1.26.16         py311h06a4308_0  
+typing-extensions         4.9.0                hd8ed1ab_0    conda-forge
+typing_extensions         4.9.0              pyha770c72_0    conda-forge
+tzdata                    2023d                h04d1e81_0  
+urllib3                   1.26.18         py311h06a4308_0  
 wheel                     0.41.2          py311h06a4308_0  
-wrapt                     1.14.1          py311h5eee18b_0  
-xz                        5.4.2                h5eee18b_0  
-yaml                      0.2.5                h7b6447c_0  
-zlib                      1.2.13               h5eee18b_0  
+wrapt                     1.16.0          py311h459d7ec_0    conda-forge
+xz                        5.4.5                h5eee18b_0  
+yaml                      0.2.5                h7f98852_2    conda-forge
+yaml-cpp                  0.8.0                h6a678d5_0  
+zlib                      1.2.13               hd590300_5    conda-forge
 zstandard                 0.19.0          py311h5eee18b_0  
+zstd                      1.5.5                hc292b87_0  
 ```
-Rather than using the `~/.bashrc` edits added by `conda init`, the following convenience function is added to `~/.bashrc` and used instead:
+Rather than using the `~/.bashrc` edits added by `conda init`, the following convenience function is added to [Trac-to-GitHub-migration/bin/conda-env-tractive.sh](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-Github-migration/bin/conda-env-tractive.sh) and used instead:
 ```
+export MY_CONDA_ENV="/scratch/tm70/pcl851/conda/envs/tractive"
 conda_env_tractive() {
-    my_conda_env=${1:-/g/data/tm70/pcl851/envs/tractive}
-    my_conda_setup="$("${my_conda_env}/bin/conda" 'shell.bash' 'hook' 2> /dev/null)"
-    if [ $? -eq 0 ]; then
-        eval "$my_conda_setup"
+__conda_setup="$(${MY_CONDA_ENV}'/bin/conda' 'shell.bash' 'hook' | sed '/conda activate/d')"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+else
+    if [ -f "${MY_CONDA_ENV}/etc/profile.d/conda.sh" ]; then
+        . "${MY_CONDA_ENV}/etc/profile.d/conda.sh"
     else
-        if [ -f "${my_conda_env}/etc/profile.d/conda.sh" ]; then
-            . "${my_conda_env}/etc/profile.d/conda.sh"
-        else
-            export PATH="${my_conda_env}/bin:$PATH"
-        fi
+        export PATH="${MY_CONDA_ENV}/bin:$PATH"
     fi
+fi
+unset __conda_setup
 }
 ```
+The script also contains the following function to replace `conda activate`:
+```
+conda_activate() {
+conda_env_tractive
+eval "$(conda shell.bash activate)"
+}
+```
+It is recommended that your `~/.bashrc` contains the line
+```
+source /g/data/tm70/pcl851/tractive/bin/conda-env-tractive.sh
+```
+so that the environment variable `MY_CONDA_ENV` and the functions `conda_env_tractive` and `conda_activate` are always available to the Bash shell.
+
 Additionally, the following Ruby gems are installed, including `ruby` and `tractive`:
 ```
-$ gem list
+(base) gem list
 
 *** LOCAL GEMS ***
 
-abbrev (default: 0.1.0)
-activesupport (7.1.1)
+abbrev (default: 0.1.1)
+activesupport (7.1.3)
 base64 (default: 0.1.1)
-benchmark (default: 0.2.0)
-bigdecimal (default: 3.1.1)
-bundler (default: 2.3.26)
+benchmark (default: 0.2.1)
+bigdecimal (default: 3.1.3)
+bundler (default: 2.4.10)
 cgi (default: 0.3.6)
-concurrent-ruby (1.2.2)
+concurrent-ruby (1.2.3)
 connection_pool (2.4.1)
-csv (default: 3.2.5)
-date (default: 3.2.2)
-delegate (default: 0.2.0)
-did_you_mean (default: 1.6.1)
-digest (default: 3.1.0)
-domain_name (0.5.20190701)
-drb (default: 2.1.0)
-english (default: 0.7.1)
-erb (default: 2.2.3)
-error_highlight (default: 0.3.0)
-etc (default: 1.3.0)
-fcntl (default: 1.0.1)
-fiddle (default: 1.1.0)
-fileutils (default: 1.6.0)
+csv (default: 3.2.6)
+date (default: 3.3.3)
+delegate (default: 0.3.0)
+did_you_mean (default: 1.6.3)
+digest (default: 3.1.1)
+domain_name (0.6.20240107)
+drb (default: 2.1.1)
+english (default: 0.7.2)
+erb (default: 4.0.2)
+error_highlight (default: 0.5.1)
+etc (default: 1.4.2)
+fcntl (default: 1.0.2)
+fiddle (default: 1.1.1)
+fileutils (default: 1.7.0)
 find (default: 0.1.1)
-forwardable (default: 1.3.2)
-getoptlong (default: 0.1.1)
+forwardable (default: 1.3.3)
+getoptlong (default: 0.2.0)
 graphql (1.13.3)
 graphql-client (0.18.0)
 http-accept (1.7.0)
 http-cookie (1.0.5)
 i18n (1.14.1)
-io-console (default: 0.5.11)
-io-nonblock (default: 0.1.0)
-io-wait (default: 0.2.1)
-ipaddr (default: 1.2.4)
-irb (default: 1.4.1)
-json (default: 2.6.1)
-logger (default: 1.5.0)
-mime-types (3.5.1)
-mime-types-data (3.2023.1003)
-minitest (5.20.0)
-mutex_m (default: 0.1.1)
+io-console (default: 0.6.0)
+io-nonblock (default: 0.2.0)
+io-wait (default: 0.3.0)
+ipaddr (default: 1.2.5)
+irb (default: 1.6.2)
+json (default: 2.6.3)
+logger (default: 1.5.3)
+mime-types (3.5.2)
+mime-types-data (3.2023.1205)
+minitest (5.21.2)
+mutex_m (default: 0.1.2)
 mysql2 (0.5.5)
-net-http (default: 0.3.0)
-net-protocol (default: 0.1.2)
+net-http (default: 0.3.2)
+net-protocol (default: 0.2.1)
 netrc (0.11.0)
-nkf (default: 0.1.1)
+nkf (default: 0.1.2)
 observer (default: 0.1.1)
-open-uri (default: 0.2.0)
-open3 (default: 0.1.1)
-openssl (default: 3.0.1)
-optparse (default: 0.2.0)
-ostruct (default: 0.5.2)
+open-uri (default: 0.3.0)
+open3 (default: 0.1.2)
+openssl (default: 3.1.0)
+optparse (default: 0.3.1)
+ostruct (default: 0.5.5)
 ox (2.14.17)
-pathname (default: 0.2.0)
-pp (default: 0.3.0)
+pathname (default: 0.2.1)
+pp (default: 0.4.0)
 prettyprint (default: 0.1.1)
-pstore (default: 0.1.1)
-psych (default: 4.0.4)
-racc (default: 1.6.0)
-rdoc (default: 6.4.0)
+pstore (default: 0.1.2)
+psych (default: 5.0.1)
+racc (default: 1.6.2)
+rdoc (default: 6.5.0)
 readline (default: 0.0.3)
-readline-ext (default: 0.1.4)
-reline (default: 0.3.1)
-resolv (default: 0.2.1)
-resolv-replace (default: 0.1.0)
+readline-ext (default: 0.1.5)
+reline (default: 0.3.2)
+resolv (default: 0.2.2)
+resolv-replace (default: 0.1.1)
 rest-client (2.1.0)
 rinda (default: 0.1.1)
-ruby (0.1.0)
 ruby2_keywords (default: 0.0.5)
-securerandom (default: 0.2.0)
-sequel (5.73.0)
-set (default: 1.0.2)
+securerandom (default: 0.2.2)
+sequel (5.76.0)
+set (default: 1.0.3)
 shellwords (default: 0.1.0)
 singleton (default: 0.1.1)
-sqlite3 (1.6.7 x86_64-linux)
-stringio (default: 3.0.1)
-strscan (default: 3.0.1)
-syslog (default: 0.1.0)
-tempfile (default: 0.1.2)
-thor (1.2.2)
+sqlite3 (1.7.0 x86_64-linux)
+stringio (default: 3.0.4)
+strscan (default: 3.0.5)
+syntax_suggest (default: 1.0.2)
+syslog (default: 0.1.1)
+tempfile (default: 0.1.3)
+thor (1.3.0)
 time (default: 0.2.2)
-timeout (default: 0.2.0)
-tmpdir (default: 0.1.2)
-tractive (1.0.25)
-tsort (default: 0.1.0)
+timeout (default: 0.3.1)
+tmpdir (default: 0.1.3)
+tractive (1.0.26)
+tsort (default: 0.1.1)
 tzinfo (2.0.6)
-un (default: 0.2.0)
-unf (0.1.4)
-unf_ext (0.0.8.2)
+un (default: 0.2.1)
 uri (default: 0.12.1)
-weakref (default: 0.1.1)
-yaml (default: 0.2.0)
-zlib (default: 2.1.1)
-```
-Note that `ruby` is installed twice, first via `conda install` and then via `gem install`.
-
-The `ruby` installation also needs a symbolic link for `ruby` as follows (or similar):
-```
-ln -s /g/data/tm70/pcl851/envs/tractive/bin/ruby /g/data/tm70/pcl851/envs/tractive/share/rubygems/bin/ruby
+weakref (default: 0.1.2)
+yaml (default: 0.2.1)
+zlib (default: 3.0.0)
 ```
 
 ## 4. Reposurgeon
@@ -353,7 +385,7 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
 1. Step 1 should say `repotool initialize {name-of-repo} {source-vcs-type} {destination-vcs-type}`. 
    In the case of migration of CABLE Trac to GitHub, in the working directory `/g/data/tm70/pcl851/tractive/cable-trac-github`:
    ```
-   $ conda_env_tractive
+   $ conda_activate
    $ repotool initialize cable svn git
    ```
 2. In Step 2, the `--branchify` option [was retired after Reposurgeon 4.30](http://www.catb.org/esr/reposurgeon/repository-editing.html), so in the case of migration of CABLE Trac to GitHub, `READ_OPTIONS` remains empty, and the following changes are made to `Makefile`:
@@ -406,10 +438,10 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
    ```
    The steps to create the mirror of the Subversion CABLE repository are then:
    ```
+   $ conda_activate
    $ svnrdump dump https://trac.nci.org.au/svn/cable >cable.dump
    $ svnadmin create cable-mirror
    $ cp -a cable-mirror/hooks/pre-revprop-change.tmpl cable-mirror/hooks/pre-revprop-change
-   $ conda_env_tractive
    $ repocutter expunge '.git'  '.gitignore' < cable.dump > cable.filtered.dump
    $ mkdir -p logs
    $ svnadmin load cable-mirror < cable.filtered.dump 2>&1 | tee logs/cable-mirror.load.log
@@ -462,7 +494,7 @@ The brief summary of the migration steps given on the [IETF-Ribose Tractive page
       ```
    7. Use the Python script [format_author_map.py](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-GitHub-migration/bin/format_author_map.py) to produce the sorted, postprocessed `cable.map` as follows;
       ```
-      $ conda_env_tractive
+      $ conda_activate
       $ ../bin/format_author_map.py cable.sorted.map current_cable_users.clean.txt >cable.map
       ```
 
@@ -474,7 +506,7 @@ The next step in the Trac to GitHub migration process, [as documented by the Tra
 
 In the case of migration of CABLE Trac to GiHub, the following commands are used.
 ```
-$ conda_env_tractive
+$ conda_activate
 $ tractive generate revmap --svn-url https://trac.nci.org.au/svn/cable --git-local-repo-path $(pwd)/cable-git --rev-timestamp-file cable.fo --revmap-output-file cable.revmap.txt
 ...
 Progress: [==================================================] 100.00% |[2023-09-29 02:04:51] INFO  | 
@@ -556,9 +588,9 @@ revmap_path: ./cable.revmap.txt
 ```
 The bootstrapping then proceeds as follows:
 ```
+$ conda_activate
 $ mkdir -p data/trac/cable/db
 $ rsync -a trac:/data/trac/cable/db/*.db data/trac/cable/db
-$ conda_env_tractive
 $ tractive -i 2>&1 | tee tractive.config.bootstrap.yaml
 ```
 Note that here we have copied the Sqlite `*.db` file from the `trac` server since Gadi login has SSH access to `trac`, but SQLite3
@@ -573,8 +605,8 @@ $ tractive -i
 
 In the case of migration of CABLE Trac to GitHub, in the working directory `/g/data/tm70/pcl851/tractive/cable-trac-github`, run the following commands:
 ```
+$ conda_activate
 $ sed -i '1d' tractive.config.bootstrap.yaml
-$ conda_env_tractive
 $ export PYTHONPATH=$PWD/../bin:$PYTHONPATH
 $ ../bin/bootstrap_tractive_users.py cable.map tractive.config.bootstrap.yaml >tractive.config.users.raw.yaml
 ```
@@ -735,7 +767,7 @@ that correspond to members of the `CABLE-LSM` `dev` team, and also checking agai
    ```
 1. Run the following commands to set up the Python environment for Tractive and various Python scripts.
    ```
-   $ conda_env_tractive
+   $ conda_activate
    $ export PYTHONPATH=$PWD/../bin:$PYTHONPATH
    ```
 1. Run the following command to use the Python script [format_github_map.py](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-GitHub-migration/bin/format_github_map.py) to produce `cable.map`, a Trac to GitHub user map with complete and correct details.
@@ -758,7 +790,7 @@ The final step in Trac to GitHub migration is to run Tractive. The [IETF-Ribose 
 In the case of the CABLE Trac to GitHub migration, assuming that all of the previous steps have succeeded, run the following commands in the
 `/g/data/tm70/pcl851/tractive/cable-trac-github` directory on Gadi login.
 ```
-$ conda_env_tractive
+$ conda_activate
 $ tractive --verbose 2>&1 | tee logs/tractive.organization.0.log
 ```
 If the `tractive` command fails, the log should help to diagnose the problem.
@@ -776,7 +808,7 @@ If an attempt is made to upload to GitHub the `cable-git` repository that was cr
 
 1. Run the following commands in the `/g/data/tm70/pcl851/tractive/cable-trac-github` directory on Gadi login.
    ```
-   $ conda_env_tractive
+   $ conda_activate
    $ cd cable-git
    $ git filter-repo --analyze
    $ cd ..
