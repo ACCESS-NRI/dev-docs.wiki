@@ -33,6 +33,15 @@ spack mirror create --file ./mirror.list
 spack mirror add local_filesystem file://FULLPATH_TO_MIRROR_DIRECTORY
 ```
 
+## OpenMPI
+The OpenMPI SPD contains the mapping of MPI standard to OpenMPI implementation:
+```
+    provides("mpi")
+    provides("mpi@:2.2", when="@1.6.5")
+    provides("mpi@:3.0", when="@1.7.5:")
+    provides("mpi@:3.1", when="@2.0.0:")
+```
+
 ## Reverse Dependencies
 ```
 $ spack dependents -t oasis3-mct
