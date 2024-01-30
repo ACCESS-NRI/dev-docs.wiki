@@ -652,7 +652,8 @@ In the case of migration of CABLE Trac to GitHub, Stage 2 includes the following
 and every instance of `username:` to `penguian` (the owner of the personal repository). Save a copy as `tractive.config.personal.1.yaml`.
 1. Run Tractive as follows:
    ```
-   $ tractive --verbose 2>&1 | tee logs/tractive.personal.1.log
+   $ conda_activate
+   (base) tractive --verbose 2>&1 | tee logs/tractive.personal.1.log
    ``` 
    This may result in an error such as:
    ```
