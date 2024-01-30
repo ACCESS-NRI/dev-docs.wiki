@@ -539,9 +539,10 @@ Unfortunately that documentation is also incomplete and slightly incorrect.
 In the case of the migration of the CABLE Trac to GitHub, the following steps are performed:
 
 ```
-$ find /g/data/tm70/pcl851/envs/tractive -name config.example.yaml
-/g/data/tm70/pcl851/envs/tractive/share/rubygems/gems/tractive-1.0.22/config.example.yaml
-$ cp /g/data/tm70/pcl851/envs/tractive/share/rubygems/gems/tractive-1.0.22/config.example.yaml tractive.config.yaml
+(base) CONFIG_YAML=$(find /scratch/tm70/pcl851/conda/envs/tractive -name config.example.yaml)
+(base) echo $CONFIG_YAML
+/scratch/tm70/pcl851/conda/envs/tractive/share/rubygems/gems/tractive-1.0.26/config.example.yaml
+(base) cp $CONFIG_YAML tractive.config.yaml
 ```
 In `tractive.config.yaml`, replace
 ```
