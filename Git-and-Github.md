@@ -39,8 +39,10 @@ All <i>direct</i> Github actions (e.g. repo creation, naming etc) follow the [Gi
 ## Pull Requests
 ### Reviewers
 * Check that the Pull Request is actually "green-lit" for review before reviewing.
+* Checkout the PR branch and inspect entire files as required. e.g. Search for variables that have been removed.
 * The task of the reviewer is to review code, not to trigger the merge.
 ### Assignees
+* The creator of the PR shall include details of the testing that was completed.
 * The Assignee is responsible for triggering the merge.
 
 ## Issues
