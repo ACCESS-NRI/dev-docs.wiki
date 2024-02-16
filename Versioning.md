@@ -50,9 +50,9 @@ The recommended version is `YYYY.0M.MINOR` where `MINOR` is a zero-padded 3 digi
 
 Model configurations, e.g. [ACCESS-OM2](https://github.com/ACCESS-NRI/access-om2-configs), use a specific version of a model but can change configuration options independent of model version <a href="#note1" id="note1ref"><sup>1</sup></a>. As a result model configurations need to be versioned independently of the model version.
 
-Model configurations are versioned with a modified semantic versioning approach, with just `MAJOR` and `MINOR` version numbers. For model configurations `MAJOR` version is incremented when a change is made that causes the configuration to no longer be bit reproducible. `MINOR` version is incremented when there is a substantial change that does not break bit reproducibility. What constitutes a substantial change is left to the configuration maintainers to decide.
+Model configurations are versioned with a modified semantic versioning approach, with just `MAJOR` and `MINOR` version numbers. For model configurations `MAJOR` version is incremented when a change is made that causes the configuration to no longer be bit reproducible. `MINOR` version is incremented when there is a change that does not break bit reproducibility.
 
-This gives user certainty that they can use any model configuration version with the same major version and be confident it will be bit reproducible.
+This gives user certainty that they can use any model configuration version with the same major version and be confident it will be bit reproducible. A user can also see when the minor version changes, alerting them to the fact that there have been some changes that could affect them, and they should consult the GitHub release page for more information.
 
 ### Software
 
