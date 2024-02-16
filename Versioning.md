@@ -46,6 +46,14 @@ In the absence of an existing versioning scheme [calendar versioning](https://ca
 
 The recommended version is `YYYY.0M.MINOR` where `MINOR` is a zero-padded 3 digit number incremented for subsequent versions in the same year+month. It is 3 digits rather than 2 to remove ambiguity that it might represent zero-padded day (see [related discussion](https://github.com/ACCESS-NRI/ACCESS-OM/issues/6#issuecomment-1478909140)). There can be a Spack release tag. e.g. `YYYY.0M.MINOR-RELEASE`.
 
+### Model configurations
+
+Model configurations, e.g. [ACCESS-OM2](https://github.com/ACCESS-NRI/access-om2-configs), use a specific version of a model but can change configuration options independent of model version <a href="#note1" id="note1ref"><sup>1</sup></a>. As a result model configurations need to be versioned independently of the model version.
+
+Model configurations are versioned with a modified semantic versioning approach, with just `MAJOR` and `MINOR` version numbers. For model configurations `MAJOR` version is incremented when a change is made that causes the configuration to no longer be bit reproducible. `MINOR` version is incremented when there is a substantial change that does not break bit reproducibility. What constitutes a substantial change is left to the configuration maintainers to decide.
+
+This gives user certainty that they can use any model configuration version with the same major version and be confident it will be bit reproducible.
+
 ### Software
 
 Software should us semantic versioning where possible.
@@ -53,3 +61,6 @@ Software should us semantic versioning where possible.
 ### `json` Schema
 
 `json` schema should use SchemaVer where possible. 
+
+
+<a id="note1" href="#note1ref"><sup>1</sup></a> In some cases changes in configuration options are tied to changes in a component of model, and therefore related to specific model versions.
