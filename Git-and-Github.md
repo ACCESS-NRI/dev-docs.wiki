@@ -66,3 +66,57 @@ By following these guidelines, you can help ensure that your GitHub issue is cle
 Empty issues are an anti-pattern. There should be some descriptive text in the body of the issue. Not only is it good practice, an empty issue sends a message, and it isn't a good one.
 
 Pull requests should always be associated with an issue. The issue is for outlining the problem, discuss approaches and background. The pull request is where the codebase is updated to fix the related issue, including detailed code review.
+
+## Signed commits
+Signed commits are very important.<br>
+_Git_ by itself does not track and validate user action on commits. This means you can easily impersonate someone else and push commits under their name (for more information, refer to [Why You Should Sign All Your Git Commits](https://betterprogramming.pub/why-and-how-you-should-sign-all-your-git-commits-94435516edae)).
+
+### Sign your commits using SSH
+
+1. **Generate a new SSH key**<br>
+   If you don't have one already, [generate a new SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent#generating-a-new-ssh-key) and [add your ssh key to the ssh-agent](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent#adding-your-ssh-key-to-the-ssh-agent).
+2. **Add your public SSH key to GitHub**<br>
+   If you don't have an SSH already added to GitHub, [add the SSH key to your GitHub account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
+3. **Set up signed commits with SSH**<br>
+   To set up signed commits using SSH run the following commands (by substituting the path to your public SSH key):
+   ```
+   git config --global gpg.format ssh
+   git config --global user.signingkey ~/.ssh/<path-to-your-ssh-key.pub>
+   ```
+4. **Set up signed commits globally**<br>
+   To set _Git_ to sign all commits globally by default, run:
+   ```
+   git config --global commit.gpgsign true
+   ```
+5. **Create an _allowed signers_ file**<br> 
+   The _allowed signers_ file is a list of trusted public SSH keys that tell _Git_ who is allowed to sign commits.<br>
+   To create the file run the following commands (by substituting your email and public SSH key content):
+   ```
+   mkdir -p ~/.config/git
+   cat > ~/.config/git/allowed_signers <<< "<your@email.address> <your-public-ssh-key-content>"
+   ```
+   Then, to inform _Git_ about this file, use the following command:
+   ```
+   git config --global gpg.ssh.allowedSignersFile ~/.config/git/allowed_signers
+   ```
+6. **Add your public SSH key as a signing key to GitHub**<br>
+   In GitHub's Settings, go to the [SSH and GPG keys panel](https://github.com/settings/keys).<br>
+   Click on "New SSH key" and change the "Key type" to _Signing Key_.<br>
+   <img src="https://www.git-tower.com/blog/media/pages/posts/setting-up-ssh-for-commit-signing/bbbcbc261a-1715780496/github-signing-key.png" alt="github-singing-key-image" width="500px">
+   Copy your public SSH key content in the box and click on "Add SSH key".
+
+You are set! You should now see a _Verified_ green tag next to your commit messages on GitHub.<br>
+<img src="https://www.git-tower.com/blog/media/pages/posts/setting-up-ssh-for-commit-signing/7d9f4c5fde-1715780496/github-verified.png" alt="verified-tag" width="500px">
+
+> [!IMPORTANT]
+> On _Gadi_, depending on which `ssh-keygen` distribution you are using, when trying to issue a signed commit you might get an error similar to the following:
+> ```
+> error: ssh-keygen -Y sign is needed for ssh signing (available in openssh version 8.2p1+)
+> ```
+> To solve this issue, the recommended option is to set the [`gpg.ssh.program`](https://git-scm.com/docs/git-config#Documentation/git-config.txt-gpgltformatgtprogram) _Git_ configuration option to an `ssh-keygen` executable with version `>= 8.2p1`.<br> 
+> An `ssh-keygen` executable with version `>= 8.2p1` is available, for example, in the `hh5` `conda/analysis3` or `vk83` `payu` environments.<br>
+> To set the `gpg.ssh.program` option to the `ssh-keygen` executable from the `hh5` `conda/analysis3` environment, for example, run:
+> ``` 
+> git config --global gpg.ssh.program /g/data/hh5/public/apps/miniconda3/envs/analysis3/bin/ssh-keygen
+> ```
+
