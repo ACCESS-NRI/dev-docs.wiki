@@ -108,6 +108,7 @@ _Git_ by itself does not track and validate user action on commits. This means y
 You are set! You should now see a _Verified_ green tag next to your commit messages on GitHub.<br>
 <img src="https://www.git-tower.com/blog/media/pages/posts/setting-up-ssh-for-commit-signing/7d9f4c5fde-1715780496/github-verified.png" alt="verified-tag" width="500px">
 
+### Solve openssh version error on _Gadi_
 > [!IMPORTANT]
 > On _Gadi_, depending on which `ssh-keygen` distribution you are using, when trying to issue a signed commit you might get an error similar to the following:
 > ```
