@@ -123,7 +123,7 @@ jobs:
     strategy:
       matrix:
         py-version: ['3.9', '3.10', '3.11']
-    uses: .github/workflows/test-thing.yml  # a local reusable workflow!
+    uses: .github.workflows/test-and-run-one-thing.yml  # a local reusable workflow!
     with:
       py-version: ${{ matrix.py-version }}
 
