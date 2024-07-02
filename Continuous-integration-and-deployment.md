@@ -163,6 +163,72 @@ Which gives us our satisfying:
 * [GitHub Article on Reusable Workflows](https://docs.github.com/en/actions/using-workflows/reusing-workflows)
 * [GitHub Article on Matrices](https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs)
 
+### Dynamic `default`s in `inputs`
+
+**TL;DR**: You can't set a `default` of anything in `${{ ... }}`, only static strings. Instead create a job/step that sets that kind of default as an `env`. 
+
+Currently, [only `string`s are allowed in `default`s](https://docs.github.com/en/actions/creating-actions/metadata-syntax-for-github-actions#inputsinput_iddefault). Sometimes, you need the `default` of an `input` to be based on another `input`, or an `env`, or any other thing available in `${{ ... }}`. However, these are not interpreted by GitHub Actions, and no error will be thrown. 
+
+#### The Way That (Annoyingly) Doesn't Work
+
+For example:
+
+```yaml
+inputs:
+  name:
+    type: string
+    required: true
+  nickname:
+    type: string
+    required: false
+    default: ${{ inputs.name }}
+jobs:
+  print-name:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'My name is ${{ inputs.name }} and you can call me ${{ inputs.nickname }}!'
+```
+
+The result of this with `inputs.name: Jim` will give `"My name is Jim and you can call me !"`, with the empty string being substituted for `${{ inputs.nickname }}`. 
+
+#### The Way That Does Work
+
+So, one has to set the default in a kind of roundabout way. One way to do this is to have a job or step that sets the default as an `env` instead, like so:
+
+```yaml
+inputs:
+  name:
+    type: string
+    required: true
+  nickname:
+    type: string
+    required: false
+    # default: ${{ inputs.name }}
+jobs:
+  set-defaults:
+    runs-on: ubuntu-latest
+    outputs:
+      nickname: ${{ steps.defaults.outputs.nickname }}
+    steps:
+      - id: defaults
+        run: |
+          if [ -z "${{ inputs.nickname }}" ]; then
+            echo "nickname=${{ inputs.name }}" >> $GITHUB_OUTPUT
+          else
+            echo "nickname=${{ inputs.nickname }}" >> $GITHUB_OUTPUT
+          fi
+  print-name:
+    runs-on: ubuntu-latest
+    needs:
+      - set-defaults
+    steps:
+      - run: echo 'My name is ${{ inputs.name }} and you can call me ${{ needs.set-defaults.outputs.nickname }}!'
+```
+
+Which will give the appropriate `"My name is Jim and you can call me Jim!"` with no `inputs.nickname`, but will give the correct one when `inputs.nickname` is set - for example, `"My name is Jim and you can call me Jimbo!"` with `inputs.nickname: Jimbo`.
+
+This can be simplified to the step level, if you don't want to make it it's own job. 
+
 ## Example Usage of Common Actions
 
 ### Checking out your repo
