@@ -139,6 +139,15 @@ To evaluate code stability, functionality and performance, [unit testing](https:
 
 For testing Python code at ACESS-NRI, it is recommended that unit testing be completed using the [pytest framework](https://docs.pytest.org/en/7.3.x/). A library of pytest examples can be found [here](https://docs.pytest.org/en/7.3.x/example/index.html). 
 
+### Unit testing code coverage
+
+See [coverage.py](https://github.com/nedbat/coveragepy).
+
+### Versioning
+
+TODO which tool(s) should be used for versioning ACCESS NRI repos?
+
+
 # Fortran
 
 # R
