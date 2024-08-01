@@ -36,5 +36,5 @@ Selected projects within MOSRS:
 * [UM: Unified Model](https://code.metoffice.gov.uk/trac/um).
   * Requires: [CASIM](https://code.metoffice.gov.uk/trac/monc/wiki/CASIMDocStart), [GCOM](https://code.metoffice.gov.uk/trac/gcom), [JULES](https://code.metoffice.gov.uk/trac/jules), [Shumlib](https://code.metoffice.gov.uk/trac/utils/wiki/shumlib), [Socrates](https://code.metoffice.gov.uk/trac/socrates), and [UKCA](https://code.metoffice.gov.uk/trac/ukca).
   * Optional (for coupled models): [CICE](https://code.metoffice.gov.uk/trac/cice), [GO](https://code.metoffice.gov.uk/trac/GO), [MOCI](https://code.metoffice.gov.uk/trac/moci), [NEMO](https://code.metoffice.gov.uk/trac/nemo).   
-* [Ancil: Central Ancillary Program and Ancillary tools and Suites (ANTS)](https://code.metoffice.gov.uk/trac/ancil/).
+* [Ancil: Central Ancillary Program and ANcillary Tools and Suites (ANTS)](https://code.metoffice.gov.uk/trac/ancil/).
 * [LFRic](https://code.metoffice.gov.uk/trac/lfric) and [LFRIC Science Applications](https://code.metoffice.gov.uk/trac/lfric_apps).
