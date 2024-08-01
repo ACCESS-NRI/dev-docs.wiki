@@ -15,7 +15,7 @@ URLs:
   * Includes [FCM](https://github.com/metomi/fcm) and [Rose](https://github.com/metomi/rose).
   * [FCM Documentation](https://metomi.github.io/fcm/doc/) (Open to Read).
   * [Rose Documentation](https://metomi.github.io/rose/2019.01.8/html/index.html) (Open to Read).
-[Cylc Repositories](https://github.com/cylc?q=&type=all&language=&sort=name) (Open to Read).
+* [Cylc Repositories](https://github.com/cylc?q=&type=all&language=&sort=name) (Open to Read).
   * Includes [Cylc](https://github.com/cylc/cylc-flow).
   * [Cylc Documentation](https://cylc.github.io/cylc-doc/7.9.3/html/index.html) (Open to Read).
 
