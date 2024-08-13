@@ -4,7 +4,26 @@ ACCESS-NRI maintains three Spack-related repositories:
 * https://github.com/ACCESS-NRI/spack -- a fork of https://github.com/spack/spack containing Spack instances
 * https://github.com/ACCESS-NRI/spack-config -- Spack configuration files required by the Spack instances
 * https://github.com/ACCESS-NRI/spack-packages -- packages maintained by ACCESS-NRI that are not available by default in Spack
- 
+
+## Create and activate Spack `v0.22` instance
+
+Clone the relevant git repositories (read-only):
+```
+git clone -c feature.manyFiles=true https://github.com/ACCESS-NRI/spack.git --branch releases/v0.22 --single-branch --depth=1
+git clone https://github.com/ACCESS-NRI/spack-packages.git --branch main
+git clone https://github.com/ACCESS-NRI/spack-config.git --branch main
+```
+
+Link spack-config configurations files to the Spack instance:
+```
+ln -s -r -v spack-config/v0.20/gadi/* spack/etc/spack/
+```
+
+Set Spack environment variables (required after each login):
+```
+. spack-config/spack-enable.bash
+```
+
 ## Architecture Specifiers
 
 https://spack.readthedocs.io/en/latest/basic_usage.html#architecture-specifiers
