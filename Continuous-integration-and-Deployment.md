@@ -26,7 +26,7 @@ To get around this, we have an ACCESS-NRI-owned GitHub Account (`access-bot`) th
 > [!IMPORTANT]
 > Remember to _always_ pin the hashes of custom external third-party actions, _not_ the tag or branch, especially for actions that handle secrets. It is the only way to be certain that an action hasn't been maliciously changed. 
 
-The secrets required are organisation-level secrets and variables, and are used as follows:
+The secrets required are organisation-level `secrets` and `vars`, and are used in an example below:
 
 ```yaml
 jobs:
