@@ -13,6 +13,51 @@ We allow the following, from least to most strict:
 
 ## Common Pitfalls (and how to step around them)
 
+### Verified Commits from a Workflow
+
+**TL:DR:** Use our `access-bot` GitHub account to author commits, since it has an associated commit signing key as an org secret. 
+
+All manner of git-related operations can be done in a workflow, similarly to how it is done locally. You can push commits, tags, create branches, etc. By default, these are all authored by GitHubs own `github-actions[bot]` account, and are unverified commits.
+
+For repositories that require signed commits, this will not do. We can't add a signing key to GitHubs own `github-actions[bot]` account. 
+
+To get around this, we have an ACCESS-NRI-owned GitHub Account (`access-bot`) that has a signing key associated with its account. We just need to import the secret key and other details into our workflows using [a GPG Key Importing action](https://github.com/marketplace/actions/import-gpg). 
+
+> [!IMPORTANT]
+> Remember to _always_ pin the hashes of custom external third-party actions, _not_ the tag or branch, especially for actions that handle secrets. It is the only way to be certain that an action hasn't been maliciously changed. 
+
+The secrets required are organisation-level secrets and variables, and are used as follows:
+
+```yaml
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: crazy-max/ghaction-import-gpg@01dd5d3ca463c7f10f7f4f7b4f177225ac661ee4  # v6.1.0
+        with:
+          gpg_private_key: ${{ secrets.GH_ACTIONS_BOT_GPG_PRIVATE_KEY }}
+          passphrase: ${{ secrets.GH_ACTIONS_BOT_GPG_PASSPHRASE }}
+          git_config_global: true
+          git_committer_name: ${{ vars.GH_ACTIONS_BOT_GIT_USER_NAME }}
+          git_committer_email: ${{ vars.GH_ACTIONS_BOT_GIT_USER_EMAIL }}
+          git_user_signingkey: true
+          git_commit_gpgsign: true
+          git_tag_gpgsign: true
+
+      - run: |
+          echo "Just updating the README..." >> README.md
+          git commit -am "Added stuff"
+          git push
+```
+
+![image](https://github.com/user-attachments/assets/5bbc96d3-8511-4169-b59e-4831f467bc84)
+
+As you can see, our commit is authored by `access-bot`, and has a verified signature, meaning we can have workflow-authored commits that are signed appropriately for repos that require signed commits. 
+
 ### Matrices at the Workflow Level (or, How to Create Dependent Jobs for Each Element of a Matrix)
 
 **TL;DR:** Use a matrix job that calls a reusable workflow that has an input of `${{ matrix.element }}` - the reusable workflow can have multiple jobs!
