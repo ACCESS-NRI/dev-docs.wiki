@@ -19,14 +19,14 @@ Link spack-config configurations files to the Spack instance:
 ln -s -r -v spack-config/v0.22/gadi/* spack/etc/spack/
 ```
 
-Set Spack environment variables (required after each login):
+Enable the Spack instance (required after each login):
 ```
 . spack-config/spack-enable.bash
 ```
 
 ## Build software using Spack
 
-After activating the Spack instance, find the available compilers:
+After enabling the Spack instance, find the available compilers:
 ```
 spack compiler list
 ```
