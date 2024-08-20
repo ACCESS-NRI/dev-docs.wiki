@@ -24,6 +24,17 @@ Enable the Spack instance (required after each login):
 . spack-config/spack-enable.bash
 ```
 
+If you want to be able to use multiple versions of Spack, then create a separate directory for each Spack instance. e.g.
+```
+0.20/spack/
+0.20/spack-config/
+0.20/spack-packages/
+
+0.22/spack/
+0.22/spack-config/
+0.22/spack-packages/
+```
+
 ## Build software using Spack
 
 After enabling the Spack instance, find the available compilers:
