@@ -24,6 +24,18 @@ Set Spack environment variables (required after each login):
 . spack-config/spack-enable.bash
 ```
 
+## Build software using Spack
+
+After activating the Spack instance, find the available compilers:
+```
+spack compiler list
+```
+
+Then run `spack install`. e.g:
+```
+spack install mom5@access-esm1.6 type=ACCESS-ESM %intel@2021.2.0 target=x86_64
+```
+
 ## Architecture Specifiers
 
 https://spack.readthedocs.io/en/latest/basic_usage.html#architecture-specifiers
