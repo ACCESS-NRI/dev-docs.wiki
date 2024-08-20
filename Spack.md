@@ -16,7 +16,7 @@ git clone https://github.com/ACCESS-NRI/spack-config.git --branch main
 
 Link spack-config configurations files to the Spack instance:
 ```
-ln -s -r -v spack-config/v0.20/gadi/* spack/etc/spack/
+ln -s -r -v spack-config/v0.22/gadi/* spack/etc/spack/
 ```
 
 Set Spack environment variables (required after each login):
