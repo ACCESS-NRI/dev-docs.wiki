@@ -91,6 +91,16 @@ The OpenMPI SPD contains the mapping of MPI standard to OpenMPI implementation:
     provides("mpi@:3.1", when="@2.0.0:")
 ```
 
+## Packaging
+
+* Use https://spack.readthedocs.io/en/latest/packaging_guide.html#patch-functions to modify files in source package from the SPD. e.g.
+```
+    def patch(self):
+        if "+deterministic" in self.spec:
+            filter_file(r"-traceback", "", "CMakeLists.txt")
+            filter_file(r"-g3 -O2", "-g0 -O0", "CMakeLists.txt")
+```
+
 ## Reverse Dependencies
 ```
 $ spack dependents -t oasis3-mct
