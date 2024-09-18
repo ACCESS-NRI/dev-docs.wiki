@@ -40,7 +40,7 @@ All <i>direct</i> Github actions (e.g. repo creation, naming etc) follow the [Gi
 
 ## Two-factor Authentication
 
-Two-factor authentication is an important security measure to protect your account.
+Two-factor authentication is an important security measure to protect your account and all ACCESS-NRI Staff must enable it. Outside contributors with write access to ACCESS-NRI Organisation repos are also required to enable 2FA.
 
 There is [extensive GitHub documentation covering how to enable 2FA](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication).
 
