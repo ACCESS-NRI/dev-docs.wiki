@@ -33,9 +33,23 @@ See [here](https://deepsource.io/blog/git-branch-naming-conventions/#1-use-issue
 
 # Github
 All <i>direct</i> Github actions (e.g. repo creation, naming etc) follow the [Git style guide](https://github.com/ACCESS-NRI/dev-docs/wiki/Git-and-Github#git) above.
-## Email Address
-* Use the anu.edu.au email address for your commits.
-* Enable 
+
+* Use the anu.edu.au email address for your commits
+* Enable [two-factor authentication](#two-factor-authentication)
+* Enable [commit signing](#signed-commits)
+
+## Two-factor Authentication
+
+Two-factor authentication is an important security measure to protect your account.
+
+There is [extensive GitHub documentation covering how to enable 2FA](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication).
+
+Some notes:
+
+- It is a good idea to configure more than one 2FA method in case you lose access
+- Both BitWarden and Microsoft Authenticator are TOTP apps that are already in use by many in the organisation
+- The GitHub Mobile app is also a convenient 2FA method
+
 ## Pull Requests
 ### Reviewers
 * Check that the Pull Request is actually "green-lit" for review before reviewing.
