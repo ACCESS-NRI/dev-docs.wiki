@@ -116,7 +116,7 @@ _Git_ by itself does not track and validate user action on commits. This means y
 6. **Add your public SSH key as a signing key to GitHub**<br>
    In GitHub's Settings, go to the [SSH and GPG keys panel](https://github.com/settings/keys).<br>
    Click on "New SSH key" and change the "Key type" to _Signing Key_.<br>
-   <img src="https://www.git-tower.com/blog/media/pages/posts/setting-up-ssh-for-commit-signing/bbbcbc261a-1715780496/github-signing-key.png" alt="github-singing-key-image" width="500px">
+   <img src="https://www.git-tower.com/blog/media/pages/posts/setting-up-ssh-for-commit-signing/bbbcbc261a-1715780496/github-signing-key.png" alt="github-singing-key-image" width="500px"><br>
    Copy your public SSH key content in the box and click on "Add SSH key".
 
 You are set! You should now see a _Verified_ green tag next to your commit messages on GitHub.<br>
