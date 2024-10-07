@@ -9,7 +9,7 @@ ACCESS-NRI maintains three Spack-related repositories:
 
 Follow the [Set up Spack for building ACCESS models](https://access-hive.org.au/getting_started/spack/) instructions.
 
-### Backup of instructions on Hive-Docs
+### Copy of instructions on Hive-Docs
 
 Clone the relevant git repositories (read-only):
 ```
