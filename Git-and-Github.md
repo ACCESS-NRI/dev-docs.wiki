@@ -106,6 +106,9 @@ Permanent branches should contain two default branches:
 ### Adding features and creating feature branches
 To add a new feature to an existing `development` branch, first create an [issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues) to both describe the new feature and/or problem being solved, and generate a unique issue number for tracking. Feature branches should be as short-lived as possible and reference an issue directly (where possible). Issues should be closed when feature branches are merged or terminated.
 
+### Fork management
+A workflow has been developed to enable ACCESS-NRI to be a MOM6 node whilst having flexibility to have releases that differ from the Mom-ocean repository, this workflow may be applicable to other development efforts where there is an interest in contributing to upstream development efforts. Further details of the [workflow are here](https://github.com/ACCESS-NRI/MOM6/wiki). 
+
 ### Naming
 All feature branches should be named using the naming convention described above prefixed with a unique issue number.
 
