@@ -47,7 +47,8 @@ This allows for team members and others to find all repositories with which a te
 `model-release-team`
 `software-transformation-team`
 `training-team`
-
+`hive-docs-team`
+`webops-team`
 
 ### Discovery
 
