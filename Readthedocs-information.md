@@ -1,4 +1,4 @@
-ACCESS-NRI has a Readthedocs account, "accessnri". Ask for the credentials on Slack if you need to connect. This is to avoid having documentation that is linked to a specific user.
+ACCESS-NRI has a Readthedocs account, "access-nri". Ask for the credentials on Slack if you need to connect. This is to avoid having documentation that is linked to a specific user.
 
 The accessnri account is linked to the access-bot GitHub user. It has access to the Github organisations:
 
