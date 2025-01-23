@@ -121,6 +121,14 @@ Examples:
 
 See [here](https://deepsource.io/blog/git-branch-naming-conventions/#1-use-issue-tracker-ids-in-branch-names).
 
+For model configuration repositories, where branches in the repository represent different model configurations, use the branch being merged into in the issue branch name.
+
+`[issue number]-[target branch name]`
+
+Examples:
+* `21-dev-025deg_jra55do_ryf` for issue 21's changes of `dev-025deg_jra55do_ryf` branch
+* `99-dev-preindustrial+concentrations`
+
 # Github
 All <i>direct</i> Github actions (e.g. repo creation, naming etc) follow the [Git style guide](https://github.com/ACCESS-NRI/dev-docs/wiki/Git-and-Github#git) above.
 
