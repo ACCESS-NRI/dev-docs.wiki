@@ -14,6 +14,7 @@ An example document is below:
 
 | Name | Date | Context | Decision | Alternatives Considered |
 |------|------|---------|----------|-------------------------|
+| Don't Load and Find Compilers in Container | 06/03/2025 | For the runner image, we must do `spack load <compilers> && spack compiler find` in order to find upstream compilers every time we run the container. We were looking to find ways to do this at build time, or container start time, but the above commands are shell-specific and aren't propagated when attaching | Instead, extend `spack-config/spack-enable.bash` to run these | Attempted to have a long `CMD ". spack-enable && spack load ... && ...` but it exited prematurely | 
 
 # Build-CD
 
