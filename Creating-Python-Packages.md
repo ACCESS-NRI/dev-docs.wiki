@@ -13,4 +13,6 @@ $ cookiecutter https://github.com/ACCESS-NRI/cookiecutter-pypackage-access
 
 This will generate a series of prompts which enable you to customise your package - for example, setting contact details, configuring type checking strictness, whether to create placeholder entrypoints.
 
+When you want to publish your package, you will need to configure publishing - see the Continuous integration and Deployment page.
+
 If the cookiecutter template does not include (or allow configuration for) something you think it should, please [raise an issue](https://github.com/ACCESS-NRI/cookiecutter-pypackage-access/issues).
