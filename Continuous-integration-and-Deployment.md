@@ -330,3 +330,14 @@ This can be simplified to the step level, if you don't want to make it it's own 
 **Example usage**: https://github.com/ACCESS-NRI/intake-dataframe-catalog/blob/main/.github/workflows/cd.yml#L56
 
 **Note** For the example usage above to work, an owner of both the GitHub repo and the `accessnri` Anaconda organization must add a token to the repo Secrets called "ANACONDA_TOKEN". Generate the token by logging into Anaconda.org, switching to the `accessnri` account and going to "Settings" -> "Access". Call your new token something like "mypackagename publish", allow read and write access, and set the expiration date to some time in the distant future (e.g. 5 years). Then add this token to your GitHub repo under "Settings" -> "Secrets and variables" -> "Actions" -> "New repository secret". Call the new Secret "ANACONDA_TOKEN".
+
+Note: If you are not a member of the `accessnri` Anaconda organisation, you will need to get a member of it to add you. As of 18/03/2025, these include:
+- Aidan Heerdegen
+- Ben Schroeter
+- Claire Carouge
+- Charles Turner
+- Dougie Squire
+- Mike Tetley
+- Kelsey Druken
+- Martin Dix
+- Romain Beucher
