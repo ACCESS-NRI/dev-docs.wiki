@@ -1,6 +1,6 @@
 ## Scaffolding a Python Package
 
-ACCESS-NRI maintain a [cookiecutter template](https://github.com/ACCESS-NRI/cookiecutter-pypackage-access) which can be used to scaffold a python package. This enabled you to quickly scaffold much of the boilerplate required to create a python package, for example creating directory structure, tests and setting up linters, type checkers, etc. 
+ACCESS-NRI maintain a [cookiecutter template](https://github.com/ACCESS-NRI/cookiecutter-pypackage-access) which can be used to scaffold a python package. This enables you to quickly scaffold much of the boilerplate required to create a python package, for example creating directory structure, tests and setting up linters, type checkers, etc. 
 
 If you don't already have cookiecutter installer (`which cookiecutter` to check):
 ```bash
