@@ -69,11 +69,9 @@ Spack allows the user to centrally [override compiler flags](https://spack.readt
 
 For example, in an environment, the `spack.yaml` can be modified to include a `fflags` definition:
 ```
-    # Preferences for all packages
-    all:
+    mom5:
       require:
-        - '%intel@19.0.3.199'
-        - 'target=x86_64_v4'
+        - '@git.2025.03.001=access-om2'
         - 'fflags="-fp-model strict -check all -check noarg_temp_created -init=snan -init=array -init=huge"'
 ```
 
