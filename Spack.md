@@ -77,7 +77,7 @@ For example, in an environment, the `spack.yaml` can be modified to include a `f
 
 Before compiling, look at the concretization output to check if Spack is going to apply the `fflags`
 ```
-# spack concretize -f | grep init=huge
+spack concretize -f | grep init=huge
 [+]  6q35mje      ^mom5@git.2025.03.001=access-om2%intel@2021.10.0 fflags='-init=huge -init=snan -check noarg_temp_created -check all -init=array -fp-model strict' ~access-gtracers~deterministic~optimisation_report+restart_repro build_system=makefile type=ACCESS-OM arch=linux-rocky8-x86_64
 ```
 
