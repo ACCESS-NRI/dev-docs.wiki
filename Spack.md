@@ -75,6 +75,13 @@ For example, in an environment, the `spack.yaml` can be modified to include a `f
         - 'fflags="-fp-model strict -check all -check noarg_temp_created -init=snan -init=array -init=huge"'
 ```
 
+To use this feature with `spack develop`, do:
+```
+  develop:
+    mom5:
+      spec: mom5@git.2025.03.001=access-om2 fflags="-fp-model strict -check all -check noarg_temp_created -init=snan -init=array -init=huge"
+```
+
 Before compiling, look at the concretization output to check if Spack is going to apply the `fflags`
 ```
 spack concretize -f | grep init=huge
