@@ -75,9 +75,12 @@ For example, in an environment, the `spack.yaml` can be modified to include a `f
         - 'fflags="-fp-model strict -check all -check noarg_temp_created -init=snan -init=array -init=huge"'
 ```
 
-> [!WARNING]  
-> Care must be taken when using this feature with `spack develop`. If old intermediate object files exist, Spack will not necessarily recognize that the component needs to be recompiled with the added flags. The output of the concretization will suggest that the flags are being used when they are not. This might occur, for example, if a user has previously built the component using `spack develop` without the additional flags, then adds the flags to the `spack.yaml` and attempts to reconcretize and reinstall. Users will need to manually remove the old object files in this case before trying to reinstall.
-
+To use this feature with `spack develop`, do:
+```
+  develop:
+    mom5:
+      spec: mom5@git.2025.03.001=access-om2 fflags="-fp-model strict -check all -check noarg_temp_created -init=snan -init=array -init=huge"
+```
 
 Before compiling, look at the concretization output to check if Spack is going to apply the `fflags`
 ```
