@@ -75,12 +75,17 @@ For example, in an environment, the `spack.yaml` can be modified to include a `f
         - 'fflags="-fp-model strict -check all -check noarg_temp_created -init=snan -init=array -init=huge"'
 ```
 
+> [!WARNING]
+> Only **advanced C/C++/Fortran programmers** should attempt to use this feature with [spack develop](https://spack-tutorial.readthedocs.io/en/latest/tutorial_developer_workflows.html). It is important to understand that `spack develop` is an iterative build mechanism:
+>> When spack performs a rebuild on a development package, it reruns all the build stages for your package without cleaning the source and build directories to a pristine state. If your build system can take advantage of the previously compiled object files then you’ll end up with an iterative build.
+
 To use this feature with `spack develop`, do:
 ```
   develop:
     mom5:
       spec: mom5@git.2025.03.001=access-om2 fflags="-fp-model strict -check all -check noarg_temp_created -init=snan -init=array -init=huge"
 ```
+If there was a previous build *without* or *with different* `fflags`, then a `make clean` is required to delete all the intermediate object files in-order for the new `fflags` to be applied.
 
 Before compiling, look at the concretization output to check if Spack is going to apply the `fflags`
 ```
