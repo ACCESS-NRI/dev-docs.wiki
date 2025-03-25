@@ -61,6 +61,17 @@ Human readable format:
 spack find --json mom5@git.2025.03.001=accesintel@19.0.5.281 target=x86_64 | python3 -m json.tool
 ```
 
+Some useful switches:
+```
+  --keep-stage          don't remove the build stage if installation succeeds
+  --source              install source files in prefix
+```
+e.g.
+```
+spack install --keep-stage oasis3-mct %intel@2021.10.0 target=x86_64
+spack install --source oasis3-mct %intel@2021.10.0 target=x86_64
+```
+
 ## Architecture Specifiers
 
 https://spack.readthedocs.io/en/latest/basic_usage.html#architecture-specifiers
