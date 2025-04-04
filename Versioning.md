@@ -44,7 +44,7 @@ From the website summary:
 
 In the absence of an existing versioning scheme [calendar versioning](https://calver.org/) is the preferred versioning scheme. Models do not usually have a clear API, which is a specific requirement of semantic versioning. Calendar versioning has the benefit of being able to infer the time when the code was released, which is useful by itself, but also has utility for comparing with known efforts within the community, e.g. important studies, CMIP and IPCC releases etc.
 
-The recommended version is `YYYY.0M.MINOR` where `MINOR` is a zero-padded 3 digit number, starting at 0000 and incremented for subsequent versions in the same year+month. It is 3 digits rather than 2 to remove ambiguity that it might represent zero-padded day (see [related discussion](https://github.com/ACCESS-NRI/ACCESS-OM/issues/6#issuecomment-1478909140)). There can be a Spack release tag. e.g. `YYYY.0M.MINOR-RELEASE`. 
+The recommended version is `YYYY.0M.MINOR` where `MINOR` is a zero-padded 3 digit number, starting at 000 and incremented for subsequent versions in the same year+month. It is 3 digits rather than 2 to remove ambiguity that it might represent zero-padded day (see [related discussion](https://github.com/ACCESS-NRI/ACCESS-OM/issues/6#issuecomment-1478909140)). There can be a Spack release tag. e.g. `YYYY.0M.MINOR-RELEASE`. 
 
 ### Model configurations
 
