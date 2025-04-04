@@ -5,9 +5,9 @@ How we will recognise and manage software contributions at ACCESS-NRI.
 At ACCESS-NRI we strive to be a collaborative, multidisciplinary and equitable organisation with diverse and inclusive culture (see [values](https://www.access-nri.org.au/about/aims/)). Collaboration is at the core of our work and is paramount to the quality of our work. This policy document sets out transparent and best-practice guidelines for how we expect technical code work to be acknowledged both within our organisation and in working with our external partners. 
 
 Why is it useful for contributions to be acknowledged? Specifically, for the author of the code to be the author of the commit?
-•	Useful for career growth as contributions are aligned with GitHub metrics;
-•	Future users/developers know who to contact about the code;
-•	Related publications/outputs can involve appropriate authors.
+ - Useful for career growth as contributions are aligned with GitHub metrics;
+ - Future users/developers know who to contact about the code;
+ - Related publications/outputs can involve appropriate authors.
 
 # Who’s responsibility is this?
 It is up to all of us to build a culture of good practice. Practically, the lead role can vary but for ACCESS-NRI code repositories, the project lead/lead developer/first author takes on the role of ensuring we follow these guidelines wherever possible. For the rest of this document, this person is called ‘project lead’. This can’t apply for repositories we don't host or look after directly. When issues arise, the issue should be raised in the first instance to the lead as described (see below for further guidance).
@@ -15,6 +15,7 @@ It is up to all of us to build a culture of good practice. Practically, the lead
 # Who is a contributor? 
  - those who commit code to the software. These commits may be to software source code itself or to things that support the software (e.g. documentation, tests and infrastructure that supports the software, such as CI/CD, build systems etc);
  - those who provide other useful contribution     to the software, for example through design scoping, testing, code reviews and deployment.
+
 Additionally, see [ANU’s policy](https://policies.anu.edu.au/ppl/document/ANUP_6747116#:~:text=An%20author%20is%20responsible%20not,be%20accountable%20for%20its%20integrity.).
 
 # How do we recognise a contribution?
