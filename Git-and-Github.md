@@ -221,15 +221,37 @@ You are set! You should now see a _Verified_ green tag next to your commit messa
 <img src="https://www.git-tower.com/blog/media/pages/posts/setting-up-ssh-for-commit-signing/7d9f4c5fde-1715780496/github-verified.png" alt="verified-tag" width="500px">
 
 ### Solve openssh version error on _Gadi_
-> [!IMPORTANT]
-> On _Gadi_, depending on which `ssh-keygen` distribution you are using, when trying to issue a signed commit you might get an error similar to the following:
-> ```
-> error: ssh-keygen -Y sign is needed for ssh signing (available in openssh version 8.2p1+)
-> ```
-> To solve this issue, the recommended option is to set the [`gpg.ssh.program`](https://git-scm.com/docs/git-config#Documentation/git-config.txt-gpgltformatgtprogram) _Git_ configuration option to an `ssh-keygen` executable with version `>= 8.2p1`.<br> 
-> An `ssh-keygen` executable with version `>= 8.2p1` is available, for example, in the `vk83` `payu` or `hh5` `conda/analysis3` environments.<br>
-> To set the `gpg.ssh.program` option to the `ssh-keygen` executable from the `vk83` `payu` environment, for example, run:
-> ``` 
-> git config --global gpg.ssh.program /g/data/vk83/apps/payu/1.1.5/bin/ssh-keygen
-> ```
 
+On _Gadi_, depending on which `ssh-keygen` distribution you are using, when trying to issue a signed commit you might get an error similar to the following:
+```
+error: ssh-keygen -Y sign is needed for ssh signing (available in openssh version 8.2p1+)
+```
+To solve this issue, the recommended option is to set the [`gpg.ssh.program`](https://git-scm.com/docs/git-config#Documentation/git-config.txt-gpgltformatgtprogram) _Git_ configuration option to an `ssh-keygen` executable with version `>= 8.2p1`.<br> 
+An `ssh-keygen` executable with version `>= 8.2p1` is available, for example, in the `vk83` `payu` or `hh5` `conda/analysis3` environments.<br>
+To set the `gpg.ssh.program` option to the `ssh-keygen` executable from the `vk83` `payu` environment, for example, run:
+``` 
+git config --global gpg.ssh.program /g/data/vk83/apps/payu/1.1.5/bin/ssh-keygen
+```
+
+### Sign old commits
+To sign old commits you can run:
+```
+git rebase --exec 'git commit --amend --no-edit -n -S' -i GITREF
+```
+with GITREF usually being the last signed commit in the branch.<br>
+For example, to sign all commits within a feature branch (branched off `main`), we can run:
+```
+git rebase --exec 'git commit --amend --no-edit -n -S' -i main
+```
+
+Instead, to sign the last 3 commits, we can run:
+```
+git rebase --exec 'git commit --amend --no-edit -n -S' -i HEAD~3
+```
+ 
+
+> [!IMPORTANT]
+> After rebasing a branch to sign old commits, the new HEAD will have to be force-pushed. Instead of simply using `--force`, we recommend using [`--force-with-lease`](https://www.atlassian.com/blog/it-teams/force-with-lease):
+> ```
+> git --force-with-lease push
+> ```
