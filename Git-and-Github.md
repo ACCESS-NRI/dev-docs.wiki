@@ -236,22 +236,21 @@ git config --global gpg.ssh.program /g/data/vk83/apps/payu/1.1.5/bin/ssh-keygen
 ### Sign old commits
 To sign old commits you can run:
 ```
-git rebase --exec 'git commit --amend --no-edit -n -S' -i GITREF
+git rebase --exec 'git commit --amend --no-edit -n -S' -i <GITREF>
 ```
-with GITREF usually being the last signed commit in the branch.<br>
+with `<GITREF>` usually being a _Git_ ref to the last signed commit.<br>
 For example, to sign all commits within a feature branch (branched off `main`), we can run:
 ```
 git rebase --exec 'git commit --amend --no-edit -n -S' -i main
 ```
 
-Instead, to sign the last 3 commits, we can run:
+Instead, to sign the last 3 commits within a branch, we can run:
 ```
 git rebase --exec 'git commit --amend --no-edit -n -S' -i HEAD~3
 ```
- 
 
 > [!IMPORTANT]
-> After rebasing a branch to sign old commits, the new HEAD will have to be force-pushed. Instead of simply using `--force`, we recommend using [`--force-with-lease`](https://www.atlassian.com/blog/it-teams/force-with-lease):
+> Signing old commits changes the _Git_ history (as all `git rebase` commands). Therefore, after sining old commits, the new signed commits will have to be force-pushed. Instead of simply using `git push --force`, we recommend using the safer [`--force-with-lease`](https://www.atlassian.com/blog/it-teams/force-with-lease):
 > ```
-> git --force-with-lease push
+> git push --force-with-lease
 > ```
