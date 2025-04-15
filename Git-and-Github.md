@@ -234,7 +234,7 @@ git config --global gpg.ssh.program /g/data/vk83/apps/payu/1.1.5/bin/ssh-keygen
 ```
 
 ### Sign old commits
-After [enabling signed commits](#sign-your-commits-using-ssh), to sign old commits you can run:
+After [enabling signed commits](#sign-your-commits-using-ssh), you can sign old commits by running:
 ```
 git rebase --exec 'git commit --amend --no-edit -n -S' -i <GITREF>
 ```
