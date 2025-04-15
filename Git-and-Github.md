@@ -250,7 +250,7 @@ git rebase --exec 'git commit --amend --no-edit -n -S' -i HEAD~3
 ```
 
 > [!IMPORTANT]
-> Signing old commits changes the _Git_ history (as all `git rebase` commands do). Therefore, after sining old commits, the new signed commits will have to be force-pushed. Instead of simply using `git push --force`, we recommend using the safer [`--force-with-lease`](https://www.atlassian.com/blog/it-teams/force-with-lease):
+> Signing old commits changes the _Git_ history (as all `git rebase` commands do). Therefore, the new signed commits will have to be force-pushed to `origin`. Instead of simply using `git push --force`, we recommend using the safer [`--force-with-lease`](https://www.atlassian.com/blog/it-teams/force-with-lease):
 > ```
 > git push --force-with-lease
 > ```
