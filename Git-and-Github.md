@@ -223,9 +223,9 @@ You are set! You should now see a _Verified_ green tag next to your commit messa
 ### Solve openssh version error on _Gadi_
 
 On _Gadi_, depending on which `ssh-keygen` distribution you are using, when trying to issue a signed commit you might get an error similar to the following:
-```
-error: ssh-keygen -Y sign is needed for ssh signing (available in openssh version 8.2p1+)
-```
+
+> error: ssh-keygen -Y sign is needed for ssh signing (available in openssh version 8.2p1+)
+
 To solve this issue, the recommended option is to set the [`gpg.ssh.program`](https://git-scm.com/docs/git-config#Documentation/git-config.txt-gpgltformatgtprogram) _Git_ configuration option to an `ssh-keygen` executable with version `>= 8.2p1`.<br> 
 An `ssh-keygen` executable with version `>= 8.2p1` is available, for example, in the `vk83` `payu` environment.<br>
 To set the `gpg.ssh.program` option to the `ssh-keygen` executable from the `vk83` `payu` environment, run:
