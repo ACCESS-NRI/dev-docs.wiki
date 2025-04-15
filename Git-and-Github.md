@@ -239,12 +239,12 @@ After [enabling signed commits](#sign-your-commits-using-ssh), you can sign old 
 git rebase --exec 'git commit --amend --no-edit -n -S' -i <GITREF>
 ```
 with `<GITREF>` usually being a _Git_ ref to the last signed commit.<br>
-For example, to sign all commits within a feature branch (branched off `main`), we can run:
+For example, to sign all commits within a feature branch (branched off `main`), run:
 ```
 git rebase --exec 'git commit --amend --no-edit -n -S' -i main
 ```
 
-Instead, to sign the last 3 commits within a branch, we can run:
+Instead, to sign the last 3 commits within a branch, run:
 ```
 git rebase --exec 'git commit --amend --no-edit -n -S' -i HEAD~3
 ```
