@@ -1,0 +1,64 @@
+## WIP
+
+### Object files
+
+Binary representation of source files. The compiler asks `ld` to link all the object files together to form an executable or a library.
+
+### Static libraries (archives)
+
+Contains object files and attributes
+* Attributes include timestamps unless determinstic flags are given to `ar`.
+
+Create: `ar [<flags>] <archive-name> <object-files>+`
+
+Link: `gcc -o <executable> <object-files> -L<dir> -l<archive-name>`
+  * Executable contain all the symbols from the archive that are required. i.e. 'undefined symbols are resolved'.
+
+### Shared libraries (.so)
+
+* Single instance of the library is loaded into memory and can be used by multiple executables. The global and static variables are not shared.
+
+* Must be compiled with position-independent code. There is a performance overhead on most architectures because an extra register is required.
+
+* Symbol relocation can negatively impact performance.
+
+* Create:
+```
+$ gcc -fPIC <source-files>
+$ gcc -shared -o <library-name>.so <object-files>+
+```
+
+* -fPIC objects contain `_GLOBAL_OFFSET_TABLE_`
+* non-fPIC objects contain `TEXTREL`
+
+* Dependencies are in the `DT_NEEDED` tag in the executable.
+
+* At runtime, dynamic linking required by /lib/ld-linux.so.2
+
+#### soname (DT_SONAME)
+* real name Vs soname Vs linker name . e.g. <library-name>.so.<major>.<minor> Vs <library-name>.so.<major> Vs <library-name>.so
+* symlinking used in this way:
+```
+<library-name>.so.<major>.<minor>
+<library-name>.so.<major> -> <library-name>.so.<major>.<minor>
+<library-name>.so -> <library-name>.so.<major>.<minor>
+```
+* `gcc -shared -Wl,-soname,<library-name>.so.<major> -o <library-name>.so.<major>.<minor> <object-files>+`
+
+* Major version change indicates that there's a break in ABI compatibility.
+
+* Precedence: DT_RPATH, LD_LIBRARY_PATH, DT_RUNPATH, /etc/ld.so.cache , /lib , /usr/lib. Please don't explicitly use `-rpath` to set the library search directories.
+
+* `-Wl,-Bsymbolic` will force the library functions to use functions with the same name in the library rather than functions in the executable that uses the library.
+
+* Linker defaults to using the shared library instead of the static, if the names are the same. e.g. If  `<libraryname>.a` and `<libraryname>.so` reside in `<directory>` and `-L<directory> -l<libraryname>` is used.
+
+* To force the static library to be used, provide flag `-static` option to gcc. Also see `-Wl,-Bstatic` and `-Wl,-Bdynamic` to toggle between shared and static libraries in the same command line.
+
+### Commands
+
+* objdump --all-headers
+* readelf [-d,-s]
+* nm -A
+* ldd
+* ldconfig (update cache containing system library metadata)
