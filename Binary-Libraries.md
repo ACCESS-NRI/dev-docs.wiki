@@ -54,6 +54,18 @@ $ gcc -shared -o <library-name>.so <object-files>+
 * Linker defaults to using the shared library instead of the static, if the names are the same. e.g. If  `<libraryname>.a` and `<libraryname>.so` reside in `<directory>` and `-L<directory> -l<libraryname>` is used.
 
 * To force the static library to be used, provide flag `-static` option to gcc. Also see `-Wl,-Bstatic` and `-Wl,-Bdynamic` to toggle between shared and static libraries in the same command line.
+```
+$ gcc -g -o hello hello.c
+$ gcc -g -static -o hello2 hello.c
+$ ls -sh hello hello2
+ 20K hello  740K hello2
+$ ldd hello
+	linux-vdso.so.1 (0x00007fc26378a000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fc26356a000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007fc26378c000)
+$ ldd hello2
+	not a dynamic executable
+```
 
 ### Commands
 
