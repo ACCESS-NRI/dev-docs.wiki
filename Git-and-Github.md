@@ -254,3 +254,49 @@ git rebase --exec 'git commit --amend --no-edit -n -S' -i HEAD~3
 > ```
 > git push --force-with-lease
 > ```
+
+## Git setup on Gadi using local SSH keys
+It is possible to to run `git` commands (including signing commits) from _Gadi_, without having to set new SSH keys for authentication and signing, but using your local SSH keys instead. 
+To do so, follow the steps below:
+
+### 1. Add `ForwardAgent yes` to your local `~/.ssh/config` for the _Gadi_ Host
+Your _Gadi_ Host should look something like:
+```
+Host gadi
+   Hostname gadi.nci.org.au
+   User <your_username>
+   IdentityFile <path_to_gadi_ssh_private_key>
+   ForwardAgent yes
+   ...
+```
+This step should only be done once.
+Alternatively, for every connection you can run the SSH command using `ssh -A ...`
+  
+### 2. Add the ssh-keys to your local SSH agent
+1. Start an SSH agent by running:
+   ```
+   eval "$(ssh-agent -s)"
+   ```
+2. **Add your _Git_ authentication and signing SSH keys to the agent**
+   To add an SSH key to the agent run:
+   ```
+   ssh-add <path_to_the_ssh_private_key>
+   ```
+   You will prompted to insert the SSH key passphrase.
+   Repeat the step for each SSH key you wish to add.
+  
+This steps should be done for each new local session (for example every time you open a new instance of your terminal app or you reboot your computer).
+
+### 3. Set `defaultKeyCommand` in your _Gadi_ `~/.gitconfig`
+On _Gadi_, set the command run by _Git_ when looking for the signing key by running
+```
+git config --global gpg.ssh.defaultKeyCommand "ssh-add -L"
+```
+
+> [!IMPORTANT]
+> `ssh-add -L` lists all keys added to the ssh-agent (including the forwarded from local ones). This will always work if the agent only has one ssh-key added, but might select a wrong SSH key if multiple ones are present, resulting in your commits not being correctly signed.
+> To avoid this, the suggestion is to specify a custom command that outputs the SSH key you use for signing.<br>
+> For example, if by running `ssh-add -L` your signing key starts with `ssh-rsa AAABCDEF...` your command could be:
+> ```
+> git config --global gpg.ssh.defaultKeyCommand "sh -c 'ssh-add -L | grep \"^ssh-rsa AAABCDEF\"'"
+> ``` 
