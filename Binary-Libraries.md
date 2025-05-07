@@ -1,4 +1,4 @@
-[WIP]
+[WIP] Summary from Kerrisk, Michael. The Linux Programming Interface: A Linux and UNIX System Programming Handbook. No Starch Press, 2010
 
 ### Object files
 
