@@ -66,6 +66,17 @@ $ ldd hello
 $ ldd hello2
 	not a dynamic executable
 ```
+### Dynamically loaded libraries
+
+Dynamically loaded libaries allow delayed loading of libraries when they are required. These are created the same way as shared libraries. However, they are loaded using explicit function calls, e.g. `dlopen`. Other related functions are `dlsym`, `dlclose` and `dlerror`.
+
+To use a dynamically loaded library, the executable needs to be linked against `libdl` by specifying `-ldl`.
+
+### Visibility
+
+A well designed API needs to have a well implemented ABI. Only expose symbols (functions) that are part of the API. This will make it easier to maintain the library in the long-term, avoid symbol name conflicts with other libraries and keep the dynamic symbol table as small as possible.
+
+In C, the keyword `static` restricts a function visibility to that file. Furthermore, functions that call that function name in the same file will not accidentally call a function of the same name in another library. The gcc compiler also has a "hidden" attribute (`__attribute__((visibility("hidden")))`) that exposes the function to the entire shared library, instead of just the source code file.
 
 ### Commands
 
