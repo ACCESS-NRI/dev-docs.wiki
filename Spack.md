@@ -223,7 +223,10 @@ spack:
 ``` 
 It contains what packages need to be installed (`mom5`), their versions (`master`) as well as further configuration options (`arch=linux-rocky8-x86_64`). Furthermore, it notes what compilers are in this environment (`intel@=2021.2.0`). Compared to a lock file, it is fairly human readable, and can be edited either manually or (as noted later) built up through `spack install` calls as you would in the global environment.
 
-As a note on versions (the bit after the `@`), they can be versions specified in an `SPD` which are of the form `@version` - for example `mom5@master`. They can also reference any `git commit`-ish object if a `git` repository is linked in the `SPD`, which is of the form `@git.version` - for example `mom5@git.2023.11.01`. More information on `git` version specifiers can be [found in general here](https://spack.readthedocs.io/en/latest/basic_usage.html#git-versions), or for a more in-depth look, [here in the API reference](https://spack.readthedocs.io/en/latest/spack.version.html#spack.version.GitVersion). 
+As a note on versions (the bit after the `@`), they can be versions specified in an `SPD` which are of the form `@version` - for example `mom5@master`. They can also reference any `git commit`-ish object if a `git` repository is linked in the `SPD`, which is of the form `@git.version` - for example `mom5@git.2023.11.01`. More information on `git` version specifiers can be [found in general here](https://spack.readthedocs.io/en/latest/basic_usage.html#git-versions), or for a more in-depth look, [here in the API reference](https://spack.readthedocs.io/en/latest/spack.version.html#spack.version.GitVersion).
+
+> [!WARNING]
+> When a `git commit`-ish object is used to specify the version, the spack version to use with the `SPD` should also be explicitly provided as `@git.<gitref>=<spack-version>` - for example `mom5@git.2023.11.01=access-om2`. Spack will use the latter for version comparisons.
 
 Regarding the `spack.yaml` file, it might look familiar if you've seen or edited files like `~/.spack/linux/compilers.yaml` - it is the same, in fact, but is not tied to the global environment, but it's own isolated one. 
 
