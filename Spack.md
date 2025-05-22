@@ -96,6 +96,10 @@ For example, in an environment, the `spack.yaml` can be modified to include a `f
         - 'fflags="-fp-model strict -check all -check noarg_temp_created -init=snan -init=array -init=huge"'
 ```
 
+### Pre-release test builds
+The `spack-cc*.out` files are available at `/g/data/vk83/prerelease/apps/spack/0.22/logs/`
+
+### Spack develop
 > [!WARNING]
 > Only **advanced C/C++/Fortran programmers** should attempt to use this feature with [spack develop](https://spack-tutorial.readthedocs.io/en/latest/tutorial_developer_workflows.html). It is important to understand that `spack develop` is an iterative build mechanism:
 >> When spack performs a rebuild on a development package, it reruns all the build stages for your package without cleaning the source and build directories to a pristine state. If your build system can take advantage of the previously compiled object files then you’ll end up with an iterative build.
