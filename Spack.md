@@ -97,7 +97,7 @@ For example, in an environment, the `spack.yaml` can be modified to include a `f
 ```
 
 ### Pre-release test builds
-The `spack-cc*.out` files are available at `/g/data/vk83/prerelease/apps/spack/0.22/logs/`
+The `spack-cc*.out` Spack debug build logs containing compiler flag overrides are available at `/g/data/vk83/prerelease/apps/spack/0.22/logs/`
 
 ### Spack develop
 > [!WARNING]
