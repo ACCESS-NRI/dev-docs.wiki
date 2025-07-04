@@ -42,6 +42,7 @@ This allows for team members and others to find all repositories with which a te
 `atmosphere-team`
 `land-team`
 `ocean-team`
+`ocean-rac-team`
 `ice-sheet-team`
 `med-team`
 `model-release-team`
@@ -65,6 +66,7 @@ Currently used topic tags:
 `coupler`
 `unified-model`
 `waves`
+`roms`
 
 #### Subject
 
@@ -83,6 +85,7 @@ Currently used topic tags:
 `conda`
 `grafana`
 `deprecated`
+`deployment`
 `infrastructure`
 `inputs`
 `library`
