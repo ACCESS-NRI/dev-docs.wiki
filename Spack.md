@@ -96,7 +96,7 @@ For example, in an environment, the `spack.yaml` can be modified to include a `f
         - 'fflags="-fp-model strict -check all -check noarg_temp_created -init=snan -init=array -init=huge"'
 ```
 
-If the source package uses a CMake or Autotools build system and the Spack Package Recipe explicitly sets `flag_handler` to `build_system_flags`, then the compiler flag overrides should appear in the package's Spack build logs. Otherwise, you will need to look in the Spack debug build logs.
+If the source package uses a CMake or Autotools build system and the Spack Package Recipe (SPR) explicitly sets `flag_handler` to `build_system_flags`, then the compiler flag overrides should appear in the package's Spack build logs (i.e. What the source package's build system sees). When an SPR uses the default flag handler, `inject_flags`, the compiler flags injected via `spack.yaml` are *not* seen by the build system. They are only seen by Spack's compiler wrapper and recorded in the Spack debug build logs.
 
 Some SPRs may contain a variant named `direct_ldflags` because using the `ldflags` variant does not achieve the desired outcome. Verify the existence of the variant by running `spack info <package-name>`. The `direct_ldflags` variant can take an arbitrary string as an argument. e.g. `cice4@git.access-esm1.6-2025.04.000=access-esm1.5 fflags="-flto" direct_ldflags="-fuse-ld=lld -flto"`.
 
