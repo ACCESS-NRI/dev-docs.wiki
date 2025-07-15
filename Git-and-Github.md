@@ -223,18 +223,20 @@ _Git_ by itself does not track and validate user action on commits. This means y
 You are set! You should now see a _Verified_ green tag next to your commit messages on GitHub.<br>
 <img src="https://www.git-tower.com/blog/media/pages/posts/setting-up-ssh-for-commit-signing/7d9f4c5fde-1715780496/github-verified.png" alt="verified-tag" width="500px">
 
-### Solve openssh version error on _Gadi_
+### Sign commits on _Gadi_
 
 On _Gadi_, depending on which `ssh-keygen` distribution you are using, when trying to issue a signed commit you might get an error similar to the following:
 
 > error: ssh-keygen -Y sign is needed for ssh signing (available in openssh version 8.2p1+)
 
 To solve this issue, the recommended option is to set the [`gpg.ssh.program`](https://git-scm.com/docs/git-config#Documentation/git-config.txt-gpgltformatgtprogram) _Git_ configuration option to an `ssh-keygen` executable with version `>= 8.2p1`.<br> 
-An `ssh-keygen` executable with version `>= 8.2p1` is available, for example, in the `vk83` `payu` environment.<br>
-To set the `gpg.ssh.program` option to the `ssh-keygen` executable from the `vk83` `payu` environment, run:
+A suitable `ssh-keygen` executable is available in `vk83`. To set the `gpg.ssh.program` option to the `ssh-keygen` executable in `vk83`, run:
 ``` 
-git config --global gpg.ssh.program /g/data/vk83/apps/payu/1.1.5/bin/ssh-keygen
+git config --global gpg.ssh.program /g/data/vk83/apps/spack/0.22/release/linux-rocky8-x86_64_v4/gcc-14.1.0/openssh-9.8p1-srryuoi3qbdh2jo6kptsqodjz3fj7e64/bin/ssh-keygen
 ```
+> [!IMPORTANT]
+> To use the `ssh-keygen` executable in `vk83`, you need to be a member of the `vk83` project.<br>
+> For more information on joining specific NCI projects, refer to [How to connect to a project](https://opus.nci.org.au/display/Help/How+to+connect+to+a+project).
 
 ### Sign old commits
 After [enabling signed commits](#sign-your-commits-using-ssh), you can sign old commits by running:
