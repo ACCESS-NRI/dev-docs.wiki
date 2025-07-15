@@ -229,8 +229,8 @@ On _Gadi_, depending on which `ssh-keygen` distribution you are using, when tryi
 
 > error: ssh-keygen -Y sign is needed for ssh signing (available in openssh version 8.2p1+)
 
-To solve this issue, the recommended option is to set the [`gpg.ssh.program`](https://git-scm.com/docs/git-config#Documentation/git-config.txt-gpgltformatgtprogram) _Git_ configuration option to an `ssh-keygen` executable with version `>= 8.2p1`.<br> 
-A suitable `ssh-keygen` executable is available in `vk83`. To set the `gpg.ssh.program` option to the `ssh-keygen` executable in `vk83`, run:
+To solve this issue, the recommended option is to set the [`gpg.ssh.program`](https://git-scm.com/docs/git-config#Documentation/git-config.txt-gpgltformatgtprogram) _Git_ configuration option to an `ssh-keygen` executable with version `>= 8.2p1`. A suitable `ssh-keygen` executable is available in `vk83`.<br>
+To set the `gpg.ssh.program` option to the `ssh-keygen` executable in `vk83`, run:
 ``` 
 git config --global gpg.ssh.program /g/data/vk83/apps/spack/0.22/release/linux-rocky8-x86_64_v4/gcc-14.1.0/openssh-9.8p1-srryuoi3qbdh2jo6kptsqodjz3fj7e64/bin/ssh-keygen
 ```
