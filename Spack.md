@@ -164,6 +164,18 @@ The OpenMPI SPD contains the mapping of MPI standard to OpenMPI implementation:
     provides("mpi@:3.1", when="@2.0.0:")
 ```
 
+## Versioning Working Practice
+
+See [related design document](https://github.com/ACCESS-NRI/dev-docs/wiki/Decision-Documents#spack-versioning).
+
+### Guidelines
+
+1. Use only full commit hashes as `REF` when using `@git.REF` (**NOT** tags)
+2. Use only spack package `version()`s for released model deployments  (**NO** `@git.REF` versions)
+3. Use `git` tag names and commit hashes as the 2nd and 3rd argument in the `version()`call in spack package recipes
+4. Always have an [infinity version](https://spack.readthedocs.io/en/v0.23.1/packaging_guide.html#version-comparison) (`stable`) defined in our packages with a specific `branch` and `preferred=True`
+
+
 ## Packaging
 
 * Use https://spack.readthedocs.io/en/latest/packaging_guide.html#patch-functions to modify files in source package from the SPD. e.g.
