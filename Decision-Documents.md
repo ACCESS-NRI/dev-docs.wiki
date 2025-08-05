@@ -23,3 +23,46 @@ An example document is below:
 
 | Name | Date | Context | Decision | Alternatives Considered |
 |------|------|---------|----------|-------------------------|
+
+# Spack versioning
+
+See [related issue where these guidelines were discussed](https://github.com/ACCESS-NRI/spack-packages/issues/285) for more background.
+
+### Design choices
+
+- If the version defined in the spack package recipe is the same as the tag used in the `git` repository it makes it obvious they are the pointing to the same code commit, and we can add CI checks to enforce this, and detect any change in commit hash.
+- Avoiding `git` tag `REF`s in `@git.REF` avoids confusion and formulations like `@git.8.7.0=8.6.0` when tags and versions look almost the same.
+- Default infinity version makes it not *necessary* to specify a RHS version. It will always default to `stable`, the most recent version of the package for the specified `spack-packages` version.
+- There are six possible infinity versions: 
+	 - `develop > main > master > head > trunk > stable`. 
+  `develop`, `main`, `master` and `head` already have `git` connotations, and `trunk` has meaning in `svn`-land, so `stable` is the choice for non-numeric infinity version .
+- Using full git commit hashes ensures there are never collision hashes. Full hashes are the [only trusted `git` method recommended by spack](https://spack.readthedocs.io/en/latest/packaging_guide_creation.html#git). For consistency and to avoid confusion full hashes should be used in all contexts: spack package recipes and MDR manifest files.
+
+### Implementation
+
+Insisting on using spack versions in release deployments places a burden on developers, who must do the following when moving from a develop (draft) workflow to a release workflow:
+
+1. Tag all source code versions and create releases (usually automatically by GitHub)
+2. Create PRs to add new versions to spack packages
+3. Review/merge cycle for PRs
+4. Tag `ACCESS-NRI/spack-packages` repository
+5. Update deployment `spack.yaml` and `versions.json`
+
+### CI/CD checks
+
+We can use CI to help developers with the compliance headache, and to ensure consistency.
+
+`ACCESS-NRI/spack-packages`:
+
+- PR: check for new tags in packages (only since most recent version tag to not pull in spurious history). Suggest edit in comment. Option: could pattern match tags or use release tags and create direct commit.
+- PR: Insist spack package recipe `version()` contains valid tags and commits
+- PR: insist existing spack package recipe versions and associated `git` commit hash never change.
+- PR: Insist preferred `stable` infinity version exists with `branch` defined
+
+`ACCESS-NRI/build-cd`:
+
+- Draf PR: Insist `@git.REF` package versions use full 40 character commit hashes (**not** tags or short hashes).
+- Non-Draft PR: Insist package versions only use `spack versions`, **not**  `@git.REF`.
+- PR: Check spack-packages version (in `versions.json`). If not most recent tag: warn (draft) or  error (non-draft).
+
+Note that these checks may not be available for some time due to resourcing constraints.
