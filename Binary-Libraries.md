@@ -80,8 +80,8 @@ In C, the keyword `static` restricts a function visibility to that file. Further
 
 ### Commands
 
-* objdump --all-headers
 * readelf [-d,-s]
+* objdump --all-headers
 * nm -A
 * ldd
 * ldconfig (update cache containing system library metadata)
