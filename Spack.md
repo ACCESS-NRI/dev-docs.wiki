@@ -5,7 +5,7 @@ ACCESS-NRI maintains three Spack-related repositories:
 * https://github.com/ACCESS-NRI/spack-config -- Spack configuration files required by the Spack instances
 * https://github.com/ACCESS-NRI/spack-packages -- packages maintained by ACCESS-NRI that are not available by default in Spack
 
-## Create and activate Spack `v0.22` instance
+## Create and activate Spack `v0.22` instance on Gadi
 
 Follow the [Set up Spack for building ACCESS models](https://access-hive.org.au/getting_started/spack/) instructions.
 
@@ -37,6 +37,15 @@ If you want to be able to use multiple versions of Spack, then create a separate
 0.22/spack/
 0.22/spack-config/
 0.22/spack-packages/
+```
+
+# Create Spack v1.0 instance on Gadi (19/08/2025)
+These instructions are based on development branches of our repositories for the purposes of testing:
+```
+$ git clone -c feature.manyFiles=true https://github.com/ACCESS-NRI/spack.git --branch releases/v1.0
+git clone https://github.com/ACCESS-NRI/spack-packages.git --branch api-v2
+git clone https://github.com/ACCESS-NRI/spack-config.git --branch development
+ln -s -r -v spack-config/v1.0/gadi/* spack/etc/spack/
 ```
 
 ## Build software using Spack
