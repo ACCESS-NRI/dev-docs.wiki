@@ -39,7 +39,7 @@ If you want to be able to use multiple versions of Spack, then create a separate
 0.22/spack-packages/
 ```
 
-# Create Spack v1.0 instance on Gadi (19/08/2025)
+### Create Spack v1.0 instance on Gadi (19/08/2025)
 These instructions are based on development branches of our repositories for the purposes of testing:
 ```
 $ git clone -c feature.manyFiles=true https://github.com/ACCESS-NRI/spack.git --branch releases/v1.0
