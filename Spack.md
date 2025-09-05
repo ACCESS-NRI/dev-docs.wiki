@@ -48,6 +48,7 @@ git clone https://github.com/ACCESS-NRI/spack-packages.git --branch api-v2
 git clone https://github.com/ACCESS-NRI/spack-config.git --branch main
 ln -s -r -v spack-config/v1.0/gadi/* spack/etc/spack/
 ```
+## Spack v1.0 Caveats
 
 The way to specify a compiler has changed in Spack v1. Now a specific compiler can be specified for different programming languages.
 ### Spack v0.22
