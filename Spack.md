@@ -49,6 +49,26 @@ git clone https://github.com/ACCESS-NRI/spack-config.git --branch main
 ln -s -r -v spack-config/v1.0/gadi/* spack/etc/spack/
 ```
 
+The way to specify a compiler has changed in Spack v1. Now a specific compiler can be specified for different programming languages.
+### Spack v0.22
+```
+     all:
+       require:
+         - '%intel@2021.10.0'
+         - 'target=x86_64'
+```
+### Spack v1
+```
+    fortran:
+      require:
+        - 'intel-oneapi-compilers-classic@2021.10.0'
+```
+```
+    fortran:
+      require:
+        - 'intel-oneapi-compilers@2025.2.0'
+```
+
 ## Build software using Spack
 
 After enabling the Spack instance, find the available compilers:
