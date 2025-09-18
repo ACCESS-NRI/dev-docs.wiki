@@ -52,13 +52,22 @@ ln -s -r -v spack-config/v1.0/gadi/* spack/etc/spack/
 
 The way to specify a compiler has changed in Spack v1. Now a specific compiler can be specified for different programming languages.
 ### Spack v0.22
+#### 2021.10.0
 ```
     all:
       require:
         - '%intel@2021.10.0'
         - 'target=x86_64'
 ```
+#### 2025.2.0
+```
+    all:
+      require:
+        - '%oneapi@2025.2.0'
+        - 'target=x86_64'
+```
 ### Spack v1
+#### 2021.10.0
 ```
     fortran:
       require:
@@ -67,6 +76,7 @@ The way to specify a compiler has changed in Spack v1. Now a specific compiler c
       require:
         - 'target=x86_64'
 ```
+#### 2025.2.0
 ```
     fortran:
       require:
