@@ -316,6 +316,8 @@ This can be simplified to the step level, if you don't want to make it it's own 
 **Example usage**: https://github.com/ACCESS-NRI/intake-dataframe-catalog/blob/main/.github/workflows/ci.yml#53
 
 ### Publishing a Python package to PyPI
+>[!TIP]
+> For a pure python package, consider using the new [publish-python-package workflow](https://github.com/ACCESS-NRI/actions/blob/main/.github/workflows/README.md)
 
 **Action**: [pypa/gh-action-pypi-publish](https://github.com/pypa/gh-action-pypi-publish)
 
@@ -324,6 +326,8 @@ This can be simplified to the step level, if you don't want to make it it's own 
 **Note**: The example above uses PyPI "Trusted Publishing". See [here](https://docs.pypi.org/trusted-publishers/) for documentation on how to add a trusted publisher to a PyPI project.
 
 ### Publishing a Python package to conda
+>[!TIP]
+> For a pure python package, consider using the new [publish-python-package workflow](https://github.com/ACCESS-NRI/actions/blob/main/.github/workflows/README.md)
 
 **Action**: [```ACCESS_NRI/action-build-and-upload-conda-packages```](https://github.com/ACCESS-NRI/action-build-and-upload-conda-packages)
 
