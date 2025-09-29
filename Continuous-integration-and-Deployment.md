@@ -317,7 +317,7 @@ This can be simplified to the step level, if you don't want to make it it's own 
 
 ### Publishing a Python package to PyPI
 >[!TIP]
-> For a pure python package, consider using the new [publish-python-package workflow](https://github.com/ACCESS-NRI/actions/blob/main/.github/workflows/README.md)
+> For a pure python package, consider using the new [publish-python-package workflow](https://github.com/ACCESS-NRI/actions/blob/main/.github/workflows/README.md#publish-python-package-workflow) instead.
 
 **Action**: [pypa/gh-action-pypi-publish](https://github.com/pypa/gh-action-pypi-publish)
 
@@ -327,7 +327,7 @@ This can be simplified to the step level, if you don't want to make it it's own 
 
 ### Publishing a Python package to conda
 >[!TIP]
-> For a pure python package, consider using the new [publish-python-package workflow](https://github.com/ACCESS-NRI/actions/blob/main/.github/workflows/README.md)
+> For a pure python package, consider using the new [publish-python-package workflow](https://github.com/ACCESS-NRI/actions/blob/main/.github/workflows/README.md#publish-python-package-workflow) instead.
 
 **Action**: [```ACCESS_NRI/action-build-and-upload-conda-packages```](https://github.com/ACCESS-NRI/action-build-and-upload-conda-packages)
 
