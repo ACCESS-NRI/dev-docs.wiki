@@ -203,7 +203,7 @@ spack mirror add local_filesystem file://FULLPATH_TO_MIRROR_DIRECTORY
 ```
 
 ## OpenMPI
-The OpenMPI SPD contains the mapping of MPI standard to OpenMPI implementation:
+The OpenMPI SPR contains the mapping of MPI standard to OpenMPI implementation:
 ```
     provides("mpi")
     provides("mpi@:2.2", when="@1.6.5")
@@ -225,7 +225,7 @@ See [related design document](https://github.com/ACCESS-NRI/dev-docs/wiki/Decisi
 
 ## Packaging
 
-* Use https://spack.readthedocs.io/en/latest/packaging_guide.html#patch-functions to modify files in source package from the SPD. e.g.
+* Use https://spack.readthedocs.io/en/latest/packaging_guide.html#patch-functions to modify files in source package from the SPR. e.g.
 ```
     def patch(self):
         if "+deterministic" in self.spec:
@@ -295,7 +295,7 @@ As a note on versions (the bit after the `@`), they can be versions specified in
 More information on `git` version specifiers can be [found in general here](https://spack.readthedocs.io/en/latest/basic_usage.html#git-versions), or for a more in-depth look, [here in the API reference](https://spack.readthedocs.io/en/latest/spack.version.html#spack.version.GitVersion).
 
 > [!WARNING]
-> When a `git commit`-ish object is used to specify the version, the spack version to use with the `SPD` should also be explicitly provided as `@git.GIT_REF=SPACK_VERSION` - for example `mom5@git.2023.11.01=access-om2`. Spack will use the latter for version comparisons.
+> When a `git commit`-ish object is used to specify the version, the spack version to use with the `SPR` should also be explicitly provided as `@git.GIT_REF=SPACK_VERSION` - for example `mom5@git.2023.11.01=access-om2`. Spack will use the latter for version comparisons.
 
 Regarding the `spack.yaml` file, it might look familiar if you've seen or edited files in the `ACCESS-NRI/spack-config` repository - it is the same, in fact, but is not tied to the global environment, but it's own isolated one. 
 
