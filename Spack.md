@@ -100,12 +100,12 @@ spack install mom5@access-esm1.6 type=ACCESS-ESM %intel@2021.2.0 target=x86_64
 
 It is possible to do a reverse lookup of how an existing package was built. e.g.
 ```
-spack find --json mom5@git.2025.03.001=accesintel@19.0.5.281 target=x86_64
+spack find --json mom5@git.2025.03.001=access-om2 %intel@19.0.5.281 target=x86_64
 ```
 
 Human readable format:
 ```
-spack find --json mom5@git.2025.03.001=accesintel@19.0.5.281 target=x86_64 | python3 -m json.tool
+spack find --json mom5@git.2025.03.001=access-om2 %intel@19.0.5.281 target=x86_64 | python3 -m json.tool
 ```
 
 Some useful switches:
