@@ -1,3 +1,8 @@
+# POSIX compliance
+
+* Line: "A sequence of zero or more non- <newline> characters plus a terminating <newline> character." (https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap03.html#tag_03_206)
+* [How can I make all line endings (EOLs) in all files in Visual Studio Code, Unix-like?](https://stackoverflow.com/questions/48692741/how-can-i-make-all-line-endings-eols-in-all-files-in-visual-studio-code-unix)
+
 # Python
 All Python code should <i>where possible</i> follow the [PEP 8 - Style Guide for Python Code](https://peps.python.org/pep-0008/).
 
