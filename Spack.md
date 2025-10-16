@@ -232,6 +232,7 @@ See [related design document](https://github.com/ACCESS-NRI/dev-docs/wiki/Decisi
             filter_file(r"-traceback", "", "CMakeLists.txt")
             filter_file(r"-g3 -O2", "-g0 -O0", "CMakeLists.txt")
 ```
+* Spack Package Recipe API: https://spack.readthedocs.io/en/latest/package_api.html
 
 ## Reverse Dependencies
 ```
