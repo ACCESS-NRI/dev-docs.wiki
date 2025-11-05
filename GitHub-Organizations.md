@@ -1,6 +1,10 @@
-# ACCESS-NRI GitHub Organization Policies
+ACCESS-NRI manages two GitHub organisation: 
+ - [ACCESS-NRI](https://github.com/ACCESS-NRI)
+ - [ACCESS Community Hub](https://github.com/ACCESS-Community-Hub/)
 
-## Repository Management
+# ACCESS-NRI GitHub Organization
+
+## Repository Management Policies
 
 ### Overview
 
