@@ -388,3 +388,12 @@ The spack-config repository contains ACCESS-NRI's preferred Spack configuration.
           prepend_path:
             CMAKE_PREFIX_PATH: /apps/openmpi/4.1.5/include/Intel
 ```
+
+## Troubleshooting
+
+1. Need information from your Spack instance. Provide the output of these commands:
+```
+git -C spack log -1
+git -C spack-config log -1
+git -C spack-packages log -1
+```
