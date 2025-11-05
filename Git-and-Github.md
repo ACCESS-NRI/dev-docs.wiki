@@ -9,95 +9,10 @@ Examples:
 * `repo`
 * `my-repo`
 * `my-more-complex-repo`
+
 ## Topic tags
 
-### Introduction
-
-Our GitHub organisation has well over 100 repositories. It is difficult to browse or find repositories, and to identify which is the responsible team:
-
-https://github.com/orgs/ACCESS-NRI/repositories?type=all
-
-As an organisation we are using topic tags on repositories. These are broadly in 3 main categories: subject, purpose and responsible teams.
-
-For examples, all repositories that the [Model Release Team](https://github.com/orgs/ACCESS-NRI/teams/model-release) are involved with:
-
-https://github.com/search?q=topic%3Amodel-release-team+org%3AACCESS-NRI&type=Repositories
-
-All repos related to ocean models
-
-https://github.com/search?q=topic%3Aocean+org%3AACCESS-NRI&type=Repositories
-
-or sea-ice
-
-https://github.com/search?q=topic%3Asea-ice+org%3AACCESS-NRI&type=Repositories
-
-### Ownership
-
-Use `-team` topic tags to indicate which teams are responsible for repositories. There is not a limit to the number of teams tagged.
-
-This allows for team members and others to find all repositories with which a team is involved. This can help to find repositories and acquaint new team members with the scope of a team's responsibilities.
-
-#### Team tags
-
-`atmosphere-team`
-`land-team`
-`ocean-team`
-`ocean-rac-team`
-`ice-sheet-team`
-`med-team`
-`model-release-team`
-`software-transformation-team`
-`training-team`
-`hive-docs-team`
-`webops-team`
-
-### Discovery
-
-Topic tags help with discovery. Use an existing tag where possible. If appropriate tag is not available create a new one and add to the list below.
-
-Currently used topic tags:
-
-#### Model
-
-`access-esm1p5`
-`access-esm1p6`
-`access-ram3`
-`cable`
-`coupler`
-`unified-model`
-`waves`
-`roms`
-
-#### Subject
-
-`atmosphere`
-`ocean`
-`biogeochemistry`
-`carbon-cycle`
-`land`
-`sea-ice`
-`working-group`
-
-#### Purpose
-
-`actions`
-`apache2`
-`conda`
-`grafana`
-`deprecated`
-`deployment`
-`infrastructure`
-`inputs`
-`library`
-`model`
-`model-configuration`
-`payu`
-`reporting`
-`reproducibility`
-`spack`
-`template`
-`testing`
-`tool`
+To help with discoverability, all the repositories in the ACCESS-NRI GitHub organisation must use appropriate topic tags. For a list of all topics tags and a detailed explanation on how to use them, see the corresponding [section](https://github.com/ACCESS-NRI/dev-docs/wiki/GitHub-Organizations#topic-tags).
 
 ## Branches
 ### Permanent branches
