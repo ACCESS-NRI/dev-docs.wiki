@@ -100,6 +100,10 @@ Topics in this category currently in use are:
 - `tool`: software tools
 - `visualisation`: scripts or code used for data visualisation
 
+*Note:* the preference is to have only one type topic per repository. However, we know there are some special cases that require several types (e.g. configuration repositories with documentation will have `configuration`, `documentation`).
+
+For documentation repositories, please add the `documentation` topic but not the `deployment` topic. Then add a deployment method topic (see below).
+
 #### Deployment method
 
 For repositories that have the `deployment` or `documentation` topics, through what means are they deployed. Current options are:
