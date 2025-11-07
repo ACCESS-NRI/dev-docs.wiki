@@ -69,6 +69,8 @@ These topics note that a given repository is associated with a climate model, ei
 
 Topics in this category currently in use are:
 - `access-am3`
+- `access-cm2`
+- `access-cm3`
 - `access-esm1p5`
 - `access-esm1p6`
 - `access-esm3`
