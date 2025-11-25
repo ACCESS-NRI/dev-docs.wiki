@@ -122,7 +122,7 @@ Topics in this category currently in use are:
 - `atmosphere`
 - `biogeochemistry`
 - `coupler`
-- `ice-sheet`
+- `cryosphere`
 - `land`
 - `ocean`
 - `sea-ice`
