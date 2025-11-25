@@ -39,7 +39,7 @@ If you want to be able to use multiple versions of Spack, then create a separate
 0.22/spack-packages/
 ```
 
-## Create Spack v1.0 instance on Gadi (02/09/2025)
+## Create Spack v1.0 instance on Gadi (25/11/2025)
 
 These instructions are based on development branches of our repositories for the purposes of testing:
 ```
