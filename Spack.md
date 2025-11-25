@@ -44,7 +44,6 @@ If you want to be able to use multiple versions of Spack, then create a separate
 These instructions are based on development branches of our repositories for the purposes of testing:
 ```
 git clone https://github.com/ACCESS-NRI/spack.git --branch releases/v1.0
-git clone https://github.com/ACCESS-NRI/spack-packages.git --branch api-v2
 git clone https://github.com/ACCESS-NRI/spack-config.git --branch main
 ln -s -r -v spack-config/v1.0/gadi/* spack/etc/spack/
 ```
