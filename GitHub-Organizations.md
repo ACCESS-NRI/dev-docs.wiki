@@ -190,6 +190,7 @@ The following topics where used in the past, but should not be used anymore:
 - `coupling`: merged with coupler.
 - `deprecated`: deleted, as repositories should be archived instead.
 - `grafana`: deleted.
+- `ice-sheet`: deleted, use `cryosphere` instead.
 - `infrastructure`: deleted, instead use `release-infrastructure` where appropriate.
 - `jules`: deleted, as we don't support it stand-alone and is therefore not an ACCESS model.
 - `library`: deleted, as unlikely someone would use it to search for something. Also, several packages can be build as libraries or as stand-alone executables (e.g.: MOM6), so could be misleading.
