@@ -358,3 +358,25 @@ To use the action above, you need to:
 >   - Kelsey Druken
 >   - Martin Dix
 >   - Romain Beucher
+
+# Build-CI/Build-CD
+
+## Defaults for Common Refs
+
+### Build-CI
+
+| Repository | Sourced From | Value |
+| ---------- | ------------ | ----- |
+| `access-nri/spack` | `build-ci`s [`ci.yml`](https://github.com/ACCESS-NRI/build-ci/blob/b9aa938a4cb15946d4c88b52fd39a184bbdf217b/.github/workflows/ci.yml#L66-L73) | `releases/v1.1` |
+| `spack/spack-packages` | `build-ci`s [`ci.yml`](https://github.com/ACCESS-NRI/build-ci/blob/b9aa938a4cb15946d4c88b52fd39a184bbdf217b/.github/workflows/ci.yml#L52-L58), which references `spack-config`s [`repos.yaml`](https://github.com/ACCESS-NRI/spack-config/blob/415c4308e07730e00f92dc3505f7a1bf2eafb0a9/common-api-v2/repos.yaml#L6-L9) | `39aeb9dbcc13b6a53e40c77b672c397e1f4c93ec` |
+| `access-nri/access-spack-packages` | `build-ci`s [`ci.yml`](https://github.com/ACCESS-NRI/build-ci/blob/b9aa938a4cb15946d4c88b52fd39a184bbdf217b/.github/workflows/ci.yml#L59-L65) | `api-v2` |
+| `access-nri/spack-config` | `build-ci`s [`ci.yml`](https://github.com/ACCESS-NRI/build-ci/blob/b9aa938a4cb15946d4c88b52fd39a184bbdf217b/.github/workflows/ci.yml#L45-L51) | `main` |
+
+### Build-CD
+
+| Repository | Sourced From | Value |
+| ---------- | ------------ | ----- |
+| `access-nri/spack` | Specific SHA:`build-cd`s [`config/settings.json`](https://github.com/ACCESS-NRI/build-cd/blob/384c5d6556cdcd0547f1aad50185be8b30b18eb4/config/settings.json). Major Version Branch: An MDRs [`config/versions.json`](https://github.com/ACCESS-NRI/model-deployment-template/blob/a4fc903c85a8967a7d8719d64aae3eca147f32c1/config/versions.json#L3) | Varies, example: `89b3f0baae13477ee5384cd30ebf512489a69890`, `1.1` |
+| `spack/spack-packages` | `build-cd`s [`config/settings.json`](https://github.com/ACCESS-NRI/build-cd/blob/384c5d6556cdcd0547f1aad50185be8b30b18eb4/config/settings.json) | `8ed34337e15d759890b68682d704aa55dd243537` |
+| `access-nri/access-spack-packages` | An MDRs [`config/versions.json`](https://github.com/ACCESS-NRI/model-deployment-template/blob/80272b51077ca8d298dfb3abe3c3d597a82578f0/config/versions.json#L4) | Varies, example: `api-v2` |
+| `access-nri/spack-config` | `build-cd`s [`config/settings.json`](https://github.com/ACCESS-NRI/build-cd/blob/384c5d6556cdcd0547f1aad50185be8b30b18eb4/config/settings.json) | `2025.11.003` |
