@@ -220,3 +220,54 @@ git config --global gpg.ssh.defaultKeyCommand "ssh-add -L"
 > ```
 > git config --global gpg.ssh.defaultKeyCommand "sh -c 'ssh-add -L | grep \"^ssh-rsa AAABCDEF\"'"
 > ``` 
+
+
+
+# Manage multiple git commit identities on the same machine
+If you use a single machine for multiple projects that require different Git commit identities (i.e., `user.name` and `user.email` values), you can configure Git to automatically select the correct author information based on the project's directory.
+
+This is particularly useful for separating, for example, work-related and personal projects.
+
+## Overview
+The core idea is to group projects that share the same Git identity under a common parent directory. Git can then apply a specific configuration automatically when working inside that directory.
+
+For example, in a work machine you could use the folder `/path/to/personal` to store all the personal Git repositories (while the work-related repositories might be spread across multiple folders).
+
+## Git configuration Setup
+This folder-based approach requires:
+- A _global_ Git configuration (`~/.gitconfig`)
+- One or more _project-specific_ Git configuration files
+
+### Project-specific Git Configuration
+Create a dedicated Git configuration file for each identity. This file should define the commit identity (and any other Git settings) specific to that group of projects.
+
+For example, you could create a personal configuration file at `~/.personal-gitconfig` with the following content:
+```
+[user]
+    name = <your-personal-git-name>
+    email = <your-personal-git-email>
+```
+
+### Global Git Configuration
+Your global Git configuration file (usually `~/.gitconfig`) should:
+- Define your default commit identity
+- Use `includeIf` to conditionally load the project-specific Git configuration when working inside a specific directory
+
+For example, for a default Git identity associated with your work, personal Git configuration located at `~/.personal-gitconfig` and all personal Git repositories stored at `/path/to/personal`, the global Git configuration could be:
+```
+[user]
+    name = <your-work-git-name>
+    email = <your-work-git-email>
+
+# Other custom global settings ...
+
+[includeIf "gitdir:/path/to/personal"]
+	path = ~/.personal-gitconfig
+```
+
+This setup ensures that commits are automatically associated with the correct author name and email based on the repository location.
+
+> [!TIP]
+> To add additional project-specific Git configurations, create a new configuration file for each identity and add a corresponding [includeIf ...] section to your global Git configuration with the appropriate settings.
+
+For more information, refer to [Git configuration documentation](https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration).
