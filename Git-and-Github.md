@@ -48,7 +48,7 @@ Examples:
 * `99-dev-preindustrial+concentrations`
 
 
-## Manage multiple git commit identities on the same machine
+## Manage multiple Git commit identities on the same machine
 If you use a single machine for multiple projects that require different Git commit identities (i.e., `user.name` and `user.email` values), you can configure Git to automatically select the correct author information based on the project's directory.
 
 This is particularly useful for separating, for example, work-related and personal projects.
