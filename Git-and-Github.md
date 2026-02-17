@@ -93,7 +93,7 @@ For example, for a default Git identity associated with your work, personal Git 
 This setup ensures that commits are automatically associated with the correct author name and email based on the repository location.
 
 > [!TIP]
-> To add additional project-specific Git configurations, create a new configuration file for each identity and add a corresponding [includeIf ...] section to your global Git configuration with the appropriate settings.
+> To add additional project-specific Git configurations, create a new configuration file for each identity and add a corresponding `[includeIf ...]` section to your global Git configuration with the appropriate settings.
 
 For more information, refer to [Git configuration documentation](https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration).
 
