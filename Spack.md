@@ -41,6 +41,12 @@ The way to specify a compiler has changed in Spack v1. Now a specific compiler c
 ### Spack v1
 #### 2021.10.0
 ```
+    c:
+      require:
+        - 'intel-oneapi-compilers-classic@2021.10.0'
+    cxx:
+      require:
+        - 'intel-oneapi-compilers-classic@2021.10.0'
     fortran:
       require:
         - 'intel-oneapi-compilers-classic@2021.10.0'
@@ -50,6 +56,12 @@ The way to specify a compiler has changed in Spack v1. Now a specific compiler c
 ```
 #### 2025.2.0
 ```
+    c:
+      require:
+        - 'intel-oneapi-compilers@2025.2.0'
+    cxx:
+      require:
+        - 'intel-oneapi-compilers@2025.2.0'
     fortran:
       require:
         - 'intel-oneapi-compilers@2025.2.0'
