@@ -9,44 +9,17 @@ ACCESS-NRI maintains three Spack-related repositories:
 
 Follow the [Set up Spack for building ACCESS models](https://access-hive.org.au/getting_started/spack/) instructions.
 
-### Copy of instructions on Hive-Docs
-
-Clone the relevant git repositories (read-only):
-```
-git clone -c feature.manyFiles=true https://github.com/ACCESS-NRI/spack.git --branch releases/v0.22
-git clone https://github.com/ACCESS-NRI/spack-packages.git --branch main
-git clone https://github.com/ACCESS-NRI/spack-config.git --branch main
-```
-
-Link spack-config configurations files to the Spack instance:
-```
-ln -s -r -v spack-config/v0.22/gadi/* spack/etc/spack/
-```
-
-Enable the Spack instance (required after each login):
-```
-. spack-config/spack-enable.bash
-```
-
 If you want to be able to use multiple versions of Spack, then create a separate directory for each Spack instance. e.g.
 ```
-0.20/spack/
-0.20/spack-config/
-0.20/spack-packages/
-
 0.22/spack/
 0.22/spack-config/
 0.22/spack-packages/
+
+1.1/spack/
+1.1/spack-config/
+1.1/spack-packages/
 ```
 
-## Create Spack v1.1 instance on Gadi (08/12/2025)
-
-These instructions are based on development branches of our repositories for the purposes of testing:
-```
-git clone https://github.com/ACCESS-NRI/spack.git --branch releases/v1.1
-git clone https://github.com/ACCESS-NRI/spack-config.git --branch main
-ln -s -r -v spack-config/v1.1/gadi/* spack/etc/spack/
-```
 ## Spack v1 Caveats
 
 The way to specify a compiler has changed in Spack v1. Now a specific compiler can be specified for different programming languages.
