@@ -17,7 +17,6 @@ If you want to be able to use multiple versions of Spack, then create a separate
 
 1.1/spack/
 1.1/spack-config/
-1.1/spack-packages/
 ```
 
 ## Spack v1 Caveats
@@ -334,7 +333,7 @@ Start by familiarising yourself with the section headings in the  [Spack Packagi
 
 There are thousands of builtin Spack Package Recipes in the Spack Git repository in the directory `var/spack/repos/builtin/packages/`. Refer to them for clarity.
 
-We have many SPRs and SBRs in https://github.com/ACCESS-NRI/spack-packages/tree/main/packages . Refer to them for style and design recommendations.
+We have many SPRs and SBRs in https://github.com/ACCESS-NRI/access-spack-packages/tree/main/packages . Refer to them for style and design recommendations.
 
 ### Procedures
 
@@ -379,5 +378,5 @@ The spack-config repository contains ACCESS-NRI's preferred Spack configuration.
 ```
 git -C spack log -1
 git -C spack-config log -1
-git -C spack-packages log -1
+spack repo list
 ```
