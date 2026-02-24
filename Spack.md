@@ -14,7 +14,6 @@ Follow the [Set up Spack for building ACCESS models](https://access-hive.org.au/
 * https://forum.access-hive.org.au/t/spack-v1-cheat-sheet/5942
 * https://forum.access-hive.org.au/t/debug-spack-error-failed-to-concretize/5878
 
-https://forum.access-hive.org.au/t/spack-v1-cheat-sheet/5942
 ## Spack v1 Caveats
 
 The way to specify a compiler has changed in Spack v1. Now a specific compiler can be specified for different programming languages.
