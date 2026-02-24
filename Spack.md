@@ -1,24 +1,20 @@
 ## Spack-related Repositories
 
 ACCESS-NRI maintains three Spack-related repositories:
-* https://github.com/ACCESS-NRI/spack -- a fork of https://github.com/spack/spack containing Spack instances
-* https://github.com/ACCESS-NRI/spack-config -- Spack configuration files required by the Spack instances
-* https://github.com/ACCESS-NRI/access-spack-packages -- packages maintained by ACCESS-NRI that are not available by default in Spack
+* https://github.com/ACCESS-NRI/spack - a fork of https://github.com/spack/spack containing the Spack core
+* https://github.com/ACCESS-NRI/spack-config - ACCESS-NRI Spack configuration files
+* https://github.com/ACCESS-NRI/access-spack-packages - Spack Package Receipes (SPRs) maintained by ACCESS-NRI that are not available by default in Spack
 
 ## Create and activate Spack instance on Gadi
 
 Follow the [Set up Spack for building ACCESS models](https://access-hive.org.au/getting_started/spack/) instructions.
 
-If you want to be able to use multiple versions of Spack, then create a separate directory for each Spack instance. e.g.
-```
-0.22/spack/
-0.22/spack-config/
-0.22/spack-packages/
+## Documentation
 
-1.1/spack/
-1.1/spack-config/
-```
+* https://forum.access-hive.org.au/t/spack-v1-cheat-sheet/5942
+* https://forum.access-hive.org.au/t/debug-spack-error-failed-to-concretize/5878
 
+https://forum.access-hive.org.au/t/spack-v1-cheat-sheet/5942
 ## Spack v1 Caveats
 
 The way to specify a compiler has changed in Spack v1. Now a specific compiler can be specified for different programming languages.
