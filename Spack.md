@@ -3,7 +3,7 @@
 ACCESS-NRI maintains three Spack-related repositories:
 * https://github.com/ACCESS-NRI/spack -- a fork of https://github.com/spack/spack containing Spack instances
 * https://github.com/ACCESS-NRI/spack-config -- Spack configuration files required by the Spack instances
-* https://github.com/ACCESS-NRI/spack-packages -- packages maintained by ACCESS-NRI that are not available by default in Spack
+* https://github.com/ACCESS-NRI/access-spack-packages -- packages maintained by ACCESS-NRI that are not available by default in Spack
 
 ## Create and activate Spack instance on Gadi
 
