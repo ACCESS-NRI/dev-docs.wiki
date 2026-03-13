@@ -6,7 +6,7 @@ This guide provides specific instructions for developers of the `access-spack-pa
 Unlike the general `build-ci` workflows, the CI in `access-spack-packages` keeps `tmate` disabled by default for efficiency. To enable it for a specific PR or test run, you must temporarily modify the repository's configuration.
 
 ### Procedure:
-1.  Open the file: [.github/workflows/ci.yml](file:///home/leopardi/sync/src/ACCESS-NRI/access-spack-packages/.github/workflows/ci.yml)
+1.  Open the file: [.github/workflows/ci.yml](https://github.com/ACCESS-NRI/access-spack-packages/blob/main/.github/workflows/ci.yml)
 2.  Locate the `ci` job at the bottom of the file (around line 179).
 3.  Change `allow-ssh-into-spack-install: false` to `true`.
 
@@ -26,6 +26,7 @@ Unlike the general `build-ci` workflows, the CI in `access-spack-packages` keeps
 2.  It will process the `setup-ci` job to identify your changed packages.
 3.  In the `ci` job, after the Spack installation attempt finishes, it will create a `tmate` session.
 4.  Open the GitHub Actions log for the specific package build and find the **"Tmate - Create session"** step to get your SSH command.
+5.  After connecting, **press `q`** to dismiss the `tmate` splash screen and reach the interactive shell.
 
 ---
 
@@ -38,6 +39,14 @@ Inside the session, check which manifest and package were selected:
 cat /tmp/artifact-output/job_outputs.json | jq .template_value
 ```
 
+### Important Locations in `/tmp`:
+- **`/tmp/artifact-output/`**: This is where the CI consolidates all metadata before uploading. You can find:
+  - `job_outputs.json`: Contains all inputs/outputs for the current matrix job.
+  - `spec_install_log_*.log`: The full Spack installation logs.
+  - `spack.yaml` / `spack.lock`: The finalized manifest files.
+- **`/tmp/root/spack-stage/`**: This is where Spack actually builds the packages.
+  - If a build fails, you can `cd` into the relevant subfolder here to see the patched source code and build logs.
+
 ### Essential Commands:
 - **Activate Spack**:
   ```bash
@@ -49,43 +58,44 @@ cat /tmp/artifact-output/job_outputs.json | jq .template_value
   spack location -s <your-package-name>
   ```
 - **Check the Spack recipe being tested**:
-  The recipes being tested are located in `/home/runner/work/access-spack-packages/access-spack-packages/spack_repo/access/nri/packages/`.
+  For `access-spack-packages`, the recipes being tested are in the root of the workspace:
+  `/__w/access-spack-packages/access-spack-packages/spack_repo/access/nri/packages/`
 
 ---
 
 ## 4. Troubleshooting Checklist
 - [ ] **Concretization error?** Run `spack spec` to see why dependencies aren't resolving.
 - [ ] **Compilation error?** Check the log in the stage directory using `cat $(spack location -s <pkg>)/.spack-build-out.txt`.
-- [ ] **Checksum error?** Verify the URL and SHA in your [package.py](file:///home/leopardi/sync/src/ACCESS-NRI/access-spack-packages/spack_repo/access/nri/packages/um_createbc/package.py).
+- [ ] **Checksum error?** Verify the URL and SHA in your `package.py`.
 - [ ] **Patch error?** Check if your patches apply cleanly to the source in the stage directory.
 
 ---
 
-## 6. Specifics for [um](file:///home/leopardi/sync/src/ACCESS-NRI/access-spack-packages/spack_repo/access/nri/build_systems/um_base.py#387-423) and `um-createbc`
+## 6. Specifics for `um` and `um-createbc`
 
-The UM models are more complex due to their use of the **[UmBasePackage](file:///home/leopardi/sync/src/ACCESS-NRI/access-spack-packages/spack_repo/access/nri/build_systems/um_base.py#16-616)** and the **FCM** build system.
+The UM models are more complex due to their use of the **`UmBasePackage`** and the **FCM** build system.
 
 ### A. Resource Fetching (The Patch Phase)
-These models dynamically clone multiple repositories (UM, JULES, CASIM, etc.) during the Spack [patch](file:///home/leopardi/sync/src/ACCESS-NRI/access-spack-packages/spack_repo/access/nri/build_systems/um_base.py#556-568) phase into the staging directory.
-- **Where to look**: `/tmp/spack-stage/spack-stage-um-*/src/resources/`
-- **Common Issue**: If a [ref](file:///home/leopardi/sync/src/ACCESS-NRI/access-spack-packages/spack_repo/access/nri/build_systems/um_base.py#261-276) (like [um_ref](file:///home/leopardi/sync/src/ACCESS-NRI/access-spack-packages/spack_repo/access/nri/build_systems/um_base.py#387-423) or `shumlib_ref`) is invalid or inaccessible, the [patch](file:///home/leopardi/sync/src/ACCESS-NRI/access-spack-packages/spack_repo/access/nri/build_systems/um_base.py#556-568) phase will fail. Use `tmate` to manually test `git clone` with the credentials provided.
+These models dynamically clone multiple repositories (UM, JULES, CASIM, etc.) during the Spack `patch` phase into the staging directory.
+- **Where to look**: `/tmp/root/spack-stage/spack-stage-um-*/src/resources/`
+- **Common Issue**: If a `ref` (like `um_ref` or `shumlib_ref`) is invalid or inaccessible, the `patch` phase will fail. Use `tmate` to manually test `git clone` with the credentials provided.
 
 ### B. Environment Variables & Rose Config
 The build logic is heavily driven by environment variables mapped from the model's `rose-app.conf`.
-- **Check the logs**: The Spack install log will contain `tty.info` messages printing every environment variable set by [UmBasePackage](file:///home/leopardi/sync/src/ACCESS-NRI/access-spack-packages/spack_repo/access/nri/build_systems/um_base.py#16-616).
+- **Check the logs**: The Spack install log will contain `tty.info` messages printing every environment variable set by `UmBasePackage`.
 - **Verification**: If you suspect a variable is wrong (e.g., `CPATH` or `fcm_sys_flags`), check these logs first.
 
 ### C. Verbose FCM Builds
-Temporarily, for debugging only, the build phase runs `fcm make -vv`. 
+For debugging only, the build phase runs `fcm make -vv`.
 - **Internal Logs**: Detailed build logs are generated by FCM inside the build directory.
-- **Path**: `/tmp/spack-stage/spack-stage-*/spack-build/build-*/log/`
+- **Path**: `/tmp/root/spack-stage/spack-stage-*/spack-build/build-*/log/`
 - **Debugging**: You can manually rerun the build with more/different flags by entering the build directory and running `fcm make`.
 
 ### D. Manual Test Trigger
-Since [um](file:///home/leopardi/sync/src/ACCESS-NRI/access-spack-packages/spack_repo/access/nri/build_systems/um_base.py#387-423) is often excluded from automatic PR tests, you may need to trigger it via **Workflow Dispatch**:
+Since `um` is often excluded from automatic PR tests, you may need to trigger it via **Workflow Dispatch**:
 1. Go to **Actions** -> **CI** -> **Run workflow**.
 2. Select your branch.
-3. In `Packages to test`, enter [um](file:///home/leopardi/sync/src/ACCESS-NRI/access-spack-packages/spack_repo/access/nri/build_systems/um_base.py#387-423) or `um_createbc`.
+3. In `Packages to test`, enter `um` or `um_createbc`.
 4. Ensure `allow-ssh-into-spack-install` is set to `true` if you need to debug interactively.
 
 ---
@@ -93,4 +103,4 @@ Since [um](file:///home/leopardi/sync/src/ACCESS-NRI/access-spack-packages/spack
 ## 7. Cleaning Up
 Once you have identified the issue:
 1.  **Exit the session**: Type `exit`.
-2.  **Revert the change**: Don't forget to change `allow-ssh-into-spack-install` back to `false` in your [ci.yml](file:///home/leopardi/sync/src/ACCESS-NRI/build-ci/.github/workflows/ci.yml) before merging your PR.
+2.  **Revert the change**: Don't forget to change `allow-ssh-into-spack-install` back to `false` in your `ci.yml` before merging your PR.
