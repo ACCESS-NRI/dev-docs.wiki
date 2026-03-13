@@ -77,7 +77,7 @@ The UM models are more complex due to their use of the **`UmBasePackage`** and t
 
 ### A. Resource Fetching (The Patch Phase)
 These models dynamically clone multiple repositories (UM, JULES, CASIM, etc.) during the Spack `patch` phase into the staging directory.
-- **Where to look**: `/tmp/root/spack-stage/spack-stage-um-*/src/resources/`
+- **Where to look**: `/tmp/root/spack-stage/spack-stage-um-*/spack-src/resources/`
 - **Common Issue**: If a `ref` (like `um_ref` or `shumlib_ref`) is invalid or inaccessible, the `patch` phase will fail. Use `tmate` to manually test `git clone` with the credentials provided.
 
 ### B. Environment Variables & Rose Config
