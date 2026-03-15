@@ -8,7 +8,7 @@ This guide provides specific instructions for developers of the `access-spack-pa
 
 ### Procedure:
 1.  Open the file: for example, [.github/workflows/ci.yml](https://github.com/ACCESS-NRI/access-spack-packages/blob/main/.github/workflows/ci.yml)
-2.  Locate the `ci` job at the bottom of the file (around line 179).
+2.  Locate the `ci` job at the bottom of the file.
 3.  Change `allow-ssh-into-spack-install: false` to `true`.
 
 ```yaml
