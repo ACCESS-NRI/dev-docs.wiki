@@ -1,12 +1,13 @@
 {Draft written by Google Gemini 3 Flash, for discussion and review}
+{Reviewed by Tommy}
 
-This guide provides specific instructions for developers of the `access-spack-packages` repository to troubleshoot build failures using `tmate`.
+This guide provides specific instructions for developers of the `access-spack-packages` repository (as well as any Model Component Repository with the tag `build-ci-enabled`) to troubleshoot build failures using `tmate`.
 
 ## 1. How to Enable Debugging
-Unlike the general `build-ci` workflows, the CI in `access-spack-packages` keeps `tmate` disabled by default for efficiency. To enable it for a specific PR or test run, you must temporarily modify the repository's configuration.
+`tmate` is disabled by default for efficiency, as one will need to manually enter and exit the ssh session for all jobs to complete. To enable it for a specific PR or test run, you must temporarily modify the repository's configuration.
 
 ### Procedure:
-1.  Open the file: [.github/workflows/ci.yml](https://github.com/ACCESS-NRI/access-spack-packages/blob/main/.github/workflows/ci.yml)
+1.  Open the file: for example, [.github/workflows/ci.yml](https://github.com/ACCESS-NRI/access-spack-packages/blob/main/.github/workflows/ci.yml)
 2.  Locate the `ci` job at the bottom of the file (around line 179).
 3.  Change `allow-ssh-into-spack-install: false` to `true`.
 
@@ -25,13 +26,13 @@ Unlike the general `build-ci` workflows, the CI in `access-spack-packages` keeps
 1.  Once the push is detected, the GitHub Action will start.
 2.  It will process the `setup-ci` job to identify your changed packages.
 3.  In the `ci` job, after the Spack installation attempt finishes, it will create a `tmate` session.
-4.  Open the GitHub Actions log for the specific package build and find the **"Tmate - Create session"** step to get your SSH command.
+4.  Open the GitHub Actions log for the specific package build and find the **"Tmate - Create session"** step to get your SSH command. It will only be available to the author of the commit. 
 5.  After connecting, **press `q`** to dismiss the `tmate` splash screen and reach the interactive shell.
 
 ---
 
 ## 3. Investigating Package Failures
-Since `access-spack-packages` tests multiple packages in a matrix, you will be placed in a container dedicated to **one specific package**.
+Since most repositories test multiple manifests in a matrix, you will be placed in a container dedicated to **one specific manifest**.
 
 ### Identify what matched:
 Inside the session, check which manifest and package were selected:
@@ -40,10 +41,7 @@ cat /tmp/artifact-output/job_outputs.json | jq .template_value
 ```
 
 ### Important Locations in `/tmp`:
-- **`/tmp/artifact-output/`**: This is where the CI consolidates all metadata before uploading. You can find:
-  - `job_outputs.json`: Contains all inputs/outputs for the current matrix job.
-  - `spec_install_log_*.log`: The full Spack installation logs.
-  - `spack.yaml` / `spack.lock`: The finalized manifest files.
+- The environment that installed the manifest is named `default`. Manifest information is under `/opt/environments/default`.
 - **`/tmp/root/spack-stage/`**: This is where Spack actually builds the packages.
   - If a build fails, you can `cd` into the relevant subfolder here to see the patched source code and build logs.
 
