@@ -358,14 +358,23 @@ All compiler flags that are *required* to build the package should be in the sou
 
 The spack-config repository contains ACCESS-NRI's preferred Spack configuration. These configuration files also allow the HPC system's unique customisations to be hidden from the SPRs and users. e.g.
 ```
-    - spec: openmpi@4.1.5 %intel
-      prefix: /apps/openmpi/4.1.5
-      modules: [openmpi/4.1.5]
+    - spec: openmpi@5.0.8
+      prefix: /apps/openmpi/5.0.8
+      modules: [openmpi/5.0.8]
       extra_attributes:
         environment:
           prepend_path:
-            CMAKE_PREFIX_PATH: /apps/openmpi/4.1.5/include/Intel
+            CMAKE_PREFIX_PATH: /apps/openmpi/5.0.8/include/Intel
+
+    - spec: openmpi@5.0.8 %gcc@13.2.0
+      prefix: /apps/openmpi/5.0.8
+      modules: [openmpi/5.0.8]
+      extra_attributes:
+        environment:
+          prepend_path:
+            CMAKE_PREFIX_PATH: /apps/openmpi/5.0.8/include/GNU
 ```
+In Spack v1.1, defining an external spec has strict requirements.
 
 ## Troubleshooting
 
