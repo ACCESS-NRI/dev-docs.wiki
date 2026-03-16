@@ -97,6 +97,12 @@ spack install --keep-stage oasis3-mct %intel@2021.10.0 target=x86_64
 spack install --source oasis3-mct %intel@2021.10.0 target=x86_64
 ```
 
+## Edit ACCESS Spack Package Recipes
+
+Find the the git repository by running, `spack repo list`. Ensure that the git repository is not a shallow clone by running the command `git fetch --unshallow $ACCESS_SPACK_PACKAGES_PATH`, where `$ACCESS_SPACK_PACKAGES_PATH` is a placeholder for the path to the `access-spack-packages` git repository.
+
+To edit the file, the command, `spack edit <package-name>` can be used.
+
 ## Architecture Specifiers
 
 https://spack.readthedocs.io/en/latest/basic_usage.html#architecture-specifiers
