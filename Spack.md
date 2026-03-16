@@ -326,7 +326,7 @@ Start by familiarising yourself with the section headings in the  [Spack Packagi
 
 ### Style and Design
 
-There are thousands of builtin Spack Package Recipes in the Spack Git repository in the directory `var/spack/repos/builtin/packages/`. Refer to them for clarity.
+There are thousands of builtin Spack Package Recipes in the `builtin` [spack-packages](https://github.com/spack/spack-packages) git repository. Refer to them for clarity.
 
 We have many SPRs and SBRs in https://github.com/ACCESS-NRI/access-spack-packages/tree/main/packages . Refer to them for style and design recommendations.
 
