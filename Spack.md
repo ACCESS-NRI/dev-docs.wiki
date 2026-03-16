@@ -334,7 +334,7 @@ We have many SPRs and SBRs in [access-spack-packages' api-v2 branch](https://git
 
 1. The SPR/SBR contains a list of `maintainers`. Please communicate with the maintainer about why you want to change the SPR/SBR. Add the maintainer as a reviewer when you want to merge the changes.
 
-2. Before setting a Pull Request as Ready for Review, make sure you do a test build of the package via Spack and add the output to the Pull Request.
+2. Before setting a Pull Request as Ready for Review, make sure you do a test build of the package via Github CI and/or Spack and ensure the output is accessible in the Pull Request.
 
 ### Layers of abstraction
 
