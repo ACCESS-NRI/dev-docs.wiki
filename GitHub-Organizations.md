@@ -1,4 +1,4 @@
-ACCESS-NRI manages two GitHub organisation: 
+ACCESS-NRI manages two GitHub organisations: 
  - [ACCESS-NRI](https://github.com/ACCESS-NRI)
  - [ACCESS Community Hub](https://github.com/ACCESS-Community-Hub/)
 
