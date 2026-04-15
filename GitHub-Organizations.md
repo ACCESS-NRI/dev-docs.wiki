@@ -202,3 +202,46 @@ The following topics where used in the past, but should not be used anymore:
 - `unified-model`: deleted, as models using the UM already have a name, even the atmosphere only (eg, ACCESS-AM).
 - `working-group`: deleted, as there was only one repository using it, `WG_storage_admin`, and it can be found, for example, by searching for "WG".
 
+## Repository administration recommended policies and best practices
+
+### Repository administrators
+
+As stated in the [GitHub management policy](https://github.com/ACCESS-NRI/dev-docs/wiki/GitHub-Organizations#repository-management-policies), each repository must have at least two individual administrators. These cannot be teams and there needs to be a very compelling reason for an external user to be made an administrator. The organisation administrators must validate the reason to add an external user as a repository administrator.
+
+### User permissions
+
+We recommend users be given permissions on need basis. That means, for example, that write permissions to a repository should only be given if a user needs those permissions for their work. By default, all members of the ACCESS-NRI GitHub organisation have read permissions to all repositories in the organisation, including all private repositories. Read permissions allow users to:
+
+- clone a repository
+- create issues
+- create a pull request from a fork
+
+Write permissions are needed if a user needs to:
+
+- push to the repository, including creating a new branch on the repository (not through a fork)
+- use the pre-release infrastructure, as pre-release builds are not triggered for forks
+- merge a pull request
+
+Please refer to [GitHub documentation](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization#permissions-for-each-role) for a full description of the permissions for each role and details of other existing roles. Repository administrators are free to assign any role to members for the good management of their repositories.
+
+### Branch protections
+
+At a minimum, the default branch of a public repository should always be protected.
+
+### Topics
+
+All repositories should be tagged with [the appropriate topics](https://github.com/ACCESS-NRI/dev-docs/wiki/GitHub-Organizations#topic-tags) for better discoverability.
+
+### Private repositories
+
+Private repositories should only be used for licensing or security reasons. The same policies and best practices apply to private and public repositories, except for branch protection which is not available for private repositories. If the repository is private for licensing reasons, the documentation must clearly indicate which proprietary licence is used and how to get access.
+
+### New repository check-list
+
+To ensure new repositories follow our policies and best-practices, we recommend using the following check-list when creating a new repository:
+
+- [ ] Add at least two administrators to the repository
+- [ ] Add relevant topics
+- [ ] Add branch protection rules
+- [ ] Give users write permissions, on need basis
+---
