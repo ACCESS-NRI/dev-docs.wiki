@@ -226,7 +226,7 @@ Please refer to [GitHub documentation](https://docs.github.com/en/organizations/
 
 ### Branch protections
 
-At a minimum, the default branch of a public repository should always be protected.
+At a minimum, the default branch of a public repository should always be protected. You can find recommended rulesets [here](https://github.com/ACCESS-NRI/.github/tree/main/rulesets). You will need to first download the JSON file with your preferred ruleset and then import it to your new repository (see the README with the rulesets).
 
 ### Topics
 
@@ -242,6 +242,6 @@ To ensure new repositories follow our policies and best-practices, we recommend 
 
 - [ ] Add at least two administrators to the repository
 - [ ] Add relevant topics
-- [ ] Add branch protection rules
+- [ ] Add [branch protection rules](https://github.com/ACCESS-NRI/.github/tree/main/rulesets)
 - [ ] Give users write permissions, on need basis
 ---
