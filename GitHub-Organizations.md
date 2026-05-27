@@ -232,6 +232,18 @@ At a minimum, the default branch of a public repository should always be protect
 
 All repositories should be tagged with [the appropriate topics](https://github.com/ACCESS-NRI/dev-docs/wiki/GitHub-Organizations#topic-tags) for better discoverability.
 
+### Security Settings
+
+GitHub gives many security and code quality tools in the `Security and quality` tab above a repository. This is only accessible to Org/Repo Administrators. 
+
+For example, the following may be of use:
+
+* You can set up [Dependabot](http://docs.github.com/code-security/supply-chain-security/understanding-your-software-supply-chain/about-supply-chain-security#what-is-dependabot) to automatically scan (and open PRs) for dependency vulnerabilities (in many common formats, requirements.txt, packages.json, etc...)
+* Or Code Scanning to detect common vulnerabilities and errors in the code itself
+* Or Secret Protection so you are notified if you accidentally commit a secret - or make it so you can't push secrets to the codebase to begin with
+
+See https://docs.github.com/en/code-security/getting-started/quickstart-for-securing-your-repository for more info
+
 ### Private repositories
 
 Private repositories should only be used for licensing or security reasons. The same policies and best practices apply to private and public repositories, except for branch protection which is not available for private repositories. If the repository is private for licensing reasons, the documentation must clearly indicate which proprietary licence is used and how to get access.
