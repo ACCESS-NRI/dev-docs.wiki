@@ -254,6 +254,6 @@ To ensure new repositories follow our policies and best-practices, we recommend 
 
 - [ ] Add at least two administrators to the repository
 - [ ] Add relevant topics
-- [ ] Add [branch protection rules](https://github.com/ACCESS-NRI/.github/tree/main/rulesets)
+- [ ] Add [branch protection rules](https://github.com/ACCESS-NRI/.github/tree/main/rulesets) and security settings
 - [ ] Give users write permissions, on need basis
 ---
