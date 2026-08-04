@@ -97,6 +97,7 @@ Topics in this category currently in use are:
 - `deployment`: repository used to deploy software or webpages
 - `documentation`: repository storing any type of documentation
 - `evaluation`: scripts or code used for model evaluation
+- `experiment`: repository storing logs from experiments using an ACCESS model
 - `release-infrastructure`: code, tools and configuration files used to release and deploy software
 - `reporting`: scripts and tools used for gathering and processing various types of information
 - `tool`: software tools
