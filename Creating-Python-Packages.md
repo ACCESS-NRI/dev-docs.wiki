@@ -18,6 +18,6 @@ When you want to publish your package, you will need to configure publishing - s
 If the cookiecutter template does not include (or allow configuration for) something you think it should, please [raise an issue](https://github.com/ACCESS-NRI/cookiecutter-pypackage-access/issues).
 
 ## Publishing a Python package
-To publish a pure python package the [publish-python-package](https://github.com/ACCESS-NRI/actions/blob/main/.github/workflows/publish-python-package.yml) workflow can be used. 
+To publish a pure python package the [publish-python-package](https://github.com/ACCESS-NRI/actions/blob/main/.github/workflows/README.md#publish-python-package-workflow) workflow can be used. 
 
 Examples of how to use the workflow can be found in its README's [Usage paragraph](https://github.com/ACCESS-NRI/actions/blob/main/.github/workflows/README.md#usage).
