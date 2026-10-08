@@ -124,7 +124,7 @@ For example, in an environment, the `spack.yaml` can be modified to include a `f
     mom5:
       require:
         - '@git.2025.03.001=access-om2'
-        - 'fflags="-fp-model strict -check all -check noarg_temp_created -init=snan -init=array -init=huge"'
+        - fflags="-fp-model strict -check all -check noarg_temp_created -init=snan -init=array -init=huge"
 ```
 
 If the source package uses a CMake or Autotools build system and the Spack Package Recipe (SPR) explicitly sets `flag_handler` to `build_system_flags`, then the compiler flag overrides should appear in the package's Spack build logs (i.e. What the source package's build system sees). When an SPR uses the default flag handler, `inject_flags`, the compiler flags injected via `spack.yaml` are *not* seen by the build system. They are only seen by Spack's compiler wrapper and recorded in the Spack debug build logs.
