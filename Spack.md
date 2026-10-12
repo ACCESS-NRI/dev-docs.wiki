@@ -23,45 +23,45 @@ The way to specify a compiler has changed in Spack v1. Now a specific compiler c
     all:
       require:
         - '%intel@2021.10.0'
-        - 'target=x86_64'
+        - target=x86_64
 ```
 #### 2025.2.0
 ```
     all:
       require:
         - '%oneapi@2025.2.0'
-        - 'target=x86_64'
+        - target=x86_64
 ```
 ### Spack v1
 #### 2021.10.0
 ```
     c:
       require:
-        - 'intel-oneapi-compilers-classic@2021.10.0'
+        - intel-oneapi-compilers-classic@2021.10.0
     cxx:
       require:
-        - 'intel-oneapi-compilers-classic@2021.10.0'
+        - intel-oneapi-compilers-classic@2021.10.0
     fortran:
       require:
-        - 'intel-oneapi-compilers-classic@2021.10.0'
+        - intel-oneapi-compilers-classic@2021.10.0
     all:
       require:
-        - 'target=x86_64'
+        - target=x86_64
 ```
 #### 2025.2.0
 ```
     c:
       require:
-        - 'intel-oneapi-compilers@2025.2.0'
+        - intel-oneapi-compilers@2025.2.0
     cxx:
       require:
-        - 'intel-oneapi-compilers@2025.2.0'
+        - intel-oneapi-compilers@2025.2.0
     fortran:
       require:
-        - 'intel-oneapi-compilers@2025.2.0'
+        - intel-oneapi-compilers@2025.2.0
     all:
       require:
-        - 'target=x86_64'
+        - target=x86_64
 ```
 
 ## Build software using Spack
